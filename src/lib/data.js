@@ -310,7 +310,7 @@ const collaboratorByName = () => (collaboratorsByName ??= new Map(collaborators.
 // entries whose name or title is not translated, so localize() does not apply.
 const perLanguage = (entry, key) => Object.fromEntries(languages.map((l) => [l, entry.data[l]?.[key] ?? '']));
 
-const hostOf = (url) => {
+export const hostOf = (url) => {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
 };
 // [{ label, url }] from the CMS: entries without a URL are dropped, and a link
@@ -351,7 +351,7 @@ export const collaborators = loadCollection('collaborators', ({ entry, id, order
 // Courses taught by members of the group, current and past: newest first, by
 // start (or end) date; courses without dates last. `order` (then the title)
 // only decides between courses that start in the same month.
-export const courseTypes = ['microcredential', 'master', 'postgraduate', 'short', 'workshop', 'online', 'other'];
+export const courseTypes = ['microcredential', 'master', 'postgraduate', 'in-house', 'workshop', 'online', 'other'];
 const monthsOf = (d) => (d ? d.year * 12 + (d.month ?? 1) : -Infinity);
 export const courses = loadCollection('courses', ({ entry, id, order, base: b }) => ({
   entry,

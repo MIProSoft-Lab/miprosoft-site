@@ -42,7 +42,7 @@ courses:
     microcredential: Microcredential
     master: Master's
     postgraduate: Postgraduate
-    short: Short course
+    in-house: In-house training
     workshop: Workshop
     online: Online course
     other: Course
@@ -50,7 +50,7 @@ courses:
     microcredential: Microcredentials
     master: Master's degrees
     postgraduate: Postgraduate courses
-    short: Short courses
+    in-house: In-house training
     workshop: Workshops
     online: Online courses
     other: Other courses
@@ -112,6 +112,7 @@ news:
     tool: Tool
     thesis: Thesis
     course: Course
+    link: Web page
   inTheNews: In the news
   social: Also on our social networks
   viewOn: View on

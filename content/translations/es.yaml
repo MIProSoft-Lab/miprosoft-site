@@ -42,7 +42,7 @@ courses:
     microcredential: Microcredencial
     master: Máster
     postgraduate: Posgrado
-    short: Curso breve
+    in-house: Formación en la empresa
     workshop: Taller
     online: Curso en línea
     other: Curso
@@ -50,7 +50,7 @@ courses:
     microcredential: Microcredenciales
     master: Másteres
     postgraduate: Cursos de posgrado
-    short: Cursos breves
+    in-house: Formación en la empresa
     workshop: Talleres
     online: Cursos en línea
     other: Otros cursos
@@ -112,6 +112,7 @@ news:
     tool: Herramienta
     thesis: Tesis
     course: Curso
+    link: Página web
   inTheNews: En las noticias
   social: También en nuestras redes sociales
   viewOn: Ver en

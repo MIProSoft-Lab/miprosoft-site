@@ -1,6 +1,6 @@
 en:
   title: "Practical Git Course: Towards Automation in Software Development"
-  type: short
+  type: in-house
   summary: A hands-on course on Git for software developers, from the basics of the tool and standard branching workflows to pre-commit hooks, pull requests and peer review, continuous integration and deployment (CI/CD), and integrating Git with management tools. No previous knowledge of Git is needed.
   instructors:
     - antonio-crespi

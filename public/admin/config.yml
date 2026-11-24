@@ -325,6 +325,26 @@ collections:
         display_fields:
           - "{{title}}"
         hint: Courses the post is about. Their pages show the post under “In the news”.
+      - name: links
+        label: Links
+        widget: list
+        i18n: true
+        required: false
+        label_singular: Link
+        hint: Web pages about the same news, e.g. the official UIB news article. Listed under “Related” at the end of the post. Each language can have its own (e.g. the UIB article in Catalan); a language with none shows the English ones.
+        summary: "{{label}} · {{url}}"
+        fields:
+          - name: label
+            label: Text
+            widget: string
+            required: false
+            hint: 'E.g. "UIB news: …". If empty, the site name is shown.'
+          - name: url
+            label: URL
+            widget: string
+            pattern:
+              - ^(https?://|mailto:)
+              - A full address starting with https:// (or mailto:)
       - name: linkedin
         label: LinkedIn post
         widget: string
@@ -523,8 +543,8 @@ collections:
             value: master
           - label: Postgraduate
             value: postgraduate
-          - label: Short course
-            value: short
+          - label: In-house training
+            value: in-house
           - label: Workshop
             value: workshop
           - label: Online course
@@ -1315,6 +1335,11 @@ collections:
                     widget: string
                   - name: course
                     label: Course
+                    i18n: true
+                    required: false
+                    widget: string
+                  - name: link
+                    label: Link
                     i18n: true
                     required: false
                     widget: string

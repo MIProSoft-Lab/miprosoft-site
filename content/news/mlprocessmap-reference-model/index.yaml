@@ -11,6 +11,9 @@ en:
     - doi:10.1016/j.future.2026.108873
   tools:
     - mlprocessmap
+  links:
+    - label: "UIB news: Researchers at the UIB propose a process reference model for Machine Learning"
+      url: https://www.uib.eu/
   body: |
     Our paper *Process standardization for machine learning systems: A reference model based on international standards* has been published in **Future Generation Computer Systems**.
 
@@ -30,6 +33,9 @@ en:
     doi:10.1016/j.future.2026.108873
     ```
 ca:
+  links:
+    - label: "Notícia UIB: Investigadors de la UIB proposen un model de referència de processos per a l'Aprenentatge Automàtic"
+      url: https://www.uib.cat/
   title: Un model de referència de processos per a l'Aprenentatge Automàtic, ara a Future Generation Computer Systems i explorable en línia
   imageAlt: El mapa de processos del model de referència de processos per a l'Aprenentatge Automàtic, amb cada procés del color del seu origen
   summary: L'article en què proposam un model de referència de processos per a sistemes d'Aprenentatge Automàtic, basat en normes internacionals, s'ha publicat a Future Generation Computer Systems. El model es pot explorar amb MLProcessMap, la nostra eina web gratuïta.
@@ -52,6 +58,9 @@ ca:
     doi:10.1016/j.future.2026.108873
     ```
 es:
+  links:
+    - label: "Noticia UIB: Investigadores de la UIB proponen un modelo de referencia de procesos para el Aprendizaje Automático"
+      url: https://www.uib.es/
   title: Un modelo de referencia de procesos para el Aprendizaje Automático, ahora en Future Generation Computer Systems y explorable en línea
   imageAlt: El mapa de procesos del modelo de referencia de procesos para el Aprendizaje Automático, con cada proceso del color de su origen
   summary: El artículo en el que proponemos un modelo de referencia de procesos para sistemas de Aprendizaje Automático, basado en normas internacionales, se ha publicado en Future Generation Computer Systems. El modelo se puede explorar con MLProcessMap, nuestra herramienta web gratuita.

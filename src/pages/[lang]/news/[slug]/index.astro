@@ -28,11 +28,12 @@ const languageName = (l) => {
   try { return new Intl.DisplayNames([lang], { type: 'language' }).of(l); } catch { return l; }
 };
 // What the post is about: its publications as in the publication lists, its
-// tools as on the Tools pages, and its theses and courses as short cards.
+// tools as on the Tools pages, and its theses, courses and web pages (e.g. the
+// UIB's official news) as short cards.
 const features = config.features ?? {};
 const relatedWorks = post.related.publications.map((key) => group.works.find((w) => workKey(w) === key));
 const relatedTools = post.related.tools.map((id) => tools.find((x) => x.id === id));
-const relatedOthers = relatedItems(post, lang).filter((x) => x.kind === 'thesis' || x.kind === 'course');
+const relatedOthers = relatedItems(post, lang).filter((x) => ['thesis', 'course', 'link'].includes(x.kind));
 const hasRelated = relatedWorks.length + relatedTools.length + relatedOthers.length > 0;
 // The preview when the post is shared: its cover, at most 1200 px wide, as PNG
 // or JPEG (what LinkedIn and others accept; PNG keeps transparency).
@@ -135,7 +136,7 @@ const more = all.filter((p) => p.slug !== slug).slice(0, 3).map((p) => inLanguag
           <li class="card related-card">
             <div class="card-main" lang={x.lang}>
               <span class="related-kind">{[t.news.relatedKinds[x.kind], x.year].filter(Boolean).join(' · ')}</span>
-              <h3 class="card-title"><a href={x.href}>{x.title}</a></h3>
+              <h3 class="card-title"><a href={x.href} rel={x.external ? 'noopener' : undefined}>{x.title}{x.external && <span aria-hidden="true"> ↗</span>}</a></h3>
               {x.meta && <p class="related-meta">{x.meta}</p>}
               {x.summary && <p class="card-summary">{x.summary}</p>}
             </div>

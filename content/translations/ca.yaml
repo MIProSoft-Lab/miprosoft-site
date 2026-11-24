@@ -42,7 +42,7 @@ courses:
     microcredential: Microcredencial
     master: Màster
     postgraduate: Postgrau
-    short: Curs breu
+    in-house: Formació a l'empresa
     workshop: Taller
     online: Curs en línia
     other: Curs
@@ -50,7 +50,7 @@ courses:
     microcredential: Microcredencials
     master: Màsters
     postgraduate: Cursos de postgrau
-    short: Cursos breus
+    in-house: Formació a l'empresa
     workshop: Tallers
     online: Cursos en línia
     other: Altres cursos
@@ -112,6 +112,7 @@ news:
     tool: Eina
     thesis: Tesi
     course: Curs
+    link: Pàgina web
   inTheNews: A les notícies
   social: També a les nostres xarxes socials
   viewOn: Veure-ho a

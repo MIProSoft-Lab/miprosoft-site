@@ -107,6 +107,9 @@ en:
   image: cover.jpg           # optional, in the same folder
   imageAlt: What the picture shows
   summary: One or two sentences for the cards (optional).
+  links:                     # optional: web pages about it, under "Related"
+    - label: UIB news         # each language can have its own list
+      url: https://www.uib.cat/…
   body: |
     The text, in Markdown. ![A picture](photo.jpg)
 ca:
@@ -117,7 +120,7 @@ ca:
 
 Courses (`content/courses/<slug>.yaml`) work the same way: `title`, `summary`,
 `schedule` and `institution` are translated; `order`, `type` (`master`,
-`postgraduate`, `short`, `workshop`, `online`), `instructors`,
+`postgraduate`, `in-house`, `workshop`, `online`), `instructors`,
 `guestInstructors`, `start`/`end` (`2027` or `2027-02`), `format` (`in-person`,
 `online`, `hybrid`), `languages`, `ects`/`hours` and `url` are shared. With no
 courses, the Courses tab disappears.

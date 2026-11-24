@@ -1,6 +1,6 @@
 // News and blog posts: content/news/<slug>/index.yaml (all languages, edited in
 // the CMS at /admin/), with their images in the same folder.
-import { peopleOf, group, tools, theses, courses, workKey, workAnchor as workAnchorOf, defaultLang } from './data.js';
+import { peopleOf, group, tools, theses, courses, workKey, workAnchor as workAnchorOf, defaultLang, linksOf, hostOf } from './data.js';
 import { readEntries, localize, toDate } from './content.js';
 import { loc } from './i18n.js';
 import { imageOf as bundleImage, renderMarkdown } from './bundle.js';
@@ -103,6 +103,7 @@ export function inLanguage(post, lang) {
     summary: text.summary || excerpt(text.body),
     imageAlt: text.imageAlt ?? '',
     body: text.body ?? '',
+    links: linksOf(text.links),
   };
 }
 
@@ -118,7 +119,8 @@ export async function postsAbout(kind, id) {
 }
 
 // What a post is about, in one language, for its "Related" section:
-// [{ kind, title, href, meta, summary, year, lang }], in the order publications, tools, theses, courses.
+// [{ kind, title, href, meta, summary, year, lang, external }], in the order publications, tools, theses,
+// courses, then the web pages in its `links` (the post in `lang`, from inLanguage).
 export function relatedItems(post, lang) {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const home = `${base}${lang}/`;
@@ -152,6 +154,10 @@ export function relatedItems(post, lang) {
       href: x.hasPage ? `${home}teaching/courses/${id}/` : `${home}teaching/courses/#${id}`,
       meta: L(text.institution) || '', summary: text.summary || '',
     });
+  }
+  for (const l of post.links ?? []) {
+    const host = hostOf(l.url);
+    items.push({ kind: 'link', title: l.label, href: l.url, meta: l.label === host ? '' : host, external: true });
   }
   return items;
 }
