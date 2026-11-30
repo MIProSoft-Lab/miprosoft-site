@@ -57,14 +57,14 @@
     "tldr": "The main results of this initiative have been the definition of a standardized set of processes and procedures and the development of a Process Asset Library to support project management good practices within the participant organizations.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 46,
+    "citations": 47,
     "citationsByYear": {
       "2014": 2,
       "2015": 1,
       "2016": 9,
       "2017": 1,
       "2018": 4,
-      "2019": 7,
+      "2019": 8,
       "2020": 4,
       "2021": 6,
       "2022": 1,
@@ -128,7 +128,7 @@
     "tldr": "This paper presents an ISO 31000‐based Integrated Risk Management Process Assessment Model (PAM) for IT organizations enabling to integrate on an easy way several ISO process‐oriented standards which are often targeted by IT organizations.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 53,
+    "citations": 54,
     "citationsByYear": {
       "2019": 1,
       "2020": 4,
@@ -137,7 +137,7 @@
       "2023": 13,
       "2024": 4,
       "2025": 12,
-      "2026": 5
+      "2026": 6
     }
   },
   "doi:10.1002/smr.1986": {
@@ -203,10 +203,10 @@
       "status": "hybrid",
       "license": "cc-by-nc-nd"
     },
-    "citations": 11,
+    "citations": 12,
     "citationsByYear": {
       "2025": 2,
-      "2026": 9
+      "2026": 10
     }
   },
   "doi:10.1002/smr.501": {
@@ -892,11 +892,11 @@
     "metadataFetched": "2026-11-02",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 16,
+    "citations": 17,
     "citationsByYear": {
       "2015": 1,
       "2017": 2,
-      "2018": 3,
+      "2018": 4,
       "2019": 1,
       "2022": 3,
       "2023": 1,
@@ -1085,12 +1085,12 @@
     "tldr": "A new Integrated Management System (IMS) is proposed which widens the scope of the ISO 9001 QMS with the specific IT service management requirements of ISO/IEC 20000-1, and presents a guide to support organizations in implementing this IMS.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 56,
+    "citations": 57,
     "citationsByYear": {
       "2014": 1,
       "2015": 3,
       "2016": 6,
-      "2017": 8,
+      "2017": 9,
       "2018": 6,
       "2019": 4,
       "2020": 9,
@@ -1122,7 +1122,7 @@
     "tldr": "This paper analyses risk management activities throughout various selected ISO standards in order to provide the basis to improve, coordinate and interoperaterisk management activities in IT settings for various purposes related to quality management, project management, IT service management and information security management.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 150,
+    "citations": 151,
     "citationsByYear": {
       "2013": 1,
       "2015": 1,
@@ -1130,7 +1130,7 @@
       "2018": 12,
       "2019": 19,
       "2020": 21,
-      "2021": 17,
+      "2021": 18,
       "2022": 13,
       "2023": 17,
       "2024": 12,
@@ -1161,14 +1161,14 @@
     "tldr": "The Integrated Risk Management Process Assessment Model for IT Organizations in an ISO multi-standards context is developed with a Design Science research method.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 43,
+    "citations": 45,
     "citationsByYear": {
       "2018": 3,
       "2019": 2,
       "2020": 4,
-      "2021": 3,
+      "2021": 4,
       "2022": 6,
-      "2023": 4,
+      "2023": 5,
       "2024": 7,
       "2025": 8,
       "2026": 6
@@ -1223,10 +1223,10 @@
     "tldr": "This research analyses how by defining and monitoring a set of Agile metrics, Agile mature companies can be also conformant with the best practices proposed by the targeted ISO process reference models.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 22,
+    "citations": 23,
     "citationsByYear": {
       "2020": 1,
-      "2021": 5,
+      "2021": 6,
       "2022": 3,
       "2023": 3,
       "2024": 3,
@@ -1285,10 +1285,10 @@
     "tldr": "It is still necessary to define a method with the necessary guidelines to implement both software development processes and ITSM processes reducing the amount of effort, especially because some processes of both categories are overlapped.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 135,
+    "citations": 138,
     "citationsByYear": {
       "2012": 7,
-      "2013": 7,
+      "2013": 8,
       "2014": 21,
       "2015": 12,
       "2016": 12,
@@ -1297,10 +1297,10 @@
       "2019": 10,
       "2020": 5,
       "2021": 6,
-      "2022": 7,
+      "2022": 8,
       "2023": 10,
       "2024": 6,
-      "2025": 2,
+      "2025": 3,
       "2026": 7
     }
   },
@@ -1355,15 +1355,15 @@
     "tldr": "Recommendations and guidelines for organizational roles transition during the Agile method adoption are proposed based on the results of a grounded theory study with 5 software teams in a large software development company in Spain.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 125,
+    "citations": 128,
     "citationsByYear": {
       "2017": 1,
       "2018": 6,
       "2019": 22,
       "2020": 15,
-      "2021": 17,
-      "2022": 18,
-      "2023": 17,
+      "2021": 18,
+      "2022": 19,
+      "2023": 18,
       "2024": 13,
       "2025": 13,
       "2026": 3
@@ -1429,11 +1429,11 @@
       "status": "gold",
       "license": "cc-by"
     },
-    "citations": 56,
+    "citations": 59,
     "citationsByYear": {
       "2020": 7,
-      "2021": 5,
-      "2022": 6,
+      "2021": 6,
+      "2022": 8,
       "2023": 10,
       "2024": 10,
       "2025": 12,
@@ -1786,17 +1786,17 @@
     "abstract": "Software development companies have opted for implementing quality models and standards in order to provide products that meet customers' needs and increase their satisfaction. In addition to improving their software development processes, these organizations also wish to increase the capability of the processes related to other disciplines, such as Information Technology (IT) service management and information security management. The ISO standards that define the best practices in these areas keep a great number of relations among their recommendations, guidelines and requirements. From the study of all these common elements and aspects we have developed MIN-ITs, a framework",
     "abstractSource": "Semantic Scholar",
     "tldr": "From the study of all these common elements and aspects, MIN-ITs, a framework for information technology service management and information security management, is developed.",
-    "openAccessUrl": "http://scielo.pt/pdf/rist/nspe1/nspe1a04.pdf",
+    "openAccessUrl": "https://scielo.pt/pdf/rist/nspe1/nspe1a04.pdf",
     "openAccess": {
       "status": "diamond",
       "license": null
     },
-    "citations": 5,
+    "citations": 6,
     "citationsByYear": {
       "2015": 1,
       "2016": 1,
       "2017": 1,
-      "2023": 2
+      "2023": 3
     }
   },
   "doi:10.5220/0014346800004084": {
