@@ -8,7 +8,11 @@ import { authorMatcher } from '../lib/authors.js';
 // bold, and the other `members` link to their profiles.
 //   flat:   one list, without the per-type groups (e.g. latest publications)
 //   post:   the slug of the news post the list is shown in, whose own link is left out
-const { works, lang, members = [], self, post: inPost, flat = false, showCitations, showAbstracts = true, showImpactFactor = true } = Astro.props;
+//   idPrefix: keeps the lists' ids unique if a page has more than one list
+//   anchors: give each work its id (pub-…), for links to it; false for a second
+//            list of the same works on a page (e.g. a research line's featured works)
+const { works, lang, members = [], self, post: inPost, flat = false, idPrefix = 'pubs', anchors = true, showCitations, showAbstracts = true, showImpactFactor = true } = Astro.props;
+const abstractPrefix = idPrefix === 'pubs' ? 'abstract' : `${idPrefix}-abstract`;
 const t = strings(lang);
 const memberOf = authorMatcher(members);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -55,14 +59,14 @@ const groups = flat
     <div class:list={['pub-group', { 'has-selected': g.items.some((w) => w.selected) }]}>
       {groups.length > 1 && (
         <h3>
-          <button type="button" class="group-toggle disclosure" aria-expanded="true" aria-controls={`pubs-${g.id}`}>
+          <button type="button" class="group-toggle disclosure" aria-expanded="true" aria-controls={`${idPrefix}-${g.id}`}>
             {t.workGroups[g.id]} <span class="count">{g.items.length}</span>
           </button>
         </h3>
       )}
-      <ol class="pubs" id={`pubs-${g.id}`}>
+      <ol class="pubs" id={`${idPrefix}-${g.id}`}>
         {g.items.map((w, i) => (
-          <li class:list={['pub', { selected: w.selected }]} id={workAnchor(w)}>
+          <li class:list={['pub', { selected: w.selected }]} id={anchors ? workAnchor(w) : undefined}>
             {/* Timeline: the year is shown once per run of works from the same year. */}
             <span class:list={['pub-year', { repeat: i > 0 && g.items[i - 1].date?.year === w.date?.year }]}><span class="year-label">{w.date?.year ?? ''}</span></span>
             <div class="pub-body">
@@ -113,12 +117,12 @@ const groups = flat
                   {w.openAccessUrl && <a href={w.openAccessUrl}>PDF</a>}
                   {newsByWork.get(w).map((p) => <a class="news-link" href={newsUrl(p)} title={p.title}>{t.news.kinds[p.kind]}</a>)}
                   {hasAbstract(w) && (
-                    <button type="button" class="abstract-toggle disclosure" aria-expanded="false" aria-controls={`abstract-${g.id}-${i}`}>{t.abstract}</button>
+                    <button type="button" class="abstract-toggle disclosure" aria-expanded="false" aria-controls={`${abstractPrefix}-${g.id}-${i}`}>{t.abstract}</button>
                   )}
                 </div>
               )}
               {hasAbstract(w) && (
-                <div class="abstract-body" id={`abstract-${g.id}-${i}`} hidden>
+                <div class="abstract-body" id={`${abstractPrefix}-${g.id}-${i}`} hidden>
                   {w.tldr && <p class="tldr"><span>{t.tldr}:</span> {w.tldr} <span class="source">({t.via} Semantic Scholar)</span></p>}
                   {w.abstract && <p>{w.abstract}</p>}
                   {w.abstractSource && <p class="source">{t.abstract} {t.via} {w.abstractSource}</p>}

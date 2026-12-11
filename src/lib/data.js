@@ -351,12 +351,19 @@ export const collaborators = loadCollection('collaborators', ({ entry, id, order
 
 // The group's research lines. Each one has its own page listing what is tagged
 // with it: the publications, theses, tools, courses and news posts that name
-// it in their `lines`.
+// it in their `lines`. Its `featured` picks, per type, up to five of those that
+// best represent it, shown first on its page (see lineFeatured):
+//   featured:
+//     publications: [doi:10.…]     # workKeys
+//     courses: [project-management] # slugs, as theses and tools
+export const featuredKinds = ['publications', 'theses', 'tools', 'courses'];
+export const FEATURED_MAX = 5;
 export const researchLines = loadCollection('research-lines', ({ entry, id, order, base: b }) => ({
   entry,
   id,
   order,
   members: peopleOf(b.members),
+  featured: Object.fromEntries(featuredKinds.map((k) => [k, [].concat(b.featured?.[k] ?? []).map((x) => String(x).trim()).filter(Boolean)])),
 }));
 
 // The research lines an entry is tagged with (its `lines`), by slug. A line
@@ -478,6 +485,23 @@ export const lineItems = (line) => ({
   tools: tools.filter((x) => x.lines.includes(line.id)),
   courses: courses.filter((x) => x.lines.includes(line.id)),
 });
+// A line's featured items, per type, in the order of its lists (newest first).
+// Each must be tagged with the line, and there can be at most FEATURED_MAX of
+// a type: otherwise the build stops.
+const idOf = { publications: (w) => workKey(w).toLowerCase(), theses: (x) => x.id, tools: (x) => x.id, courses: (x) => x.id };
+export function lineFeatured(line) {
+  const items = lineItems(line);
+  return Object.fromEntries(featuredKinds.map((kind) => {
+    const wanted = line.featured[kind].map((x) => (kind === 'publications' ? x.toLowerCase() : x));
+    const where = `${line.entry.path}: featured ${kind}`;
+    if (wanted.length > FEATURED_MAX) throw new Error(`${where}: at most ${FEATURED_MAX}, not ${wanted.length}`);
+    const missing = wanted.filter((x) => !items[kind].some((it) => idOf[kind](it) === x));
+    if (missing.length) throw new Error(`${where} not tagged with this line: ${missing.join(', ')}`);
+    return [kind, items[kind].filter((it) => wanted.includes(idOf[kind](it)))];
+  }));
+}
+for (const line of researchLines) lineFeatured(line);
+
 // The research lines of a publication, thesis, tool, course…, in their order.
 export const linesFor = (item) => researchLines.filter((l) => (item.lines ?? []).includes(l.id));
 

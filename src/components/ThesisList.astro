@@ -5,12 +5,15 @@
 //   self: the member whose profile this is, left out of the supervisors and
 //         of those who supported it
 //   idPrefix: keeps the groups' ids unique if a page has more than one list
+//   flat: one list, without the per-kind groups
+//   anchors: give each thesis its id (thesis-<slug>); false for a second list
+//            of the same theses on a page
 import { thesisTypes, tools, defaultLang } from '../lib/data.js';
 import { localize } from '../lib/content.js';
 import { strings, loc } from '../lib/i18n.js';
 import { postsAbout, inLanguage } from '../lib/news.js';
 
-const { theses, lang, self, idPrefix = 'theses' } = Astro.props;
+const { theses, lang, self, idPrefix = 'theses', flat = false, anchors = true } = Astro.props;
 const t = strings(lang);
 const r = t.research;
 const L = (x) => loc(x, lang, defaultLang);
@@ -26,18 +29,22 @@ const toolOf = (slug) => {
 // News posts about each thesis (their `theses`), linked from its links row.
 const newsOf = new Map(await Promise.all(theses.map(async (x) => [x.id, (await postsAbout('theses', x.id)).map((p) => inLanguage(p, lang))])));
 
-const groups = thesisTypes
-  .map((type) => ({ type, items: theses.filter((x) => x.type === type) }))
-  .filter((g) => g.items.length);
+const groups = flat
+  ? [{ type: 'all', items: theses }]
+  : thesisTypes
+      .map((type) => ({ type, items: theses.filter((x) => x.type === type) }))
+      .filter((g) => g.items.length);
 ---
 <div class="publications theses">
   {groups.map((g) => (
     <div class="pub-group">
-      <h3>
-        <button type="button" class="group-toggle disclosure" aria-expanded="true" aria-controls={`${idPrefix}-${g.type}`}>
-          {r.thesisGroups[g.type]} <span class="count">{g.items.length}</span>
-        </button>
-      </h3>
+      {!flat && (
+        <h3>
+          <button type="button" class="group-toggle disclosure" aria-expanded="true" aria-controls={`${idPrefix}-${g.type}`}>
+            {r.thesisGroups[g.type]} <span class="count">{g.items.length}</span>
+          </button>
+        </h3>
+      )}
       <ol class="pubs" id={`${idPrefix}-${g.type}`}>
         {g.items.map((x, i) => {
           const where = [L(x.degree), L(x.institution)].filter(Boolean).join(', ');
@@ -47,7 +54,7 @@ const groups = thesisTypes
           ].filter(([, list]) => list.length);
           const tool = toolOf(x.tool);
           return (
-            <li class="pub" id={`thesis-${x.id}`}>
+            <li class="pub" id={anchors ? `thesis-${x.id}` : undefined}>
               {/* Timeline: the year is shown once per run of theses from the same year. */}
               <span class:list={['pub-year', { repeat: i > 0 && g.items[i - 1].year === x.year }]}><span class="year-label">{x.year ?? ''}</span></span>
               <div class="pub-body">

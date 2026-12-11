@@ -657,6 +657,10 @@ h2 .count, h3 .count {
 .line-page + .empty { margin-top: 2rem; }
 .line-sections { margin-top: 3rem; }
 .line-sections .card-list { gap: 1rem; }
+/* Featured items: a small label per type, as in a post's Related section. */
+.featured-group + .featured-group { margin-top: 1.75rem; }
+.featured-kind { margin: 0 0 0.75rem; padding: 0; border: 0; color: var(--accent); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.featured-kind::after { content: none; }
 /* Markdown text (a research line's description). */
 .card-text { font-size: 1rem; max-width: 46rem; }
 .card-text > :last-child { margin-bottom: 0; }

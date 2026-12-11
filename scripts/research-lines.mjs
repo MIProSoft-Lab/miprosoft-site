@@ -10,9 +10,10 @@
 //                                       to write a line's description
 //
 // Tags: publications in content/publication-lines.yaml, theses, tools,
-// courses and news posts in their own entries (`lines`).
+// courses and news posts in their own entries (`lines`). Items a line
+// features (its `featured`) are marked ★, and listed first.
 
-import { group, researchLines, lineItems, theses, tools, courses, languages } from '../src/lib/data.js';
+import { group, researchLines, lineItems, lineFeatured, theses, tools, courses, languages } from '../src/lib/data.js';
 import { readEntries, localize } from '../src/lib/content.js';
 
 const args = process.argv.slice(2);
@@ -62,14 +63,16 @@ const otherLines = (item, current) => {
   return others.length ? `  (also: ${others.join(', ')})` : '';
 };
 
-function section(kind, items, current) {
+function section(kind, items, current, featured = []) {
   if (!items.length) return [];
+  const sorted = [...items.filter((x) => featured.includes(x)), ...items.filter((x) => !featured.includes(x))];
   return [
-    `### ${titles[kind]} (${items.length})`,
+    `### ${titles[kind]} (${items.length}${featured.length ? `, ${featured.length} featured` : ''})`,
     '',
-    ...items.flatMap((x) => {
+    ...sorted.flatMap((x) => {
       const [first, ...rest] = describe[kind](x);
-      return [first + (current ? otherLines(x, current) : ''), ...rest].filter(Boolean);
+      const line = (featured.includes(x) ? first.replace(/^- /, '- ★ ') : first) + (current ? otherLines(x, current) : '');
+      return [line, ...rest].filter(Boolean);
     }),
     '',
   ];
@@ -86,7 +89,8 @@ if (!flag('untagged')) {
     out.push(`## ${t.title} [${line.id}]`, '', counts.join(' · ') || 'Nothing tagged yet.', '');
     if (details && t.summary) out.push(`Summary: ${clean(t.summary)}`, '');
     if (line.members.length) out.push(`Researchers: ${line.members.map((p) => p.name).join(', ')}`, '');
-    for (const kind of Object.keys(items)) out.push(...section(kind, items[kind], line.id));
+    const featured = lineFeatured(line);
+    for (const kind of Object.keys(items)) out.push(...section(kind, items[kind], line.id, featured[kind]));
   }
 }
 

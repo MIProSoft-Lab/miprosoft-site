@@ -404,6 +404,56 @@ collections:
         required: false
         options: *a1
         hint: Group members working on this line; they link to their profiles.
+      - name: featured
+        label: Featured
+        widget: object
+        required: false
+        collapsed: true
+        hint: Up to five of each type that best represent the line, shown first on its page, before the full lists. Each must be tagged with this line (publications under Publications, the rest in their own entries).
+        fields:
+          - name: publications
+            label: Publications
+            widget: select
+            multiple: true
+            required: false
+            max: 5
+            options: *a2
+          - name: theses
+            label: Theses
+            widget: relation
+            collection: theses
+            multiple: true
+            required: false
+            max: 5
+            search_fields:
+              - title
+            value_field: "{{slug}}"
+            display_fields:
+              - "{{year}} · {{student}} · {{title}}"
+          - name: tools
+            label: Tools
+            widget: relation
+            collection: tools
+            multiple: true
+            required: false
+            max: 5
+            search_fields:
+              - title
+            value_field: "{{slug}}"
+            display_fields:
+              - "{{title}}"
+          - name: courses
+            label: Courses
+            widget: relation
+            collection: courses
+            multiple: true
+            required: false
+            max: 5
+            search_fields:
+              - title
+            value_field: "{{slug}}"
+            display_fields:
+              - "{{title}}"
   - name: publications
     label: Publications
     description: The group’s publications come from ORCID. Here you tag each one with its research lines, so it is listed on their pages.
@@ -1044,6 +1094,11 @@ collections:
                 widget: string
               - name: document
                 label: Document
+                i18n: true
+                required: false
+                widget: string
+              - name: featured
+                label: Featured
                 i18n: true
                 required: false
                 widget: string

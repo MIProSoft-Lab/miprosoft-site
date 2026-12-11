@@ -3,6 +3,8 @@
 // description and researchers, and everything on the site linked to it: its
 // publications (chosen in the line), and the theses, tools, courses and news
 // posts tagged with it (their `lines`), each in a section that opens and closes.
+// The line's featured items (its `featured`, at most five of a type) come
+// first, in a section of their own, as a short read before the full lists.
 import Base from '../../../../../layouts/Base.astro';
 import Section from '../../../../../components/Section.astro';
 import PeopleList from '../../../../../components/PeopleList.astro';
@@ -11,7 +13,7 @@ import ThesisList from '../../../../../components/ThesisList.astro';
 import CourseList from '../../../../../components/CourseList.astro';
 import ToolCard from '../../../../../components/ToolCard.astro';
 import NewsCard from '../../../../../components/NewsCard.astro';
-import { researchLines, lineItems, members, group, config, languages, defaultLang } from '../../../../../lib/data.js';
+import { researchLines, lineItems, lineFeatured, members, group, config, languages, defaultLang } from '../../../../../lib/data.js';
 import { postsAbout, inLanguage } from '../../../../../lib/news.js';
 import { strings, loc } from '../../../../../lib/i18n.js';
 import { localize } from '../../../../../lib/content.js';
@@ -33,6 +35,14 @@ const textLang = text.translated ? undefined : text.lang;
 const html = markdown(text.description, lang);
 const items = lineItems(line);
 const news = (await postsAbout('lines', line.id)).map((p) => inLanguage(p, lang));
+const featured = lineFeatured(line);
+// Featured types with something in them, labelled as their full sections.
+const featuredKinds = [
+  ['publications', r.publications],
+  ['theses', r.theses],
+  ['tools', t.tools.title],
+  ['courses', t.courses.title],
+].filter(([kind]) => featured[kind].length > 0);
 
 // The sections with something in them, in this order, for the jump links.
 const sections = [
@@ -78,6 +88,7 @@ const sections = [
         )}
         {sections.length > 0 && (
           <ul class="line-counts">
+            {featuredKinds.length > 0 && <li><a href="#featured">{r.featured}</a></li>}
             {sections.map(([id, , n]) => <li><a href={`#${id}`}>{r.lineCounts[id](n)}</a></li>)}
           </ul>
         )}
@@ -88,6 +99,31 @@ const sections = [
   {sections.length === 0 && <p class="empty">{r.lineEmpty}</p>}
 
   <div class="line-sections">
+    {featuredKinds.length > 0 && (
+      <Section id="featured" title={r.featured}>
+        {featuredKinds.map(([kind, label]) => (
+          <div class="featured-group">
+            <h3 class="featured-kind">{label}</h3>
+            {kind === 'publications' && (
+              <Publications
+                works={featured.publications}
+                lang={lang}
+                members={members}
+                flat
+                idPrefix="featured-pubs"
+                anchors={false}
+                showCitations={features.citations !== false}
+                showAbstracts={features.abstracts !== false}
+                showImpactFactor={features.impactFactor !== false}
+              />
+            )}
+            {kind === 'theses' && <ThesisList theses={featured.theses} lang={lang} flat anchors={false} idPrefix="featured-theses" />}
+            {kind === 'tools' && <ul class="card-list">{featured.tools.map((tool) => <ToolCard tool={tool} lang={lang} level={4} anchor={false} />)}</ul>}
+            {kind === 'courses' && <CourseList courses={featured.courses} lang={lang} flat idPrefix="featured-courses" />}
+          </div>
+        ))}
+      </Section>
+    )}
     {sections.map(([id, title]) => (
       <Section id={id} title={title}>
         {id === 'publications' && (

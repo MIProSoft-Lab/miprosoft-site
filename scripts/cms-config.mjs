@@ -228,6 +228,19 @@ const researchLines = folderCollection({
     { name: 'summary', label: 'Summary', widget: 'text', i18n: true, required: false, hint: 'One or two sentences, shown under the title.' },
     { name: 'description', label: 'Description', widget: 'markdown', i18n: true, required: false, hint: 'Topics, projects, results… Optional. A code block with the language “cite” holding a DOI of one of the group’s publications (e.g. doi:10.1002/cae.21990), or a BibTeX entry, shows a box to cite it in IEEE, APA, Chicago, BibTeX and RIS.' },
     memberSelect('members', 'Researchers', 'Group members working on this line; they link to their profiles.'),
+    // At most five of each type, among those tagged with the line (the build
+    // checks both), shown first on its page.
+    {
+      name: 'featured', label: 'Featured', widget: 'object', required: false, collapsed: true,
+      hint: 'Up to five of each type that best represent the line, shown first on its page, before the full lists. Each must be tagged with this line (publications under Publications, the rest in their own entries).',
+      fields: [
+        { name: 'publications', label: 'Publications', widget: 'select', multiple: true, required: false, max: 5, options: publicationOptions },
+        ...[['theses', 'Theses', ['{{year}} · {{student}} · {{title}}']], ['tools', 'Tools', ['{{title}}']], ['courses', 'Courses', ['{{title}}']]].map(([collection, label, display]) => ({
+          name: collection, label, widget: 'relation', collection, multiple: true, required: false, max: 5,
+          search_fields: ['title'], value_field: '{{slug}}', display_fields: display,
+        })),
+      ],
+    },
   ],
 });
 

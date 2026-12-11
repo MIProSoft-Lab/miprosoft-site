@@ -145,6 +145,11 @@ publication, by its key (`doi:10.…`, `hdl:11705/…`), with its `lines`. Tool 
 course pages show their lines at the top, linking to them. A tag naming a line
 or a publication that doesn't exist stops the build.
 
+A research line can also **feature** up to five items of each type that best
+represent it (`featured:` with `publications`, `theses`, `tools` and `courses`,
+under **Featured** in the CMS). They are shown first on its page, before the
+full lists, and must be tagged with the line.
+
 To review the classification, run `npm run lines`: every research line with
 what is tagged with it, then everything that has no line. Options:
 `--line <slug>` (one line), `--untagged` (only what has no line) and

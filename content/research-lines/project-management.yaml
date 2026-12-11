@@ -1,6 +1,17 @@
 en:
   title: "Project management. Lean and agile project management"
   order: 1
+  featured:
+    publications:
+      - "doi:10.1007/s10664-026-10824-4"
+      - "doi:10.1016/j.jer.2026.07.021"
+      - "doi:10.1109/tem.2023.3264981"
+      - "doi:10.1109/mitp.2021.3139826"
+      - "doi:10.1109/access.2020.2967839"
+    courses:
+      - "especialista-direccio-projectes"
+      - "project-management"
+      - "lean-agile-project-management"
   summary: "How software projects succeed: the critical success factors behind them, especially the human ones, and how Lean and Agile approaches and standards such as the PMBOK® Guide, ISO 21500 and ISO/IEC 29110 work in companies, teams and the classroom."
   description: |
     Why do so many software projects fail, and what can organisations do about it? This line studies project management in software development and beyond, combining international standards and bodies of knowledge with Lean and Agile approaches.

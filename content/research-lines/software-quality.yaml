@@ -1,6 +1,13 @@
 en:
   title: "Software engineering. Software quality"
   order: 4
+  featured:
+    publications:
+      - "hdl:11705/JISBD/2026/139"
+      - "doi:10.1109/ms.2025.3533017"
+      - "doi:10.1016/j.cose.2014.09.003"
+      - "doi:10.1016/j.csi.2014.06.005"
+      - "doi:10.1142/s0218194014400026"
   summary: "Software quality from the perspective of processes and standards: integrating quality, IT service and information security management standards, the quality of ML systems in production, and the practices that support quality and innovation in software teams."
   description: |
     The quality of software depends on the product, but also on the processes and practices of the organisation that builds and operates it. This line approaches software quality mainly through international standards and how companies adopt them.

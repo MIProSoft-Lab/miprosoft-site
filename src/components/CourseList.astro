@@ -6,30 +6,36 @@
 //   self: the member whose profile this is, shown in bold among the instructors
 //         (the other members link to their profiles), as in author lists
 //   idPrefix: keeps the groups' ids unique if a page has more than one list
+//   flat: one list, without the per-type groups
 import { courseTypes } from '../lib/data.js';
 import { strings } from '../lib/i18n.js';
 import { localize } from '../lib/content.js';
 import { coursePageUrl, courseDates } from '../lib/courses.js';
 
-const { courses, lang, self, idPrefix = 'courses' } = Astro.props;
+const { courses, lang, self, idPrefix = 'courses', flat = false } = Astro.props;
 const t = strings(lang);
 const c = t.courses;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const profileUrl = (id) => `${base}${lang}/team/${id}/`;
 const yearOf = (course) => (course.start ?? course.end)?.year ?? '';
 
-const groups = courseTypes
-  .map((type) => ({ type, items: courses.filter((x) => x.type === type).map((x) => ({ ...x, text: localize(x.entry, lang) })) }))
-  .filter((g) => g.items.length);
+const withText = (list) => list.map((x) => ({ ...x, text: localize(x.entry, lang) }));
+const groups = flat
+  ? [{ type: 'all', items: withText(courses) }]
+  : courseTypes
+      .map((type) => ({ type, items: withText(courses.filter((x) => x.type === type)) }))
+      .filter((g) => g.items.length);
 ---
 <div class="publications courses">
   {groups.map((g) => (
     <div class="pub-group">
-      <h3>
-        <button type="button" class="group-toggle disclosure" aria-expanded="true" aria-controls={`${idPrefix}-${g.type}`}>
-          {c.typeGroups[g.type]} <span class="count">{g.items.length}</span>
-        </button>
-      </h3>
+      {!flat && (
+        <h3>
+          <button type="button" class="group-toggle disclosure" aria-expanded="true" aria-controls={`${idPrefix}-${g.type}`}>
+            {c.typeGroups[g.type]} <span class="count">{g.items.length}</span>
+          </button>
+        </h3>
+      )}
       <ol class="pubs" id={`${idPrefix}-${g.type}`}>
         {g.items.map((x, i) => {
           const textLang = x.text.translated ? undefined : x.text.lang;
