@@ -281,14 +281,6 @@ collections:
             value: doi:10.1007/978-3-642-15666-3_4
           - label: 2007 · Software process improvement through teamwork management (Lecture Notes in Computer Science (including subseries Lecture Notes in Artificial Intelligence and Lecture Notes in Bioinformatics))
             value: title:softwareprocessimprovementthroughteamworkmanagement
-          - label: Desaf́ios y limitaciones en la gestión de calidad en sistemas de aprendizaje automático en producción (Actas de las XXX Jornadas de Ingeniería del Software y Bases de Datos (JISBD 2026))
-            value: hdl:11705/JISBD/2026/139
-          - label: Evaluando los Factores Humanos en Proyectos de Software (Actas de las XXIX Jornadas de Ingeniería del Software y Bases de Datos (JISBD 2025))
-            value: hdl:11705/JISBD/2025/102
-          - label: "Inteligencia Artificial Generativa para la Captura de Requisitos: Una Revisión Sistemática (Actas de las XXX Jornadas de Ingeniería del Software y Bases de Datos (JISBD 2026))"
-            value: hdl:11705/JISBD/2026/146
-          - label: Técnicas y Aplicaciones de Inteligencia Artificial en el Ciclo de Vida de Desarrollo de Software (Actas de las XXIX Jornadas de Ingeniería del Software y Bases de Datos (JISBD 2025))
-            value: hdl:11705/JISBD/2025/110
       - name: tools
         label: Related tools
         widget: relation

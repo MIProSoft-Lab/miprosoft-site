@@ -96,7 +96,8 @@ function dedupeWorks(works) {
       return merged;
     });
   };
-  return mergeBy(mergeBy(works, byTitle), (w) => w.doi);
+  // By DOI, or by SISTEDES handle for works without one (articleKey).
+  return mergeBy(mergeBy(works, byTitle), (w) => articleKey(w));
 }
 
 const byDateDesc = (a, b) =>

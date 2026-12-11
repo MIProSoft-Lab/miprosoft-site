@@ -145,6 +145,12 @@ publication, by its key (`doi:10.…`, `hdl:11705/…`), with its `lines`. Tool 
 course pages show their lines at the top, linking to them. A tag naming a line
 or a publication that doesn't exist stops the build.
 
+To review the classification, run `npm run lines`: every research line with
+what is tagged with it, then everything that has no line. Options:
+`--line <slug>` (one line), `--untagged` (only what has no line) and
+`--details` (with abstracts and summaries, as material for a line's
+description). It prints Markdown: `npm run lines -- --details > lines.md`.
+
 The home page shows the three latest posts. The files under `content/` include a sample post, course, tool, collaborator,
 two theses with placeholder text: replace or delete them.
 
