@@ -1,6 +1,6 @@
 {
   "orcid": "0009-0000-0046-8330",
-  "lastModified": "2026-11-09",
+  "lastModified": "2026-12-11",
   "person": {
     "name": "Antonio Crespi Tobeña",
     "givenNames": "Antonio",
@@ -299,6 +299,19 @@
       "doi": "10.1007/978-3-031-71139-8_1",
       "arxiv": null,
       "url": "https://doi.org/10.1007/978-3-031-71139-8_1"
+    },
+    {
+      "putCode": 236440821,
+      "type": "journal-article",
+      "title": "Coping-Style Behaviour Identified by a Survey of Parent-of-Origin Effects in the Rat",
+      "subtitle": null,
+      "venue": "BioRxiv",
+      "date": {
+        "year": 2018
+      },
+      "doi": "10.1101/351155",
+      "arxiv": null,
+      "url": "https://publons.com/wos-op/publon/11576430/"
     }
   ],
   "peerReview": []

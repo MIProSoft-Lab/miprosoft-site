@@ -58,7 +58,7 @@
     "tldr": "The main results of this initiative have been the definition of a standardized set of processes and procedures and the development of a Process Asset Library to support project management good practices within the participant organizations.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 47,
+    "citations": 48,
     "citationsByYear": {
       "2014": 2,
       "2015": 1,
@@ -71,7 +71,7 @@
       "2022": 1,
       "2023": 2,
       "2024": 3,
-      "2025": 4,
+      "2025": 5,
       "2026": 2
     }
   },
@@ -204,10 +204,10 @@
       "status": "hybrid",
       "license": "cc-by-nc-nd"
     },
-    "citations": 13,
+    "citations": 14,
     "citationsByYear": {
       "2025": 2,
-      "2026": 11
+      "2026": 12
     }
   },
   "doi:10.1002/smr.501": {
@@ -609,7 +609,9 @@
       "2023": 1,
       "2024": 2
     },
-    "tldr": "The development of such an ontology would in effect represent a systematic refactoring of the terminology and concepts produced over four decades of software process innovation."
+    "tldr": "The development of such an ontology would in effect represent a systematic refactoring of the terminology and concepts produced over four decades of software process innovation.",
+    "abstract": "In work that is ongoing, the authors are examining the extent of software development process terminology drift. Initial findings suggest there is a degree of term confusion, with the mapping of concepts to terms lacking precision in some instances. Ontologies are concerned with identifying the concepts of relevance to a field of endeavour and mapping those concepts to terms such that term confusion is reduced. In this paper, we discuss how ontologies are developed. We also identify various sources of software process terminology. Our work to date indicates that the systematic development of a software development process ontology would be of benefit to the entire software development community. The development of such an ontology would in effect represent a systematic refactoring of the terminology and concepts produced over four decades of software process innovation.",
+    "abstractSource": "Semantic Scholar"
   },
   "doi:10.1007/978-3-319-64218-5_25": {
     "authors": [
@@ -1051,14 +1053,14 @@
     "tldr": "The ISO/IEC 15504 Security Extension details the changes that software companies should make in the software lifecycle processes for the successful implementation of the related security controls.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 46,
+    "citations": 49,
     "citationsByYear": {
       "2015": 1,
       "2016": 4,
       "2017": 3,
       "2018": 4,
       "2019": 4,
-      "2020": 8,
+      "2020": 10,
       "2021": 3,
       "2022": 6,
       "2023": 4,
@@ -1124,20 +1126,20 @@
     "tldr": "This paper analyses risk management activities throughout various selected ISO standards in order to provide the basis to improve, coordinate and interoperaterisk management activities in IT settings for various purposes related to quality management, project management, IT service management and information security management.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 152,
+    "citations": 154,
     "citationsByYear": {
       "2013": 1,
       "2015": 1,
       "2017": 20,
       "2018": 12,
       "2019": 20,
-      "2020": 21,
+      "2020": 22,
       "2021": 18,
       "2022": 13,
       "2023": 17,
       "2024": 12,
       "2025": 9,
-      "2026": 8
+      "2026": 9
     }
   },
   "doi:10.1016/j.csi.2018.04.010": {
@@ -1163,11 +1165,11 @@
     "tldr": "The Integrated Risk Management Process Assessment Model for IT Organizations in an ISO multi-standards context is developed with a Design Science research method.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 47,
+    "citations": 48,
     "citationsByYear": {
       "2018": 3,
       "2019": 3,
-      "2020": 4,
+      "2020": 5,
       "2021": 5,
       "2022": 6,
       "2023": 5,
@@ -1287,7 +1289,7 @@
     "tldr": "It is still necessary to define a method with the necessary guidelines to implement both software development processes and ITSM processes reducing the amount of effort, especially because some processes of both categories are overlapped.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 139,
+    "citations": 140,
     "citationsByYear": {
       "2012": 7,
       "2013": 8,
@@ -1298,12 +1300,12 @@
       "2018": 13,
       "2019": 10,
       "2020": 5,
-      "2021": 7,
-      "2022": 8,
+      "2021": 9,
+      "2022": 7,
       "2023": 10,
       "2024": 6,
       "2025": 3,
-      "2026": 7
+      "2026": 6
     }
   },
   "doi:10.1016/j.jer.2026.07.021": {
@@ -1357,13 +1359,13 @@
     "tldr": "Recommendations and guidelines for organizational roles transition during the Agile method adoption are proposed based on the results of a grounded theory study with 5 software teams in a large software development company in Spain.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 130,
+    "citations": 132,
     "citationsByYear": {
       "2017": 1,
-      "2018": 7,
+      "2018": 8,
       "2019": 22,
-      "2020": 16,
-      "2021": 18,
+      "2020": 15,
+      "2021": 20,
       "2022": 19,
       "2023": 18,
       "2024": 13,
@@ -1404,6 +1406,34 @@
       "2023": 2,
       "2025": 1
     }
+  },
+  "doi:10.1101/351155": {
+    "authors": [
+      "Carme Mont",
+      "Polinka Hernandez Pilego",
+      "Toni Cañete",
+      "Ignasi Oliveras",
+      "Cristóbal Río-Álamos",
+      "Gloria Blázquez",
+      "Regina López-Aumatell",
+      "Esther Martínez-Membrives",
+      "Adolf Tobeña",
+      "Jonathan Flint",
+      "Alberto Fernández-Teruel",
+      "Richard Mott"
+    ],
+    "venue": "openRxiv",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "issn": null,
+    "date": {
+      "year": 2018,
+      "month": 6
+    },
+    "abstract": "We develop theory, based on earlier work, to partition heritability into a component due to a combination of parent of origin, maternal, paternal and shared environment, and another component that estimates classical additive genetic variance. We then investigate the effects on heritability of the parental origin of alleles in outbred heterogeneous stock rats across 199 complex traits. Parent-of-origin-like heritability was on average 2.7-fold larger than classical additive heritability. Among the phenotypes with the most enhanced parent-of-origin heritability were 10 coping style behaviors, with average 3.2-fold heritability enrichment. To confirm these findings on coping behaviour, and to eliminate the possibility that the parent of origin effects are due to confounding with shared environment, we performed a reciprocal F1 cross between the behaviourally divergent RHA and RLA rat strains. We observed parent-of-origin effects on F1 rat anxiety/coping-related behavior in the Elevated Zero Maze test. Our results are the first to assess genetic parent-of-origin effects in rats, and confirm earlier findings in mice that such effects influence mammalian coping and impulsive behavior.",
+    "abstractSource": "Crossref",
+    "metadataFetched": "2026-12-11"
   },
   "doi:10.1109/access.2020.2967839": {
     "authors": [
@@ -1487,7 +1517,7 @@
     ],
     "abstract": "This column argues that we must prioritize formally defining processes to transform machine learning development from ad-hoc experimentation into a mature, assessable engineering discipline. Without a rigorous process foundation aligned with international engineering standards, advanced qualities remain fragile.",
     "abstractSource": "Semantic Scholar",
-    "openAccessUrl": "https://doi.org/10.1109/mc.2026.3658240",
+    "openAccessUrl": "https://ieeexplore.ieee.org/ielx8/2/11540003/11540031.pdf?arnumber=11540031",
     "openAccess": {
       "status": "hybrid",
       "license": "cc-by"
@@ -1550,7 +1580,7 @@
     "abstract": "Creativity drives innovation in software engineering, but various obstacles—“creativity clogs”—can block idea generation and implementation. This article identifies common challenges that limit creative thinking, examines their impact on teams, and explores ways to foster a work environment that supports innovation.",
     "abstractSource": "Semantic Scholar",
     "tldr": "Common challenges that limit creative thinking are identified, their impact on teams is examined, and ways to foster a work environment that supports innovation are explored.",
-    "openAccessUrl": "https://xplorestaging.ieee.org/ielx8/52/10952912/10852342.pdf?arnumber=10852342",
+    "openAccessUrl": "https://ieeexplore.ieee.org/ielx8/52/10952912/10852342.pdf?arnumber=10852342",
     "openAccess": {
       "status": "hybrid",
       "license": "cc-by"
@@ -1657,7 +1687,7 @@
     "abstract": "This article describes how different Lean principles and techniques have been adapted and applied to identify, analyze, and improve the value chain of a Software Project Management module in a computer science curriculum. This research is part of an initiative to improve the processes related to higher education teaching management, at a university, with the main goal of maximizing the value that is provided to students when taking a module. To represent and visualize the whole value chain of the module, the value stream mapping Lean management tool has been used. The essential module activities and the necessary elements to teach each one of these activities, from the first session to the final mark, were detected, collected, and represented using diagrams. The value chain analysis and review were performed by applying Lean principles and techniques. This article details several improvements to be applied to the module to eliminate the waste that did not add value to students.",
     "abstractSource": "Semantic Scholar",
     "tldr": "Improvements to be applied to the value chain of a Software Project Management module to eliminate the waste that did not add value to students are detailed.",
-    "openAccessUrl": "https://doi.org/10.1109/tem.2023.3264981",
+    "openAccessUrl": "https://ieeexplore.ieee.org/ielx7/17/10339242/10108073.pdf?arnumber=10108073",
     "openAccess": {
       "status": "hybrid",
       "license": "cc-by"
@@ -1692,10 +1722,10 @@
       "status": "hybrid",
       "license": "cc-by-nc-nd"
     },
-    "citations": 9,
+    "citations": 10,
     "citationsByYear": {
       "2025": 2,
-      "2026": 7
+      "2026": 8
     },
     "date": {
       "year": 2025,
