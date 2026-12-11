@@ -372,7 +372,7 @@ collections:
   - name: research-lines
     label: Research lines
     label_singular: Research line
-    description: The research lines shown on the Research page. Each one has a page of its own listing its publications (chosen here) and the theses, tools, courses and news posts that name it in their “Research lines”.
+    description: The research lines shown on the Research page. Each one has a page of its own listing the publications, theses, tools, courses and news posts that name it in their “Research lines”.
     folder: content/research-lines
     extension: yaml
     format: yaml
@@ -412,13 +412,38 @@ collections:
         required: false
         options: *a1
         hint: Group members working on this line; they link to their profiles.
-      - name: publications
-        label: Publications
-        widget: select
-        multiple: true
-        required: false
-        hint: The group’s publications (journal articles, conference papers…) in this line, listed on its page. They come from ORCID, so they are chosen here; theses, tools, courses and news posts are tagged in their own entries.
-        options: *a2
+  - name: publications
+    label: Publications
+    description: The group’s publications come from ORCID. Here you tag each one with its research lines, so it is listed on their pages.
+    files:
+      - name: lines
+        label: Research lines of publications
+        file: content/publication-lines.yaml
+        format: yaml
+        fields:
+          - name: publications
+            label: Publications
+            label_singular: Publication
+            widget: list
+            required: false
+            hint: "One row per publication: choose the publication and its research lines. A publication without a row (or without lines) is not on any line’s page."
+            summary: "{{fields.publication}} → {{fields.lines}}"
+            fields:
+              - name: publication
+                label: Publication
+                widget: select
+                options: *a2
+              - name: lines
+                label: Research lines
+                widget: relation
+                collection: research-lines
+                multiple: true
+                required: false
+                search_fields:
+                  - title
+                value_field: "{{slug}}"
+                display_fields:
+                  - title
   - name: theses
     label: Theses
     label_singular: Thesis

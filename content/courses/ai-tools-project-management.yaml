@@ -1,5 +1,8 @@
 en:
   title: University Microcredential in Artificial Intelligence Tools for Project Management
+  lines:
+    - ai-for-software-projects
+    - project-management
   order: 1
   type: microcredential
   summary: How to use generative AI tools effectively, creatively and responsibly when managing projects, knowing what they can and cannot do. It covers AI tools for project management, writing the planning, monitoring and closing documents with AI, organisation and creativity, prompts for a project manager's assistant, and good practices in the workplace. For professionals from any sector; no previous training is needed.

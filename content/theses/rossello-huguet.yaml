@@ -1,5 +1,7 @@
 en:
   title: "La intel·ligència artificial com a eina de suport en el desenvolupament de projectes de software"
+  lines:
+    - ai-for-software-projects
   student: Aina Rossello Huguet
   type: bachelor
   status: ongoing

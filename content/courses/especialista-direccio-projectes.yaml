@@ -1,5 +1,7 @@
 en:
   title: University Specialist in Project Management
+  lines:
+    - project-management
   type: postgraduate
   summary: A UIB postgraduate degree of 30 ECTS, now in its 15th edition, that prepares professionals to plan, execute, monitor and close projects following the PMBOK® Guide, and for the PMP® certification exam of the Project Management Institute (PMI®).
   instructors:

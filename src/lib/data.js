@@ -349,22 +349,14 @@ export const collaborators = loadCollection('collaborators', ({ entry, id, order
 }, { name: (c) => c.name });
 
 // The group's research lines. Each one has its own page listing what is tagged
-// with it: its `publications` (the group's works, by workKey, chosen in the
-// line itself because they come from ORCID), and the theses, tools, courses
-// and news posts that list the line in their `lines`.
-const workByKey = (key) => group.works.find((w) => workKey(w).toLowerCase() === String(key).trim().toLowerCase());
-export const researchLines = loadCollection('research-lines', ({ entry, id, order, base: b }) => {
-  const keys = [].concat(b.publications ?? []).filter(Boolean);
-  const missing = keys.filter((k) => !workByKey(k));
-  if (missing.length) throw new Error(`${entry.path}: publications not found: ${missing.join(', ')}`);
-  return {
-    entry,
-    id,
-    order,
-    members: peopleOf(b.members),
-    publications: [...new Set(keys.map(workByKey))].sort(byDateDesc),
-  };
-});
+// with it: the publications, theses, tools, courses and news posts that name
+// it in their `lines`.
+export const researchLines = loadCollection('research-lines', ({ entry, id, order, base: b }) => ({
+  entry,
+  id,
+  order,
+  members: peopleOf(b.members),
+}));
 
 // The research lines an entry is tagged with (its `lines`), by slug. A line
 // that doesn't exist stops the build.
@@ -374,6 +366,25 @@ function linesOf(b, entry) {
   const missing = ids.filter((x) => !lineIds.has(x));
   if (missing.length) throw new Error(`${entry.path}: research lines not found: ${missing.join(', ')}`);
   return ids;
+}
+
+// Publications come from ORCID, so their tags are kept apart, in
+// content/publication-lines.yaml (edited in the CMS under Publications):
+//   publications:
+//     - publication: doi:10.1016/j.future.2026.108873   # its workKey
+//       lines: [intelligent-systems-engineering]
+// Each of the group's works gets `lines` (empty if untagged).
+const PUBLICATION_LINES = 'content/publication-lines.yaml';
+{
+  const byKey = new Map(group.works.map((w) => [workKey(w).toLowerCase(), w]));
+  for (const w of group.works) w.lines = [];
+  for (const row of readYaml(PUBLICATION_LINES).publications ?? []) {
+    const key = String(row?.publication ?? '').trim();
+    if (!key) continue;
+    const work = byKey.get(key.toLowerCase());
+    if (!work) throw new Error(`${PUBLICATION_LINES}: publication not found: ${key}`);
+    work.lines = [...new Set([...work.lines, ...linesOf(row, { path: `${PUBLICATION_LINES} (${key})` })])];
+  }
 }
 
 // Courses taught by members of the group, current and past: newest first, by
@@ -461,14 +472,13 @@ export const toolsFor = (tag) => tools.filter((x) => x.tags.includes(tag));
 // What is tagged with a research line, for its page (news posts are in
 // lib/news.js: postsAbout('lines', id)).
 export const lineItems = (line) => ({
-  publications: line.publications,
+  publications: group.works.filter((w) => w.lines.includes(line.id)),
   theses: theses.filter((x) => x.lines.includes(line.id)),
   tools: tools.filter((x) => x.lines.includes(line.id)),
   courses: courses.filter((x) => x.lines.includes(line.id)),
 });
-// The research lines of a thesis, tool, course… or publication, in their order.
-export const linesFor = (item) =>
-  researchLines.filter((l) => (item.lines ? item.lines.includes(l.id) : l.publications.includes(item)));
+// The research lines of a publication, thesis, tool, course…, in their order.
+export const linesFor = (item) => researchLines.filter((l) => (item.lines ?? []).includes(l.id));
 
 export function hasContent(cv, section) {
   if (section === 'theses') return cv.theses.length > 0;

@@ -29,6 +29,7 @@ Every Monday (and on every push) a GitHub Action:
 | `content/courses/<slug>.yaml` | Courses taught by members of the group, current and past (*CMS*) |
 | `content/tools/<slug>/index.yaml` | Tools the group has developed, tagged `research`, `teaching` or both, with their images beside it: each is listed as a card on the Tools page of its sections and has a page of its own (*CMS*) |
 | `content/research-lines/<slug>.yaml` | Research lines (*CMS*) |
+| `content/publication-lines.yaml` | The research lines of each publication (*CMS*) |
 | `content/theses/<slug>.yaml` | PhD, master's and bachelor's theses supervised by members (*CMS*) |
 | `content/collaborators/<slug>.yaml` | Collaborators shown on the team page (*CMS*) |
 | `content/translations/<lang>.yaml` | Interface texts: menus, labels, buttons (*CMS*) |
@@ -135,13 +136,14 @@ in English.
 
 ### Research lines
 
-Each research line has a page listing what belongs to it. Theses, tools,
+Each research line has a page listing what is tagged with it. Theses, tools,
 courses and news posts are tagged in their own entries, with **Research lines**
 (`lines: [project-management]`, by the line's slug). Publications come from
-ORCID, so they are chosen in the research line itself, under **Publications**
-(`publications: [doi:10.…, hdl:11705/…]`, as news posts do). Tool and course
-pages show their lines at the top, linking to them. A tag naming a line or a
-publication that doesn't exist stops the build.
+ORCID and have no entry of their own, so their tags are in
+`content/publication-lines.yaml` (**Publications** in the CMS): one row per
+publication, by its key (`doi:10.…`, `hdl:11705/…`), with its `lines`. Tool and
+course pages show their lines at the top, linking to them. A tag naming a line
+or a publication that doesn't exist stops the build.
 
 The home page shows the three latest posts. The files under `content/` include a sample post, course, tool, collaborator,
 two theses with placeholder text: replace or delete them.

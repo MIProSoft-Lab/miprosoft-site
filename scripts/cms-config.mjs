@@ -219,7 +219,7 @@ const researchLines = folderCollection({
   name: 'research-lines',
   label: 'Research lines',
   label_singular: 'Research line',
-  description: 'The research lines shown on the Research page. Each one has a page of its own listing its publications (chosen here) and the theses, tools, courses and news posts that name it in their “Research lines”.',
+  description: 'The research lines shown on the Research page. Each one has a page of its own listing the publications, theses, tools, courses and news posts that name it in their “Research lines”.',
   summary: '{{title}}',
   sortable_fields: ['order', 'title'],
   fields: [
@@ -228,11 +228,6 @@ const researchLines = folderCollection({
     { name: 'summary', label: 'Summary', widget: 'text', i18n: true, required: false, hint: 'One or two sentences, shown under the title.' },
     { name: 'description', label: 'Description', widget: 'markdown', i18n: true, required: false, hint: 'Topics, projects, results… Optional. A code block with the language “cite” holding a DOI of one of the group’s publications (e.g. doi:10.1002/cae.21990), or a BibTeX entry, shows a box to cite it in IEEE, APA, Chicago, BibTeX and RIS.' },
     memberSelect('members', 'Researchers', 'Group members working on this line; they link to their profiles.'),
-    {
-      name: 'publications', label: 'Publications', widget: 'select', multiple: true, required: false,
-      hint: 'The group’s publications (journal articles, conference papers…) in this line, listed on its page. They come from ORCID, so they are chosen here; theses, tools, courses and news posts are tagged in their own entries.',
-      options: publicationOptions,
-    },
   ],
 });
 
@@ -320,6 +315,36 @@ const collaborators = folderCollection({
   ],
 });
 
+// Publications come from ORCID and have no entry of their own here, so their
+// research lines are one list: a row per publication (content/publication-lines.yaml).
+const publications = {
+  name: 'publications',
+  label: 'Publications',
+  description: 'The group’s publications come from ORCID. Here you tag each one with its research lines, so it is listed on their pages.',
+  files: [
+    {
+      name: 'lines',
+      label: 'Research lines of publications',
+      file: 'content/publication-lines.yaml',
+      format: 'yaml',
+      fields: [
+        {
+          name: 'publications', label: 'Publications', label_singular: 'Publication', widget: 'list', required: false,
+          hint: 'One row per publication: choose the publication and its research lines. A publication without a row (or without lines) is not on any line’s page.',
+          summary: '{{fields.publication}} → {{fields.lines}}',
+          fields: [
+            { name: 'publication', label: 'Publication', widget: 'select', options: publicationOptions },
+            {
+              name: 'lines', label: 'Research lines', widget: 'relation', collection: 'research-lines', multiple: true, required: false,
+              search_fields: ['title'], value_field: '{{slug}}', display_fields: ['title'],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 const translations = {
   name: 'translations',
   label: 'Translations',
@@ -360,7 +385,7 @@ const cms = {
   media_folder: '/public/media',
   public_folder: '/media',
   i18n: { structure: 'single_file', locales: languages, default_locale: defaultLang, initial_locales: 'all' },
-  collections: [news, researchLines, theses, courses, tools, collaborators, translations],
+  collections: [news, researchLines, publications, theses, courses, tools, collaborators, translations],
 };
 
 await mkdir(new URL('public/admin/fonts/', root), { recursive: true });

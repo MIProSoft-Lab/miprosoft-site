@@ -1,5 +1,7 @@
 en:
   title: "Planificación y gestión de copias de seguridad y continuidad del negocio en sistemas críticos"
+  lines:
+    - software-process-improvement
   student: Juan Francisco Riera Fernández
   type: bachelor
   status: defended

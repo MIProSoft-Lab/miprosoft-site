@@ -1,5 +1,7 @@
 en:
   title: University Microcredential in Project Management
+  lines:
+    - project-management
   order: 2
   type: microcredential
   summary: Project management based on the PMBOK® Guide of the Project Management Institute (PMI), from scope, schedule and stakeholders to the team, communications, costs, procurement, risks and quality, with visual Kanban boards and support tools, through to monitoring, change management and closing. Participants prepare the main plans and reports of a project, and complete the more than 35 hours of project management training required for the PMP® certification. For professionals from any sector; no previous training is needed.

@@ -1,0 +1,260 @@
+# The research lines of the group's publications. Publications come from ORCID,
+# so their tags are kept here: one entry per publication, by its key (DOI,
+# SISTEDES handle or title, as in the CMS), with the slugs of its research lines
+# (content/research-lines/). Edited in the CMS under Publications.
+publications:
+  # 2027 · Process standardization for machine learning systems: A reference model based on international standards
+  - publication: "doi:10.1016/j.future.2026.108873"
+    lines: [intelligent-systems-engineering, software-process-improvement]
+  # 2026 · Decoding success: an empirical study of critical success factors in software projects
+  - publication: "doi:10.1007/s10664-026-10824-4"
+    lines: [project-management]
+  # 2026 · A critical success factor measurement framework for enhancing decision making in software projects
+  - publication: "doi:10.1016/j.jer.2026.07.021"
+    lines: [project-management]
+  # 2026 · The Missing Foundation of Machine Learning Engineering
+  - publication: "doi:10.1109/mc.2026.3658240"
+    lines: [intelligent-systems-engineering, software-process-improvement]
+  # 2026 · Desafíos y limitaciones en la gestión de calidad en sistemas de aprendizaje automático en producción
+  - publication: "hdl:11705/JISBD/2026/139"
+    lines: [intelligent-systems-engineering, software-quality]
+  # 2026 · Inteligencia Artificial Generativa para la Captura de Requisitos: Una Revisión Sistemática
+  - publication: "hdl:11705/JISBD/2026/146"
+    lines: [ai-for-software-projects]
+  # 2026 · Teaching Human Critical Success Factors in a First-Year Software Engineering Module
+  - publication: "title:teachinghumancriticalsuccessfactorsinafirstyearsoftwareengineeringmodule"
+    lines: [project-management]
+  # 2026 · Machine Learning-Driven Shoreline Extraction and Beach Seagrass Wrack Detection from Beach Imaging Systems
+  - publication: "doi:10.1007/978-3-032-15477-4_62"
+    lines: []
+  # 2026 · Improving Underwater Fish Detection and Tracking via Temporal Modeling and Deformable Convolutions
+  - publication: "doi:10.5220/0014346800004084"
+    lines: []
+  # 2025 · Creativity Clogs: Identifying and Addressing Barriers to Innovation
+  - publication: "doi:10.1109/ms.2025.3533017"
+    lines: []
+  # 2025 · Lifecycle Models in Machine Learning Development
+  - publication: "doi:10.1111/exsy.70029"
+    lines: [intelligent-systems-engineering, software-process-improvement]
+  # 2025 · Desarrollo de un Marco de Factores Críticos de Éxito en Proyectos de Software
+  - publication: "hdl:11705/JISBD/2025/101"
+    lines: [project-management]
+  # 2025 · Evaluando los Factores Humanos en Proyectos de Software
+  - publication: "hdl:11705/JISBD/2025/102"
+    lines: [project-management]
+  # 2025 · Towards a Process Reference Model for Machine Learning Applications: Challenges and Opportunities
+  - publication: "title:towardsaprocessreferencemodelformachinelearningapplicationschallengesandopportunities"
+    lines: [intelligent-systems-engineering, software-process-improvement]
+  # 2025 · Técnicas y Aplicaciones de Inteligencia Artificial en el Ciclo de Vida de Desarrollo de Software
+  - publication: "hdl:11705/JISBD/2025/110"
+    lines: [ai-for-software-projects]
+  # 2024 · A Study of Factors That Influence the Software Project Success
+  - publication: "doi:10.1002/smr.2735"
+    lines: [project-management]
+  # 2024 · BWILD: Beach seagrass Wrack Identification Labelled Dataset
+  - publication: "doi:10.5281/zenodo.12698764"
+    lines: []
+  # 2024 · Empowering Software Project Success: Guidelines to Enhance the Impact of Human Critical Success Factors
+  - publication: "doi:10.1007/978-3-031-71139-8_1"
+    lines: [project-management]
+  # 2024 · Applying Lean to Improve Software Project Management Education
+  - publication: "doi:10.1109/tem.2023.3264981"
+    lines: [project-management]
+  # 2022 · Investigating the Use of Artificial Intelligence (AI) in Educational Settings: A Systematic Review
+  - publication: "doi:10.1007/978-3-031-15559-8_1"
+    lines: []
+  # 2022 · Fake Agile: What s It and How to Avoid It?
+  - publication: "doi:10.1109/mitp.2021.3139826"
+    lines: [project-management]
+  # 2021 · Enhancing the Student Perception on Software Project Management in Computer Science
+  - publication: "doi:10.1109/te.2020.2998429"
+    lines: [project-management]
+  # 2020 · Agile Transition and Adoption Frameworks, Issues and Factors: A Systematic Mapping
+  - publication: "doi:10.1109/access.2020.2967839"
+    lines: [project-management, software-process-improvement]
+  # 2020 · Building an Environment for Agility: A Releasable Inventory Tool
+  - publication: "doi:10.1007/978-3-030-56441-4_44"
+    lines: [project-management]
+  # 2020 · Supporting the deployment of ISO-based project management processes with agile metrics
+  - publication: "doi:10.1016/j.csi.2019.103405"
+    lines: [project-management, software-process-improvement]
+  # 2019 · ISO 31000-based integrated risk management process assessment model for IT organizations
+  - publication: "doi:10.1002/smr.1984"
+    lines: [software-process-improvement]
+  # 2019 · Image Based Diagnosis for Agile Coaching
+  - publication: "doi:10.1007/978-3-030-28005-5_37"
+    lines: [project-management]
+  # 2019 · Lean and agile software process improvement in traditional and agile environments
+  - publication: "doi:10.1002/smr.1986"
+    lines: [project-management, software-process-improvement]
+  # 2018 · Agile software process improvement: a collaborative game toolbox
+  - publication: "doi:10.1049/iet-sen.2018.5096"
+    lines: [project-management, software-process-improvement]
+  # 2018 · Being Agile While Coaching Teams Using Their Own Data
+  - publication: "doi:10.1007/978-3-319-97925-0_36"
+    lines: [project-management]
+  # 2018 · Experiences on the use of a game for improving learning and assessing knowledge
+  - publication: "doi:10.1002/cae.21990"
+    lines: [project-management]
+  # 2018 · Integrated risk management process assessment model for IT organizations based on ISO 31000 in an ISO multi-standards context
+  - publication: "doi:10.1016/j.csi.2018.04.010"
+    lines: [software-process-improvement]
+  # 2018 · Software process improvement and capability determination conference 2017
+  - publication: "doi:10.1016/j.csi.2018.05.002"
+    lines: [software-process-improvement]
+  # 2018 · SPI with Retrospectives: A Case Study
+  - publication: "doi:10.1007/978-3-319-97925-0_39"
+    lines: [project-management, software-process-improvement]
+  # 2017 · A Game Toolbox for Process Improvement in Agile Teams
+  - publication: "doi:10.1007/978-3-319-64218-5_25"
+    lines: [project-management, software-process-improvement]
+  # 2017 · Developing an Integrated Risk Management Process Model for IT Settings in an ISO Multi-standards Context
+  - publication: "doi:10.1007/978-3-319-67383-7_24"
+    lines: [software-process-improvement]
+  # 2017 · How to Elicit Processes for an ISO-Based Integrated Risk Management Process Reference Model in IT Settings?
+  - publication: "doi:10.1007/978-3-319-64218-5_4"
+    lines: [software-process-improvement]
+  # 2017 · Integrating risk management in IT settings from ISO standards and management systems perspectives
+  - publication: "doi:10.1016/j.csi.2016.11.010"
+    lines: [software-process-improvement]
+  # 2017 · Preface
+  - publication: "title:preface"
+    lines: []
+  # 2017 · Towards the Development of a Sequential Framework for Agile Adoption
+  - publication: "doi:10.1007/978-3-319-67383-7_3"
+    lines: [project-management, software-process-improvement]
+  # 2017 · Transition of organizational roles in Agile transformation process: A grounded theory approach
+  - publication: "doi:10.1016/j.jss.2017.07.008"
+    lines: [project-management]
+  # 2017 · Lean and agile software process improvement - An overview and outlook
+  - publication: "doi:10.1007/978-3-319-64218-5_38"
+    lines: [project-management, software-process-improvement]
+  # 2016 · Agile retrospective games for different team development phases
+  - publication: "title:agileretrospectivegamesfordifferentteamdevelopmentphases"
+    lines: [project-management]
+  # 2016 · An Investigation of Software Development Process Terminology
+  - publication: "doi:10.1007/978-3-319-38980-6_25"
+    lines: [software-process-improvement]
+  # 2016 · How to Integrate Risk Management in IT Settings Within Management Systems? Comparison and Integration Perspectives from ISO Standards
+  - publication: "doi:10.1007/978-3-319-38980-6_19"
+    lines: [software-process-improvement]
+  # 2016 · Lessons learned from 4-year empowering project management with TALAIA OpenPPM
+  - publication: "doi:10.1002/smr.1827"
+    lines: [project-management]
+  # 2016 · Process Improving by Playing: Implementing Best Practices through Business Games
+  - publication: "doi:10.1007/978-3-319-44817-6_18"
+    lines: [project-management, software-process-improvement]
+  # 2016 · Refactoring Software Development Process Terminology Through the Use of Ontology
+  - publication: "doi:10.1007/978-3-319-44817-6_4"
+    lines: [software-process-improvement]
+  # 2015 · Implementing information security best practices on software lifecycle processes: The ISO/IEC 15504 Security Extension
+  - publication: "doi:10.1016/j.cose.2014.09.003"
+    lines: [software-quality, software-process-improvement]
+  # 2015 · Integrating IT service management requirements into the organizational management system
+  - publication: "doi:10.1016/j.csi.2014.06.005"
+    lines: [software-quality, software-process-improvement]
+  # 2015 · Process improvement with retrospective gaming in agile software development
+  - publication: "doi:10.1007/978-3-319-24647-5_23"
+    lines: [project-management, software-process-improvement]
+  # 2015 · The agile approach in industrial and software engineering project management
+  - publication: "doi:10.5937/jaes13-9577"
+    lines: [project-management]
+  # 2015 · The project management SPICE (PMSPICE) process reference model: Towards a process assessment model
+  - publication: "doi:10.1007/978-3-319-24647-5_16"
+    lines: [project-management, software-process-improvement]
+  # 2014 · A Cynefin based approach to process model tailoring and goal alignment
+  - publication: "doi:10.1109/quatic.2014.30"
+    lines: [software-process-improvement]
+  # 2014 · A project management improvement program according to ISO/IEC 29110 and PMBOK®
+  - publication: "doi:10.1002/smr.1665"
+    lines: [project-management, software-process-improvement]
+  # 2014 · A successful case of software process improvement programme implementation
+  - publication: "doi:10.4018/978-1-4666-5182-1.ch014"
+    lines: [software-quality, software-process-improvement]
+  # 2014 · An Integrated Environment to Support Project Management in VSEs
+  - publication: "doi:10.1007/978-3-662-43896-1_3"
+    lines: [project-management]
+  # 2014 · Development of the project management SPICE (PMSPICE) framework
+  - publication: "title:developmentoftheprojectmanagementspicepmspiceframework"
+    lines: [project-management, software-process-improvement]
+  # 2014 · Integración de Estándares de Gestión de TI mediante MIN-ITs
+  - publication: "doi:10.4304/risti.e1.31-45"
+    lines: [software-quality, software-process-improvement]
+  # 2014 · MIN-ITs: A Framework for Integration of IT Management Standards in Mature Environments
+  - publication: "doi:10.1142/s0218194014400026"
+    lines: [software-quality, software-process-improvement]
+  # 2014 · Personal environment for teaching management in higher education
+  - publication: "title:personalenvironmentforteachingmanagementinhighereducation"
+    lines: [project-management]
+  # 2014 · Personal environment for teaching management in higher education,Entorno personal de gestión docente en universidades
+  - publication: "doi:10.1109/cisti.2014.6876972"
+    lines: [project-management]
+  # 2014 · The evaluation of the IT service quality measurement framework in industry
+  - publication: "doi:10.1007/s40171-013-0052-7"
+    lines: [software-quality]
+  # 2013 · Software project management in small and very small entities
+  - publication: "title:softwareprojectmanagementinsmallandverysmallentities"
+    lines: [project-management]
+  # 2013 · Software project management in small and very small entities,Gestión de proyectos de software en pequeñas y micro empresas
+  - publication: "title:softwareprojectmanagementinsmallandverysmallentitiesgestiondeproyectosdesoftwareenpequenasymicroempresas"
+    lines: [project-management]
+  # 2012 · Application of PMBOK® to the management of teaching in universities
+  - publication: "title:applicationofpmboktothemanagementofteachinginuniversities"
+    lines: [project-management]
+  # 2012 · Applying PMBOK (R) to teaching management in universities
+  - publication: "title:applyingpmbokrtoteachingmanagementinuniversities"
+    lines: [project-management]
+  # 2012 · Applying PMBOK® to teaching management in universities
+  - publication: "title:applyingpmboktoteachingmanagementinuniversities"
+    lines: [project-management]
+  # 2012 · Communications in Computer and Information Science: Preface
+  - publication: "title:communicationsincomputerandinformationsciencepreface"
+    lines: []
+  # 2012 · IT Service Management Process Improvement based on ISO/IEC 15504: A systematic review
+  - publication: "doi:10.1016/j.infsof.2011.11.002"
+    lines: [software-process-improvement]
+  # 2012 · Improving the tendering process through the deployment of PMBOK®
+  - publication: "doi:10.1007/978-3-642-30439-2_16"
+    lines: [project-management]
+  # 2012 · Application of PMBOK (R) to the management of teaching in universities
+  - publication: "title:applicationofpmbokrtothemanagementofteachinginuniversities"
+    lines: [project-management]
+  # 2012 · Improving the Tendering Process through the Deployment of PMBOK (R)
+  - publication: "title:improvingthetenderingprocessthroughthedeploymentofpmbokr"
+    lines: [project-management]
+  # 2012 · Lessons learned from an ISO/IEC 15504 SPI programme in a company
+  - publication: "doi:10.1002/smr.501"
+    lines: [software-process-improvement]
+  # 2011 · A Software Tool to Support the Integrated Management of Software Projects in Mature SMEs
+  - publication: "title:asoftwaretooltosupporttheintegratedmanagementofsoftwareprojectsinmaturesmes"
+    lines: [project-management]
+  # 2011 · An ISO/IEC 15504 security extension
+  - publication: "doi:10.1007/978-3-642-21233-8-6"
+    lines: [software-quality, software-process-improvement]
+  # 2011 · ISO/IEC 15504-5 best practices for IT service management
+  - publication: "doi:10.1007/978-3-642-22206-1"
+    lines: [software-process-improvement]
+  # 2011 · MiProJOC: A Software tool for Teaching support and Evaluation of Knowledge
+  - publication: "title:miprojocasoftwaretoolforteachingsupportandevaluationofknowledge"
+    lines: [project-management]
+  # 2011 · MiProJOC: A software tool support for teaching and assessment of knowledge
+  - publication: "title:miprojocasoftwaretoolsupportforteachingandassessmentofknowledge"
+    lines: [project-management]
+  # 2010 · Team SPICE: A SPICE-Based Teamwork Assessment Model
+  - publication: "title:iteamispiceaspicebasedteamworkassessmentmodel"
+    lines: [project-management, software-process-improvement]
+  # 2010 · Application of ISO/IEC 15504 in very small enterprises
+  - publication: "doi:10.1007/978-3-642-15666-3_26"
+    lines: [software-process-improvement]
+  # 2010 · ISO/IEC 15504 best practices to facilitate ISO/IEC 27000 implementation
+  - publication: "title:isoiec15504bestpracticestofacilitateisoiec27000implementation"
+    lines: [software-quality, software-process-improvement]
+  # 2010 · SETE: software tools for the evaluation of team work
+  - publication: "title:setesoftwaretoolsfortheevaluationofteamwork"
+    lines: [project-management]
+  # 2010 · Team SPICE: A SPICE-based teamwork assessment model
+  - publication: "doi:10.1007/978-3-642-15666-3_4"
+    lines: [project-management, software-process-improvement]
+  # 2007 · Software process improvement through teamwork management
+  - publication: "title:softwareprocessimprovementthroughteamworkmanagement"
+    lines: [project-management, software-process-improvement]

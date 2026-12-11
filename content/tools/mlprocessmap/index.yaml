@@ -1,5 +1,8 @@
 en:
   title: MLProcessMap
+  lines:
+    - intelligent-systems-engineering
+    - software-process-improvement
   order: 1
   image: logo.svg
   tags:

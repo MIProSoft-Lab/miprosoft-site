@@ -1,5 +1,7 @@
 en:
   title: Intensive Course in Project Management
+  lines:
+    - project-management
   type: in-house
   summary: A 36-hour introduction to project management based on the PMBOK® Guide of the Project Management Institute (PMI), from scope, tasks and schedule to the team, budget, risks and quality, taught through a practical case. It provides the more than 35 hours of project management training required for the PMP® certification. For professionals with or without previous experience in project management, and can be adapted for companies.
   instructors:
