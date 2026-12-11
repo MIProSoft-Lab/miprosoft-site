@@ -348,6 +348,34 @@ export const collaborators = loadCollection('collaborators', ({ entry, id, order
   };
 }, { name: (c) => c.name });
 
+// The group's research lines. Each one has its own page listing what is tagged
+// with it: its `publications` (the group's works, by workKey, chosen in the
+// line itself because they come from ORCID), and the theses, tools, courses
+// and news posts that list the line in their `lines`.
+const workByKey = (key) => group.works.find((w) => workKey(w).toLowerCase() === String(key).trim().toLowerCase());
+export const researchLines = loadCollection('research-lines', ({ entry, id, order, base: b }) => {
+  const keys = [].concat(b.publications ?? []).filter(Boolean);
+  const missing = keys.filter((k) => !workByKey(k));
+  if (missing.length) throw new Error(`${entry.path}: publications not found: ${missing.join(', ')}`);
+  return {
+    entry,
+    id,
+    order,
+    members: peopleOf(b.members),
+    publications: [...new Set(keys.map(workByKey))].sort(byDateDesc),
+  };
+});
+
+// The research lines an entry is tagged with (its `lines`), by slug. A line
+// that doesn't exist stops the build.
+const lineIds = new Set(researchLines.map((l) => l.id));
+function linesOf(b, entry) {
+  const ids = [...new Set([].concat(b.lines ?? []).map((x) => String(x).trim()).filter(Boolean))];
+  const missing = ids.filter((x) => !lineIds.has(x));
+  if (missing.length) throw new Error(`${entry.path}: research lines not found: ${missing.join(', ')}`);
+  return ids;
+}
+
 // Courses taught by members of the group, current and past: newest first, by
 // start (or end) date; courses without dates last. `order` (then the title)
 // only decides between courses that start in the same month.
@@ -370,19 +398,12 @@ export const courses = loadCollection('courses', ({ entry, id, order, base: b })
   // Courses with page text get a page of their own (/<lang>/teaching/courses/<slug>/).
   hasPage: languages.some((l) => String(entry.data[l]?.body ?? '').trim()),
   instructors: peopleOf(b.instructors, b.guestInstructors),
+  lines: linesOf(b, entry),
 }), {
   sort: (a, b) =>
     monthsOf(b.start ?? b.end) - monthsOf(a.start ?? a.end) || a.order - b.order ||
     String(a.entry.base.title ?? '').localeCompare(String(b.entry.base.title ?? '')),
 });
-
-// The group's research lines.
-export const researchLines = loadCollection('research-lines', ({ entry, id, order, base: b }) => ({
-  entry,
-  id,
-  order,
-  members: peopleOf(b.members),
-}));
 
 // PhD, master's and bachelor's theses supervised by members, newest first (by
 // year: of the defence, or of the start if ongoing; ongoing first within a year).
@@ -407,6 +428,7 @@ export const theses = loadCollection('theses', ({ entry, id, base: b }) => {
     url: b.url || '',
     // The slug of the tool the thesis developed (content/tools/<slug>/), if any.
     tool: b.tool || '',
+    lines: linesOf(b, entry),
   };
 }, { sort: (a, b) => (b.year ?? 0) - (a.year ?? 0) || b.ongoing - a.ongoing || a.title.localeCompare(b.title) });
 
@@ -431,9 +453,22 @@ export const tools = loadCollection('tools', ({ entry, id, order, base: b }) => 
     order,
     tags,
     image: b.image || '',
+    lines: linesOf(b, entry),
   };
 }, { bundles: true });
 export const toolsFor = (tag) => tools.filter((x) => x.tags.includes(tag));
+
+// What is tagged with a research line, for its page (news posts are in
+// lib/news.js: postsAbout('lines', id)).
+export const lineItems = (line) => ({
+  publications: line.publications,
+  theses: theses.filter((x) => x.lines.includes(line.id)),
+  tools: tools.filter((x) => x.lines.includes(line.id)),
+  courses: courses.filter((x) => x.lines.includes(line.id)),
+});
+// The research lines of a thesis, tool, course… or publication, in their order.
+export const linesFor = (item) =>
+  researchLines.filter((l) => (item.lines ? item.lines.includes(l.id) : l.publications.includes(item)));
 
 export function hasContent(cv, section) {
   if (section === 'theses') return cv.theses.length > 0;

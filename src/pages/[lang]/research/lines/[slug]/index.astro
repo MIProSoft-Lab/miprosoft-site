@@ -1,0 +1,110 @@
+---
+// One research line's own page: /<lang>/research/lines/<slug>/, with its
+// description and researchers, and everything on the site linked to it: its
+// publications (chosen in the line), and the theses, tools, courses and news
+// posts tagged with it (their `lines`), each in a section that opens and closes.
+import Base from '../../../../../layouts/Base.astro';
+import Section from '../../../../../components/Section.astro';
+import PeopleList from '../../../../../components/PeopleList.astro';
+import Publications from '../../../../../components/Publications.astro';
+import ThesisList from '../../../../../components/ThesisList.astro';
+import CourseList from '../../../../../components/CourseList.astro';
+import ToolCard from '../../../../../components/ToolCard.astro';
+import NewsCard from '../../../../../components/NewsCard.astro';
+import { researchLines, lineItems, members, group, config, languages, defaultLang } from '../../../../../lib/data.js';
+import { postsAbout, inLanguage } from '../../../../../lib/news.js';
+import { strings, loc } from '../../../../../lib/i18n.js';
+import { localize } from '../../../../../lib/content.js';
+import { markdown } from '../../../../../lib/markdown.js';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) => researchLines.map((line) => ({ params: { lang, slug: line.id }, props: { line } })));
+}
+
+const { lang } = Astro.params;
+const { line } = Astro.props;
+const t = strings(lang);
+const r = t.research;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const home = `${base}${lang}/`;
+const features = config.features ?? {};
+const text = localize(line.entry, lang);
+const textLang = text.translated ? undefined : text.lang;
+const html = markdown(text.description, lang);
+const items = lineItems(line);
+const news = (await postsAbout('lines', line.id)).map((p) => inLanguage(p, lang));
+
+// The sections with something in them, in this order, for the jump links.
+const sections = [
+  ['publications', r.publications, items.publications.length],
+  ['theses', r.theses, items.theses.length],
+  ['tools', t.tools.title, items.tools.length],
+  ['courses', t.courses.title, items.courses.length],
+  ['news', t.news.title, news.length],
+].filter(([, , n]) => n > 0);
+---
+<Base
+  lang={lang}
+  nav="research"
+  subnav="lines"
+  path={`research/lines/${line.id}/`}
+  title={`${text.title} — ${loc(group.name, lang, defaultLang)}`}
+  description={text.summary || t.descriptions.lines}
+  lastModified={null}
+>
+  <div slot="hero" class="page-head course-page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={home}>{t.nav.home}</a></li>
+          <li><span>{t.nav.research}</span></li>
+          <li><a href={`${home}research/lines/`}>{r.lines}</a></li>
+        </ol>
+      </nav>
+      <h1 lang={textLang}>{text.title}</h1>
+      {text.summary && <p class="lead" lang={textLang}>{text.summary}</p>}
+    </div>
+  </div>
+
+  <div class:list={['course-page', 'line-page', { 'no-aside': !line.members.length && !sections.length }]}>
+    {html ? <article class="post prose" lang={textLang} set:html={html} /> : <div />}
+    {(line.members.length > 0 || sections.length > 0) && (
+      <aside class="course-aside">
+        {line.members.length > 0 && (
+          <div class="card-people">
+            <h2>{r.people}</h2>
+            <PeopleList people={line.members} lang={lang} stacked />
+          </div>
+        )}
+        {sections.length > 0 && (
+          <ul class="line-counts">
+            {sections.map(([id, , n]) => <li><a href={`#${id}`}>{r.lineCounts[id](n)}</a></li>)}
+          </ul>
+        )}
+      </aside>
+    )}
+  </div>
+
+  {sections.length === 0 && <p class="empty">{r.lineEmpty}</p>}
+
+  <div class="line-sections">
+    {sections.map(([id, title]) => (
+      <Section id={id} title={title}>
+        {id === 'publications' && (
+          <Publications
+            works={items.publications}
+            lang={lang}
+            members={members}
+            showCitations={features.citations !== false}
+            showAbstracts={features.abstracts !== false}
+            showImpactFactor={features.impactFactor !== false}
+          />
+        )}
+        {id === 'theses' && <ThesisList theses={items.theses} lang={lang} />}
+        {id === 'tools' && <ul class="card-list">{items.tools.map((tool) => <ToolCard tool={tool} lang={lang} level={3} />)}</ul>}
+        {id === 'courses' && <CourseList courses={items.courses} lang={lang} />}
+        {id === 'news' && <div class="news-grid">{news.map((p) => <NewsCard post={p} lang={lang} />)}</div>}
+      </Section>
+    ))}
+  </div>
+</Base>

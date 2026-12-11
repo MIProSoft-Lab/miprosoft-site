@@ -19,6 +19,7 @@ const defaultLang = languages[0];
 const TEMPLATES = new Set([
   'citations', 'reviews', 'jifTooltip', 'jcrTooltip',
   'news.notTranslated', 'courses.ects', 'courses.hours',
+  ...['publications', 'theses', 'tools', 'courses', 'news'].map((k) => `research.lineCounts.${k}`),
 ]);
 
 function template(value, lang) {

@@ -44,6 +44,7 @@ const TEMPLATE_HINTS = {
   'news.notTranslated': '{language} is replaced by the name of the language the post is shown in.',
   'courses.ects': '{n} is replaced by the number of credits.',
   'courses.hours': '{n} is replaced by the number of hours.',
+  ...Object.fromEntries(['publications', 'theses', 'tools', 'courses', 'news'].map((k) => [`research.lineCounts.${k}`, `What a research line's card shows of its ${k}. {n} is replaced by the number.`])),
 };
 
 // "hIndex" -> "H index", "oaStatus" -> "Oa status"
@@ -119,6 +120,13 @@ const relatedField = (collection, label, field, hint, display = [`{{${field}}}`]
   search_fields: [field], value_field: '{{slug}}', display_fields: display, hint,
 });
 
+// The research lines an entry belongs to: it is listed on their pages.
+const linesField = (what) => ({
+  name: 'lines', label: 'Research lines', widget: 'relation', collection: 'research-lines', multiple: true, required: false,
+  search_fields: ['title'], value_field: '{{slug}}', display_fields: ['title'],
+  hint: `The research lines ${what} belongs to. It is listed on their pages (Research › Research lines).`,
+});
+
 const news = {
   name: 'news',
   label: 'News & blog',
@@ -158,6 +166,7 @@ const news = {
     relatedField('tools', 'Related tools', 'title', 'Tools the post is about. Their pages show the post under “In the news”.'),
     relatedField('theses', 'Related theses', 'title', 'Theses the post is about. They link back to the post on the Theses page and on profiles.', ['{{year}} · {{student}} · {{title}}']),
     relatedField('courses', 'Related courses', 'title', 'Courses the post is about. Their pages show the post under “In the news”.'),
+    linesField('the post'),
     // Web pages elsewhere about the same thing, e.g. the UIB's official news.
     // Per language, so each version can link the page in its own language.
     linksField({
@@ -202,6 +211,7 @@ const courses = folderCollection({
     { name: 'institution', label: 'Institution', widget: 'string', i18n: true, required: false },
     { name: 'url', label: 'Link', widget: 'string', required: false, hint: 'The official information or enrolment page. Shown as a button on the course’s own page if it has one; otherwise “More information” leads here.' },
     { name: 'body', label: 'Page text', widget: 'markdown', i18n: true, required: false, hint: 'Optional. With text here the course gets a page of its own on this site (programme, teaching staff, prices…), and “More information” leads to it instead of the link above.' },
+    linesField('the course'),
   ],
 });
 
@@ -209,7 +219,7 @@ const researchLines = folderCollection({
   name: 'research-lines',
   label: 'Research lines',
   label_singular: 'Research line',
-  description: 'The research lines shown on the Research page.',
+  description: 'The research lines shown on the Research page. Each one has a page of its own listing its publications (chosen here) and the theses, tools, courses and news posts that name it in their “Research lines”.',
   summary: '{{title}}',
   sortable_fields: ['order', 'title'],
   fields: [
@@ -218,6 +228,11 @@ const researchLines = folderCollection({
     { name: 'summary', label: 'Summary', widget: 'text', i18n: true, required: false, hint: 'One or two sentences, shown under the title.' },
     { name: 'description', label: 'Description', widget: 'markdown', i18n: true, required: false, hint: 'Topics, projects, results… Optional. A code block with the language “cite” holding a DOI of one of the group’s publications (e.g. doi:10.1002/cae.21990), or a BibTeX entry, shows a box to cite it in IEEE, APA, Chicago, BibTeX and RIS.' },
     memberSelect('members', 'Researchers', 'Group members working on this line; they link to their profiles.'),
+    {
+      name: 'publications', label: 'Publications', widget: 'select', multiple: true, required: false,
+      hint: 'The group’s publications (journal articles, conference papers…) in this line, listed on its page. They come from ORCID, so they are chosen here; theses, tools, courses and news posts are tagged in their own entries.',
+      options: publicationOptions,
+    },
   ],
 });
 
@@ -251,6 +266,7 @@ const theses = folderCollection({
       name: 'tool', label: 'Tool', widget: 'relation', collection: 'tools', search_fields: ['title'], value_field: '{{slug}}', display_fields: ['title'], required: false,
       hint: 'The tool the thesis developed, if it is on the Tools pages. The thesis then links to it.',
     },
+    linesField('the thesis'),
   ],
 });
 
@@ -281,6 +297,7 @@ const tools = folderCollection({
       example: 'Try it',
       hint: 'Shown on the tool’s page, and the first one also on its card. The first one is shown as a button, e.g. the tool itself (unless it is a GitHub link: the code alone is never the button); then a demo, the code, a paper… Each language has its own list, so the texts can be translated; if a language has none, the default language’s are shown.',
     }),
+    linesField('the tool'),
   ],
 });
 

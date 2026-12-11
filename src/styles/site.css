@@ -647,6 +647,19 @@ h2 .count, h3 .count {
 .card-side { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.6rem 1.75rem; background: var(--tint); }
 /* Without a side panel, the text takes the full width. */
 .card:not(:has(.card-side)) { grid-template-columns: 1fr; }
+/* Research lines: what is linked to each one, and the link to its page. */
+.card-title a { color: var(--fg); }
+.card-title a:hover { color: var(--accent); }
+.line-card-counts { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.line-card-counts a { color: inherit; }
+.line-card-counts a:hover { color: var(--accent); }
+.line-more { align-self: flex-start; margin-top: 0.3rem; }
+/* A research line's page: description and side panel, then a section per kind. */
+.line-page.no-aside { grid-template-columns: 1fr; }
+.line-counts { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; padding: 0; list-style: none; font-weight: 700; font-size: 0.9rem; }
+.line-page + .empty { margin-top: 2rem; }
+.line-sections { margin-top: 3rem; }
+.line-sections .card-list { gap: 1rem; }
 /* Markdown text (a research line's description). */
 .card-text { font-size: 1rem; max-width: 46rem; }
 .card-text > :last-child { margin-bottom: 0; }

@@ -110,7 +110,7 @@ collections:
         multiple: true
         required: false
         hint: The group’s publications the post is about. They are listed at the end of the post, and each one links back to it in the publication lists.
-        options:
+        options: &a2
           - label: "2027 · Process standardization for machine learning systems: A reference model based on international standards (Future Generation Computer Systems)"
             value: doi:10.1016/j.future.2026.108873
           - label: "2026 · Decoding success: an empirical study of critical success factors in software projects (Empirical Software Engineering)"
@@ -325,6 +325,18 @@ collections:
         display_fields:
           - "{{title}}"
         hint: Courses the post is about. Their pages show the post under “In the news”.
+      - name: lines
+        label: Research lines
+        widget: relation
+        collection: research-lines
+        multiple: true
+        required: false
+        search_fields:
+          - title
+        value_field: "{{slug}}"
+        display_fields:
+          - title
+        hint: The research lines the post belongs to. It is listed on their pages (Research › Research lines).
       - name: links
         label: Links
         widget: list
@@ -360,7 +372,7 @@ collections:
   - name: research-lines
     label: Research lines
     label_singular: Research line
-    description: The research lines shown on the Research page.
+    description: The research lines shown on the Research page. Each one has a page of its own listing its publications (chosen here) and the theses, tools, courses and news posts that name it in their “Research lines”.
     folder: content/research-lines
     extension: yaml
     format: yaml
@@ -400,6 +412,13 @@ collections:
         required: false
         options: *a1
         hint: Group members working on this line; they link to their profiles.
+      - name: publications
+        label: Publications
+        widget: select
+        multiple: true
+        required: false
+        hint: The group’s publications (journal articles, conference papers…) in this line, listed on its page. They come from ORCID, so they are chosen here; theses, tools, courses and news posts are tagged in their own entries.
+        options: *a2
   - name: theses
     label: Theses
     label_singular: Thesis
@@ -507,6 +526,18 @@ collections:
           - title
         required: false
         hint: The tool the thesis developed, if it is on the Tools pages. The thesis then links to it.
+      - name: lines
+        label: Research lines
+        widget: relation
+        collection: research-lines
+        multiple: true
+        required: false
+        search_fields:
+          - title
+        value_field: "{{slug}}"
+        display_fields:
+          - title
+        hint: The research lines the thesis belongs to. It is listed on their pages (Research › Research lines).
   - name: courses
     label: Courses
     label_singular: Course
@@ -647,6 +678,18 @@ collections:
         i18n: true
         required: false
         hint: Optional. With text here the course gets a page of its own on this site (programme, teaching staff, prices…), and “More information” leads to it instead of the link above.
+      - name: lines
+        label: Research lines
+        widget: relation
+        collection: research-lines
+        multiple: true
+        required: false
+        search_fields:
+          - title
+        value_field: "{{slug}}"
+        display_fields:
+          - title
+        hint: The research lines the course belongs to. It is listed on their pages (Research › Research lines).
   - name: tools
     label: Tools
     label_singular: Tool
@@ -724,6 +767,18 @@ collections:
             pattern:
               - ^(https?://|mailto:)
               - A full address starting with https:// (or mailto:)
+      - name: lines
+        label: Research lines
+        widget: relation
+        collection: research-lines
+        multiple: true
+        required: false
+        search_fields:
+          - title
+        value_field: "{{slug}}"
+        display_fields:
+          - title
+        hint: The research lines the tool belongs to. It is listed on their pages (Research › Research lines).
   - name: collaborators
     label: Collaborators
     label_singular: Collaborator
@@ -975,6 +1030,108 @@ collections:
                 i18n: true
                 required: false
                 widget: string
+              - name: lineMore
+                label: Line more
+                i18n: true
+                required: false
+                widget: string
+              - name: lineEmpty
+                label: Line empty
+                i18n: true
+                required: false
+                widget: string
+              - name: lineCounts
+                label: Line counts
+                i18n: true
+                required: false
+                widget: object
+                collapsed: true
+                fields:
+                  - name: publications
+                    label: Publications
+                    i18n: true
+                    required: false
+                    hint: What a research line's card shows of its publications. {n} is replaced by the number.
+                    widget: object
+                    fields:
+                      - name: one
+                        label: Exactly one
+                        widget: string
+                        i18n: true
+                        required: false
+                      - name: other
+                        label: Any other number
+                        widget: string
+                        i18n: true
+                        required: false
+                  - name: theses
+                    label: Theses
+                    i18n: true
+                    required: false
+                    hint: What a research line's card shows of its theses. {n} is replaced by the number.
+                    widget: object
+                    fields:
+                      - name: one
+                        label: Exactly one
+                        widget: string
+                        i18n: true
+                        required: false
+                      - name: other
+                        label: Any other number
+                        widget: string
+                        i18n: true
+                        required: false
+                  - name: tools
+                    label: Tools
+                    i18n: true
+                    required: false
+                    hint: What a research line's card shows of its tools. {n} is replaced by the number.
+                    widget: object
+                    fields:
+                      - name: one
+                        label: Exactly one
+                        widget: string
+                        i18n: true
+                        required: false
+                      - name: other
+                        label: Any other number
+                        widget: string
+                        i18n: true
+                        required: false
+                  - name: courses
+                    label: Courses
+                    i18n: true
+                    required: false
+                    hint: What a research line's card shows of its courses. {n} is replaced by the number.
+                    widget: object
+                    fields:
+                      - name: one
+                        label: Exactly one
+                        widget: string
+                        i18n: true
+                        required: false
+                      - name: other
+                        label: Any other number
+                        widget: string
+                        i18n: true
+                        required: false
+                  - name: news
+                    label: News
+                    i18n: true
+                    required: false
+                    hint: What a research line's card shows of its news. {n} is replaced by the number.
+                    widget: object
+                    fields:
+                      - name: one
+                        label: Exactly one
+                        widget: string
+                        i18n: true
+                        required: false
+                      - name: other
+                        label: Any other number
+                        widget: string
+                        i18n: true
+                        required: false
           - name: courses
             label: Courses
             i18n: true

@@ -35,6 +35,24 @@ research:
   support: Con el apoyo de
   tool: Herramienta
   document: Documento
+  lineMore: Más sobre esta línea
+  lineEmpty: Todavía no hay nada en la web vinculado a esta línea de investigación.
+  lineCounts:
+    publications:
+      one: "{n} publicación"
+      other: "{n} publicaciones"
+    theses:
+      one: "{n} tesis o trabajo"
+      other: "{n} tesis y trabajos"
+    tools:
+      one: "{n} herramienta"
+      other: "{n} herramientas"
+    courses:
+      one: "{n} curso"
+      other: "{n} cursos"
+    news:
+      one: "{n} noticia"
+      other: "{n} noticias"
 courses:
   title: Formación
   lead: Cursos impartidos por miembros del grupo de investigación.

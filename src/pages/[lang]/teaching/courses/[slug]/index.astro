@@ -6,10 +6,11 @@
 import RelatedNews from '../../../../../components/RelatedNews.astro';
 import Base from '../../../../../layouts/Base.astro';
 import PeopleList from '../../../../../components/PeopleList.astro';
-import { courses, group, languages, defaultLang } from '../../../../../lib/data.js';
+import { courses, linesFor, group, languages, defaultLang } from '../../../../../lib/data.js';
 import { strings, loc } from '../../../../../lib/i18n.js';
 import { courseText, courseFacts } from '../../../../../lib/courses.js';
 import { renderMarkdown } from '../../../../../lib/bundle.js';
+import { localize } from '../../../../../lib/content.js';
 
 export function getStaticPaths() {
   return languages.flatMap((lang) => courses.filter((c) => c.hasPage).map((course) => ({ params: { lang, slug: course.id }, props: { course } })));
@@ -27,6 +28,8 @@ const textLang = text.translated ? undefined : text.lang;
 // The page text in this language, or the default language's if it has none.
 const body = text.body || course.entry.base.body;
 const html = await renderMarkdown(body, 'courses', course.id, lang);
+// The research lines it is tagged with, linking to their pages.
+const lines = linesFor(course).map((l) => ({ href: `${home}research/lines/${l.id}/`, ...localize(l.entry, lang) }));
 ---
 <Base
   lang={lang}
@@ -54,7 +57,12 @@ const html = await renderMarkdown(body, 'courses', course.id, lang);
           <li><a href={`${home}teaching/courses/`}>{c.title}</a></li>
         </ol>
       </nav>
-      {course.type && <p class="news-meta"><span class="kind kind-news">{c.types[course.type] ?? course.type}</span></p>}
+      {(course.type || lines.length > 0) && (
+        <p class="news-meta">
+          {course.type && <span class="kind kind-news">{c.types[course.type] ?? course.type}</span>}
+          {lines.map((l) => <a class="kind kind-blog" href={l.href} lang={l.translated ? undefined : l.lang} title={t.research.lines}>{l.title}</a>)}
+        </p>
+      )}
       <h1 lang={textLang}>{text.title}</h1>
       {text.summary && <p class="lead" lang={textLang}>{text.summary}</p>}
     </div>

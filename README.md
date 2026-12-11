@@ -42,7 +42,10 @@ Pages:
 - `/<lang>/team/`: members (principal investigators first) and collaborators
 - `/<lang>/team/<id>/`: a member's profile
 - Research (a menu in the navigation; `/<lang>/research/` goes to the first page):
-  - `/<lang>/research/lines/`: research lines
+  - `/<lang>/research/lines/`: research lines, each with a summary and how
+    much is linked to it
+  - `/<lang>/research/lines/<slug>/`: a research line's own page: its
+    description, researchers, and everything linked to it (see below)
   - `/<lang>/research/publications/`: the group's publications, each paper once
   - `/<lang>/research/theses/`: supervised theses, by type (also listed on each
     supervisor's profile, under "Supervised theses")
@@ -129,6 +132,16 @@ Interface texts (`content/translations/<lang>.yaml`) keep `{n}`, `{total}`,
 `{year}` and `{language}` as placeholders for values, and `one`/`other` for
 texts that depend on a number. A text left empty in Catalan or Spanish is shown
 in English.
+
+### Research lines
+
+Each research line has a page listing what belongs to it. Theses, tools,
+courses and news posts are tagged in their own entries, with **Research lines**
+(`lines: [project-management]`, by the line's slug). Publications come from
+ORCID, so they are chosen in the research line itself, under **Publications**
+(`publications: [doi:10.…, hdl:11705/…]`, as news posts do). Tool and course
+pages show their lines at the top, linking to them. A tag naming a line or a
+publication that doesn't exist stops the build.
 
 The home page shows the three latest posts. The files under `content/` include a sample post, course, tool, collaborator,
 two theses with placeholder text: replace or delete them.

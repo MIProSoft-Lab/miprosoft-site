@@ -1,6 +1,6 @@
 // News and blog posts: content/news/<slug>/index.yaml (all languages, edited in
 // the CMS at /admin/), with their images in the same folder.
-import { peopleOf, group, tools, theses, courses, workKey, workAnchor as workAnchorOf, defaultLang, linksOf, hostOf } from './data.js';
+import { peopleOf, group, tools, theses, courses, researchLines, workKey, workAnchor as workAnchorOf, defaultLang, linksOf, hostOf } from './data.js';
 import { readEntries, localize, toDate } from './content.js';
 import { loc } from './i18n.js';
 import { imageOf as bundleImage, renderMarkdown } from './bundle.js';
@@ -28,14 +28,17 @@ function excerpt(md, max = 220) {
   return text.slice(0, text.lastIndexOf(' ', max)).replace(/[,;:.]$/, '') + '…';
 }
 
-// What a post is about: the group's publications (by workKey), tools, theses
-// and courses (by slug) it lists in `publications`, `tools`, `theses` and
-// `courses`. A reference to something that doesn't exist stops the build.
+// What a post is about: the group's publications (by workKey), tools, theses,
+// courses and research lines (by slug) it lists in `publications`, `tools`,
+// `theses`, `courses` and `lines`. A reference to something that doesn't exist
+// stops the build. Research lines are not in the post's "Related": the post is
+// listed on their pages.
 const relatedKinds = {
   publications: () => group.works.map(workKey),
   tools: () => tools.map((x) => x.id),
   theses: () => theses.map((x) => x.id),
   courses: () => courses.map((x) => x.id),
+  lines: () => researchLines.map((x) => x.id),
 };
 function relatedOf(base, path) {
   const related = {};
