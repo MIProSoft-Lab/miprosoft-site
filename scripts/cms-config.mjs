@@ -44,7 +44,7 @@ const TEMPLATE_HINTS = {
   'news.notTranslated': '{language} is replaced by the name of the language the post is shown in.',
   'courses.ects': '{n} is replaced by the number of credits.',
   'courses.hours': '{n} is replaced by the number of hours.',
-  ...Object.fromEntries(['publications', 'theses', 'tools', 'courses', 'news'].map((k) => [`research.lineCounts.${k}`, `What a research line's card shows of its ${k}. {n} is replaced by the number.`])),
+  ...Object.fromEntries(['publications', 'theses', 'tools', 'courses', 'news'].map((k) => [`research.lineCounts.${k}`, `What a research line's page shows of its ${k}, as links to its sections. {n} is replaced by the number.`])),
 };
 
 // "hIndex" -> "H index", "oaStatus" -> "Oa status"

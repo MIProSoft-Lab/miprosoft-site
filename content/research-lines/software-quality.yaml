@@ -1,28 +1,55 @@
 en:
   title: "Software engineering. Software quality"
   order: 4
-  summary: "Placeholder summary: one or two sentences about this research line."
+  summary: "Software quality from the perspective of processes and standards: integrating quality, IT service and information security management standards, the quality of ML systems in production, and the practices that support quality and innovation in software teams."
   description: |
-    Placeholder description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Topics include:
+    The quality of software depends on the product, but also on the processes and practices of the organisation that builds and operates it. This line approaches software quality mainly through international standards and how companies adopt them.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    A large part of our work deals with **integrating the management standards** that software companies adopt side by side: ISO 9001 for quality management, ISO/IEC 20000-1 for IT service management and ISO/IEC 27001 for information security. We have developed MIN-ITs, a framework to integrate IT management standards in mature organisations; an integrated management system that extends an ISO 9001 quality management system with IT service requirements; and the ISO/IEC 15504 Security Extension, which details the changes software lifecycle processes need to implement security controls. We have also evaluated an IT service quality measurement framework in industry, and documented how a software company grew in maturity by betting on quality standards.
+
+    More recently, the line looks at the **quality of machine learning systems in production**, and at the human side of software engineering, such as the barriers that block creativity and innovation in software teams. Members of the group also teach practical courses on engineering practices that support quality, such as Git workflows, peer review and continuous integration.
+
+    ## Main topics
+
+    - Quality and management system standards: ISO 9001, ISO/IEC 20000-1, ISO/IEC 27001
+    - Integration of IT management standards
+    - Information security in software lifecycle processes
+    - IT service quality measurement
+    - Quality of ML systems in production
+    - Creativity and innovation in software teams
 ca:
   title: "Enginyeria del software. Qualitat del software"
-  summary: "Resum provisional: una o dues frases sobre aquesta línia de recerca."
+  summary: "La qualitat del software des de la perspectiva dels processos i els estàndards: la integració d'estàndards de gestió de la qualitat, dels serveis de TI i de la seguretat de la informació, la qualitat dels sistemes d'ML en producció, i les pràctiques que afavoreixen la qualitat i la innovació als equips de software."
   description: |
-    Descripció provisional. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Alguns temes:
+    La qualitat del software depèn del producte, però també dels processos i les pràctiques de l'organització que el construeix i l'opera. Aquesta línia aborda la qualitat del software principalment a través dels estàndards internacionals i de com les empreses els adopten.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    Bona part de la nostra feina tracta la **integració dels estàndards de gestió** que les empreses de software adopten alhora: la ISO 9001 per a la gestió de la qualitat, la ISO/IEC 20000-1 per a la gestió dels serveis de TI i la ISO/IEC 27001 per a la seguretat de la informació. Hem desenvolupat MIN-ITs, un marc per integrar estàndards de gestió de TI en organitzacions madures; un sistema de gestió integrat que amplia un sistema de gestió de la qualitat ISO 9001 amb els requisits dels serveis de TI; i l'Extensió de Seguretat de la ISO/IEC 15504, que detalla els canvis que necessiten els processos del cicle de vida del software per implantar els controls de seguretat. També hem avaluat a la indústria un marc de mesura de la qualitat dels serveis de TI, i hem documentat com una empresa de software va guanyar maduresa apostant pels estàndards de qualitat.
+
+    Més recentment, la línia estudia la **qualitat dels sistemes d'aprenentatge automàtic en producció** i la vessant humana de l'enginyeria del software, com els obstacles que bloquegen la creativitat i la innovació als equips de software. Membres del grup també imparteixen cursos pràctics sobre pràctiques d'enginyeria que afavoreixen la qualitat, com els fluxos de treball amb Git, la revisió entre iguals i la integració contínua.
+
+    ## Temes principals
+
+    - Estàndards de qualitat i de sistemes de gestió: ISO 9001, ISO/IEC 20000-1, ISO/IEC 27001
+    - Integració d'estàndards de gestió de TI
+    - Seguretat de la informació en els processos del cicle de vida del software
+    - Mesura de la qualitat dels serveis de TI
+    - Qualitat dels sistemes d'ML en producció
+    - Creativitat i innovació als equips de software
 es:
   title: "Ingeniería del software. Calidad del software"
-  summary: "Resumen provisional: una o dos frases sobre esta línea de investigación."
+  summary: "La calidad del software desde la perspectiva de los procesos y los estándares: la integración de estándares de gestión de la calidad, de los servicios de TI y de la seguridad de la información, la calidad de los sistemas de ML en producción, y las prácticas que favorecen la calidad y la innovación en los equipos de software."
   description: |
-    Descripción provisional. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Algunos temas:
+    La calidad del software depende del producto, pero también de los procesos y las prácticas de la organización que lo construye y lo opera. Esta línea aborda la calidad del software principalmente a través de los estándares internacionales y de cómo las empresas los adoptan.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    Buena parte de nuestro trabajo trata la **integración de los estándares de gestión** que las empresas de software adoptan a la vez: la ISO 9001 para la gestión de la calidad, la ISO/IEC 20000-1 para la gestión de los servicios de TI y la ISO/IEC 27001 para la seguridad de la información. Hemos desarrollado MIN-ITs, un marco para integrar estándares de gestión de TI en organizaciones maduras; un sistema de gestión integrado que amplía un sistema de gestión de la calidad ISO 9001 con los requisitos de los servicios de TI; y la Extensión de Seguridad de la ISO/IEC 15504, que detalla los cambios que necesitan los procesos del ciclo de vida del software para implantar los controles de seguridad. También hemos evaluado en la industria un marco de medición de la calidad de los servicios de TI, y hemos documentado cómo una empresa de software ganó madurez apostando por los estándares de calidad.
+
+    Más recientemente, la línea estudia la **calidad de los sistemas de aprendizaje automático en producción** y la vertiente humana de la ingeniería del software, como los obstáculos que bloquean la creatividad y la innovación en los equipos de software. Miembros del grupo también imparten cursos prácticos sobre prácticas de ingeniería que favorecen la calidad, como los flujos de trabajo con Git, la revisión entre pares y la integración continua.
+
+    ## Temas principales
+
+    - Estándares de calidad y de sistemas de gestión: ISO 9001, ISO/IEC 20000-1, ISO/IEC 27001
+    - Integración de estándares de gestión de TI
+    - Seguridad de la información en los procesos del ciclo de vida del software
+    - Medición de la calidad de los servicios de TI
+    - Calidad de los sistemas de ML en producción
+    - Creatividad e innovación en los equipos de software

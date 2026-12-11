@@ -1,28 +1,67 @@
 en:
   title: "Project management. Lean and agile project management"
   order: 1
-  summary: "Placeholder summary: one or two sentences about this research line."
+  summary: "How software projects succeed: the critical success factors behind them, especially the human ones, and how Lean and Agile approaches and standards such as the PMBOK® Guide, ISO 21500 and ISO/IEC 29110 work in companies, teams and the classroom."
   description: |
-    Placeholder description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Topics include:
+    Why do so many software projects fail, and what can organisations do about it? This line studies project management in software development and beyond, combining international standards and bodies of knowledge with Lean and Agile approaches.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    Our most recent work focuses on **critical success factors**. From a systematic literature review and interviews with 30 technology professionals, we have identified the factors that experts believe make a software project succeed or fail, and built a measurement framework, aligned with ISO/IEC/IEEE 15939, that gives each factor indicators and metrics. Human factors such as communication, experience, motivation and team cohesion play a central role: we have proposed guidelines to strengthen them and brought them into the teaching of first-year software engineering students.
+
+    A second strand looks at **Lean and Agile** ways of working: how organisations transition to Agile (from a systematic mapping of adoption frameworks and situational factors to the transition of organisational roles), what "Fake Agile" is and how to avoid it, how Agile metrics can show conformance with ISO process models, and how coaching tools and collaborative games help teams improve in their retrospectives.
+
+    We also apply project management **standards** in real settings: ISO/IEC 29110 and the PMBOK® Guide in small and very small software companies, tendering processes, integrated tool environments for project management, and PMBOK® good practices adapted to the management of university teaching. Teaching is itself part of the line: we have redesigned the software project management course from students' feedback and used Lean value stream mapping to improve it.
+
+    The line is closely tied to the courses members of the group teach: the University Specialist in Project Management, now in its 15th edition, and microcredentials and in-house courses on project management, Lean & Agile, and AI tools for project managers.
+
+    ## Main topics
+
+    - Critical success factors in software projects, and how to measure them
+    - Human factors and teamwork in software projects
+    - Agile transition and adoption; Lean and Agile project management
+    - Project management standards: PMBOK® Guide, ISO 21500, ISO/IEC 29110
+    - Serious games and coaching tools for agile teams
+    - Project management education
 ca:
   title: "Direcció de projectes. Lean & Agile project management"
-  summary: "Resum provisional: una o dues frases sobre aquesta línia de recerca."
+  summary: "Com tenen èxit els projectes de software: els factors crítics d'èxit que hi intervenen, especialment els humans, i com funcionen els enfocaments Lean i Agile i estàndards com la Guia del PMBOK®, la ISO 21500 i la ISO/IEC 29110 a les empreses, als equips i a les aules."
   description: |
-    Descripció provisional. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Alguns temes:
+    Per què fracassen tants de projectes de software, i què hi poden fer les organitzacions? Aquesta línia estudia la direcció de projectes en el desenvolupament de software i més enllà, combinant estàndards internacionals i cossos de coneixement amb els enfocaments Lean i Agile.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    La nostra feina més recent se centra en els **factors crítics d'èxit**. A partir d'una revisió sistemàtica de la literatura i d'entrevistes a 30 professionals del sector tecnològic, hem identificat els factors que, segons els experts, fan que un projecte de software tengui èxit o fracassi, i hem construït un marc de mesura, alineat amb la ISO/IEC/IEEE 15939, que dona a cada factor indicadors i mètriques. Els factors humans, com la comunicació, l'experiència, la motivació i la cohesió de l'equip, hi tenen un paper central: hem proposat pautes per reforçar-los i els hem duit a la docència dels estudiants de primer curs d'enginyeria del software.
+
+    Una segona via estudia les maneres de treballar **Lean i Agile**: com fan les organitzacions la transició cap a Agile (des d'un mapatge sistemàtic dels marcs d'adopció i dels factors situacionals fins a la transició dels rols organitzatius), què és el "Fake Agile" i com evitar-lo, com les mètriques Agile poden demostrar la conformitat amb els models de processos ISO, i com les eines de *coaching* i els jocs col·laboratius ajuden els equips a millorar en les seves retrospectives.
+
+    També aplicam **estàndards** de direcció de projectes en entorns reals: la ISO/IEC 29110 i la Guia del PMBOK® a petites i microempreses de software, els processos de licitació, entorns integrats d'eines per a la direcció de projectes, i les bones pràctiques del PMBOK® adaptades a la gestió de la docència universitària. La docència forma part de la línia: hem redissenyat l'assignatura de direcció de projectes de software a partir de les aportacions dels estudiants i l'hem millorada amb el mapatge de la cadena de valor (*value stream mapping*) de Lean.
+
+    La línia està molt lligada als cursos que imparteixen membres del grup: l'Especialista Universitari en Direcció de Projectes, que ja és a la 15a edició, i microcredencials i cursos a mida sobre direcció de projectes, Lean & Agile i eines d'IA per a directors de projecte.
+
+    ## Temes principals
+
+    - Factors crítics d'èxit en els projectes de software, i com mesurar-los
+    - Factors humans i treball en equip en els projectes de software
+    - Transició i adopció d'Agile; direcció de projectes Lean i Agile
+    - Estàndards de direcció de projectes: Guia del PMBOK®, ISO 21500, ISO/IEC 29110
+    - Jocs seriosos i eines de *coaching* per a equips àgils
+    - Docència de la direcció de projectes
 es:
   title: "Dirección de proyectos. Lean & Agile project management"
-  summary: "Resumen provisional: una o dos frases sobre esta línea de investigación."
+  summary: "Cómo tienen éxito los proyectos de software: los factores críticos de éxito que intervienen, especialmente los humanos, y cómo funcionan los enfoques Lean y Agile y estándares como la Guía del PMBOK®, la ISO 21500 y la ISO/IEC 29110 en las empresas, en los equipos y en las aulas."
   description: |
-    Descripción provisional. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Algunos temas:
+    ¿Por qué fracasan tantos proyectos de software, y qué pueden hacer las organizaciones al respecto? Esta línea estudia la dirección de proyectos en el desarrollo de software y más allá, combinando estándares internacionales y cuerpos de conocimiento con los enfoques Lean y Agile.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    Nuestro trabajo más reciente se centra en los **factores críticos de éxito**. A partir de una revisión sistemática de la literatura y de entrevistas a 30 profesionales del sector tecnológico, hemos identificado los factores que, según los expertos, hacen que un proyecto de software tenga éxito o fracase, y hemos construido un marco de medición, alineado con la ISO/IEC/IEEE 15939, que asigna a cada factor indicadores y métricas. Los factores humanos, como la comunicación, la experiencia, la motivación y la cohesión del equipo, tienen un papel central: hemos propuesto pautas para reforzarlos y los hemos llevado a la docencia de los estudiantes de primer curso de ingeniería del software.
+
+    Una segunda vía estudia las formas de trabajar **Lean y Agile**: cómo hacen las organizaciones la transición hacia Agile (desde un mapeo sistemático de los marcos de adopción y de los factores situacionales hasta la transición de los roles organizativos), qué es el "Fake Agile" y cómo evitarlo, cómo las métricas Agile pueden demostrar la conformidad con los modelos de procesos ISO, y cómo las herramientas de *coaching* y los juegos colaborativos ayudan a los equipos a mejorar en sus retrospectivas.
+
+    También aplicamos **estándares** de dirección de proyectos en entornos reales: la ISO/IEC 29110 y la Guía del PMBOK® en pequeñas y microempresas de software, los procesos de licitación, entornos integrados de herramientas para la dirección de proyectos, y las buenas prácticas del PMBOK® adaptadas a la gestión de la docencia universitaria. La docencia forma parte de la línea: hemos rediseñado la asignatura de dirección de proyectos de software a partir de las aportaciones de los estudiantes y la hemos mejorado con el mapeo de la cadena de valor (*value stream mapping*) de Lean.
+
+    La línea está muy ligada a los cursos que imparten miembros del grupo: el Especialista Universitario en Dirección de Proyectos, que ya va por su 15.ª edición, y microcredenciales y cursos a medida sobre dirección de proyectos, Lean & Agile y herramientas de IA para directores de proyecto.
+
+    ## Temas principales
+
+    - Factores críticos de éxito en los proyectos de software, y cómo medirlos
+    - Factores humanos y trabajo en equipo en los proyectos de software
+    - Transición y adopción de Agile; dirección de proyectos Lean y Agile
+    - Estándares de dirección de proyectos: Guía del PMBOK®, ISO 21500, ISO/IEC 29110
+    - Juegos serios y herramientas de *coaching* para equipos ágiles
+    - Docencia de la dirección de proyectos

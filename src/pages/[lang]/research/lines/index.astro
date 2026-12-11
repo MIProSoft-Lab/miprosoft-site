@@ -1,12 +1,11 @@
 ---
 // The group's research lines (content/research-lines/*.yaml), as cards with
-// their summary and how much is linked to them, leading to their own pages
-// (research/lines/[slug]/) with the description and everything linked.
+// their summary, leading to their own pages (research/lines/[slug]/) with the
+// description and everything linked to them.
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
 import PeopleList from '../../../../components/PeopleList.astro';
-import { researchLines, lineItems, group, languages, defaultLang } from '../../../../lib/data.js';
-import { postsAbout } from '../../../../lib/news.js';
+import { researchLines, group, languages, defaultLang } from '../../../../lib/data.js';
 import { strings, loc } from '../../../../lib/i18n.js';
 import { localize } from '../../../../lib/content.js';
 
@@ -19,12 +18,10 @@ const t = strings(lang);
 const r = t.research;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const name = loc(group.name, lang, defaultLang);
-const lines = await Promise.all(researchLines.map(async (line) => {
-  const items = { ...lineItems(line), news: await postsAbout('lines', line.id) };
-  const href = `${base}${lang}/research/lines/${line.id}/`;
-  // "12 publications · 2 theses · 1 tool", each linking to its section.
-  const counts = Object.entries(items).filter(([, list]) => list.length).map(([kind, list]) => ({ href: `${href}#${kind}`, label: r.lineCounts[kind](list.length) }));
-  return { ...line, text: localize(line.entry, lang), href, counts };
+const lines = researchLines.map((line) => ({
+  ...line,
+  text: localize(line.entry, lang),
+  href: `${base}${lang}/research/lines/${line.id}/`,
 }));
 ---
 <Base lang={lang} nav="research" subnav="lines" path="research/lines/" description={t.descriptions.lines} title={`${r.lines} — ${name}`} lastModified={null}>
@@ -38,11 +35,6 @@ const lines = await Promise.all(researchLines.map(async (line) => {
             <div class="card-main" lang={line.text.translated ? undefined : line.text.lang}>
               <h2 class="card-title"><a href={line.href}>{line.text.title}</a></h2>
               {line.text.summary && <p class="card-summary">{line.text.summary}</p>}
-              {line.counts.length > 0 && (
-                <p class="line-card-counts" lang={lang}>
-                  {line.counts.map((c, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={c.href}>{c.label}</a></>)}
-                </p>
-              )}
               <a class="more line-more" href={line.href} lang={lang}>{r.lineMore} <span aria-hidden="true">→</span></a>
             </div>
             {line.members.length > 0 && (

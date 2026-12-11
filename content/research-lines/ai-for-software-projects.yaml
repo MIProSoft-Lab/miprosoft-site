@@ -1,28 +1,49 @@
 en:
   title: "Artificial intelligence applications for software projects"
   order: 3
-  summary: "Placeholder summary: one or two sentences about this research line."
+  summary: "How artificial intelligence, and generative AI in particular, can support each phase of software development and the management of projects, from capturing requirements to the project manager's daily work."
   description: |
-    Placeholder description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Topics include:
+    Artificial intelligence is changing how software is planned, built and managed. This emerging line studies which tasks of software development and project management AI can automate or support, and what evidence there is for it.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    We are mapping the **AI techniques and applications across the software development lifecycle** (planning, analysis, design, implementation, testing, deployment and maintenance) to identify which tasks can be fully or partly automated, and where the gaps are. A systematic review of **generative AI for requirements capture**, based on 33 primary studies, shows that large language models and structured prompt templates dominate, but that industrial validation is still scarce, and points out open challenges in reproducibility, data quality and governance. Earlier, we also reviewed how AI is used in educational settings.
+
+    The line has a practical side too: a bachelor's thesis has explored AI as a support tool in the development of software projects, and members of the group teach a university microcredential on using generative AI tools effectively, creatively and responsibly in project management.
+
+    ## Main topics
+
+    - AI techniques and applications across the software development lifecycle
+    - Generative AI and large language models for requirements engineering
+    - AI tools for project managers
+    - AI in education
 ca:
   title: "Aplicacions de la intel·ligència artificial per a projectes de software"
-  summary: "Resum provisional: una o dues frases sobre aquesta línia de recerca."
+  summary: "Com la intel·ligència artificial, i en especial la IA generativa, pot donar suport a cada fase del desenvolupament de software i a la direcció de projectes, des de la captura de requisits fins a la feina diària del director de projecte."
   description: |
-    Descripció provisional. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Alguns temes:
+    La intel·ligència artificial està canviant la manera de planificar, construir i gestionar el software. Aquesta línia emergent estudia quines tasques del desenvolupament de software i de la direcció de projectes pot automatitzar o facilitar la IA, i amb quina evidència.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    Estam mapant les **tècniques i aplicacions d'IA al llarg del cicle de vida del desenvolupament de software** (planificació, anàlisi, disseny, implementació, proves, desplegament i manteniment) per identificar quines tasques es poden automatitzar total o parcialment, i on hi ha mancances. Una revisió sistemàtica sobre la **IA generativa per a la captura de requisits**, basada en 33 estudis primaris, mostra que hi predominen els grans models de llenguatge i les plantilles estructurades de *prompts*, però que la validació industrial encara és escassa, i assenyala reptes oberts en reproductibilitat, qualitat de les dades i governança. Abans, també havíem revisat l'ús de la IA en entorns educatius.
+
+    La línia té també una vessant pràctica: un treball de fi de grau ha explorat la IA com a eina de suport en el desenvolupament de projectes de software, i membres del grup imparteixen una microcredencial universitària sobre com fer servir les eines d'IA generativa de manera eficaç, creativa i responsable en la direcció de projectes.
+
+    ## Temes principals
+
+    - Tècniques i aplicacions d'IA al llarg del cicle de vida del desenvolupament de software
+    - IA generativa i grans models de llenguatge per a l'enginyeria de requisits
+    - Eines d'IA per a directors de projecte
+    - IA en l'educació
 es:
   title: "Aplicaciones de la inteligencia artificial para proyectos de software"
-  summary: "Resumen provisional: una o dos frases sobre esta línea de investigación."
+  summary: "Cómo la inteligencia artificial, y en especial la IA generativa, puede apoyar cada fase del desarrollo de software y la dirección de proyectos, desde la captura de requisitos hasta el trabajo diario del director de proyecto."
   description: |
-    Descripción provisional. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Algunos temas:
+    La inteligencia artificial está cambiando la forma de planificar, construir y gestionar el software. Esta línea emergente estudia qué tareas del desarrollo de software y de la dirección de proyectos puede automatizar o facilitar la IA, y con qué evidencia.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    Estamos mapeando las **técnicas y aplicaciones de IA a lo largo del ciclo de vida del desarrollo de software** (planificación, análisis, diseño, implementación, pruebas, despliegue y mantenimiento) para identificar qué tareas se pueden automatizar total o parcialmente, y dónde hay carencias. Una revisión sistemática sobre la **IA generativa para la captura de requisitos**, basada en 33 estudios primarios, muestra que predominan los grandes modelos de lenguaje y las plantillas estructuradas de *prompts*, pero que la validación industrial todavía es escasa, y señala retos abiertos en reproducibilidad, calidad de los datos y gobernanza. Anteriormente, también revisamos el uso de la IA en entornos educativos.
+
+    La línea tiene también una vertiente práctica: un trabajo de fin de grado ha explorado la IA como herramienta de apoyo en el desarrollo de proyectos de software, y miembros del grupo imparten una microcredencial universitaria sobre cómo usar las herramientas de IA generativa de forma eficaz, creativa y responsable en la dirección de proyectos.
+
+    ## Temas principales
+
+    - Técnicas y aplicaciones de IA a lo largo del ciclo de vida del desarrollo de software
+    - IA generativa y grandes modelos de lenguaje para la ingeniería de requisitos
+    - Herramientas de IA para directores de proyecto
+    - IA en la educación

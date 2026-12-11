@@ -1068,7 +1068,7 @@ collections:
                     label: Publications
                     i18n: true
                     required: false
-                    hint: What a research line's card shows of its publications. {n} is replaced by the number.
+                    hint: What a research line's page shows of its publications, as links to its sections. {n} is replaced by the number.
                     widget: object
                     fields:
                       - name: one
@@ -1085,7 +1085,7 @@ collections:
                     label: Theses
                     i18n: true
                     required: false
-                    hint: What a research line's card shows of its theses. {n} is replaced by the number.
+                    hint: What a research line's page shows of its theses, as links to its sections. {n} is replaced by the number.
                     widget: object
                     fields:
                       - name: one
@@ -1102,7 +1102,7 @@ collections:
                     label: Tools
                     i18n: true
                     required: false
-                    hint: What a research line's card shows of its tools. {n} is replaced by the number.
+                    hint: What a research line's page shows of its tools, as links to its sections. {n} is replaced by the number.
                     widget: object
                     fields:
                       - name: one
@@ -1119,7 +1119,7 @@ collections:
                     label: Courses
                     i18n: true
                     required: false
-                    hint: What a research line's card shows of its courses. {n} is replaced by the number.
+                    hint: What a research line's page shows of its courses, as links to its sections. {n} is replaced by the number.
                     widget: object
                     fields:
                       - name: one
@@ -1136,7 +1136,7 @@ collections:
                     label: News
                     i18n: true
                     required: false
-                    hint: What a research line's card shows of its news. {n} is replaced by the number.
+                    hint: What a research line's page shows of its news, as links to its sections. {n} is replaced by the number.
                     widget: object
                     fields:
                       - name: one

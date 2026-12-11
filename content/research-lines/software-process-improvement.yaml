@@ -1,28 +1,67 @@
 en:
   title: "Software process assessment and improvement"
   order: 5
-  summary: "Placeholder summary: one or two sentences about this research line."
+  summary: "Assessing and improving software and IT processes with international standards such as ISO/IEC 15504 and ISO/IEC 33000: improvement programmes in companies, process reference and assessment models for project, risk, teamwork and ML processes, and Lean and Agile improvement."
   description: |
-    Placeholder description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Topics include:
+    Software process improvement has been part of the group's work since its earliest publications. We develop process models and assessment methods based on international standards, and put them to work in companies, especially small and very small ones.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    **Improvement programmes in industry.** Since 2002 we have led improvement programmes based on ISO/IEC 15504 (SPICE) in software companies of our environment, including very small enterprises, and published the results and lessons learned. We have also applied ISO/IEC 15504 to IT service management and to information security.
+
+    **Process reference and assessment models.** Following the requirements of ISO/IEC 33004, we develop models for domains beyond software development: PMSPICE for project management, based on ISO 21500; Team SPICE, for teamwork; an integrated risk management process assessment model for IT organisations, built around ISO 31000 and integrating ISO 9001, ISO 21500, ISO/IEC 20000-1 and ISO/IEC 27001; and, most recently, a process reference model for machine learning systems, which can be explored with [MLProcessMap](../../../tools/mlprocessmap/).
+
+    **Lean and Agile improvement.** We study the continuous improvement built into Lean and Agile approaches, in traditional and agile organisations alike: frameworks for Agile adoption, Agile metrics that show conformance with ISO process models, and collaborative games for retrospectives, gathered in the InnoBox toolbox.
+
+    **Foundations.** We also work on the terminology of software development processes, proposing an ontology to make it consistent, and on tailoring process models to each organisation's context with the Cynefin framework.
+
+    ## Main topics
+
+    - Process assessment and improvement with ISO/IEC 15504 and ISO/IEC 33000
+    - Process improvement in small and very small software companies
+    - Process reference and assessment models: project management, teamwork, risk management, ML systems
+    - Integration of ISO management system standards
+    - Lean and Agile process improvement; games for retrospectives
+    - Software process terminology and process tailoring
 ca:
   title: "Avaluació i millora de processos de software"
-  summary: "Resum provisional: una o dues frases sobre aquesta línia de recerca."
+  summary: "L'avaluació i la millora dels processos de software i de TI amb estàndards internacionals com la ISO/IEC 15504 i la ISO/IEC 33000: programes de millora a les empreses, models de referència i d'avaluació de processos per a la direcció de projectes, els riscs, el treball en equip i l'ML, i la millora Lean i Agile."
   description: |
-    Descripció provisional. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Alguns temes:
+    La millora dels processos de software forma part de la feina del grup des de les seves primeres publicacions. Desenvolupam models de processos i mètodes d'avaluació basats en estàndards internacionals, i els posam en pràctica a les empreses, especialment a les petites i microempreses.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    **Programes de millora a la indústria.** Des de 2002 dirigim programes de millora basats en la ISO/IEC 15504 (SPICE) a empreses de software del nostre entorn, incloses microempreses, i n'hem publicat els resultats i les lliçons apreses. També hem aplicat la ISO/IEC 15504 a la gestió dels serveis de TI i a la seguretat de la informació.
+
+    **Models de referència i d'avaluació de processos.** Seguint els requisits de la ISO/IEC 33004, desenvolupam models per a àmbits més enllà del desenvolupament de software: PMSPICE per a la direcció de projectes, basat en la ISO 21500; Team SPICE, per al treball en equip; un model d'avaluació de processos de gestió integrada de riscs per a organitzacions de TI, construït a partir de la ISO 31000 i que integra la ISO 9001, la ISO 21500, la ISO/IEC 20000-1 i la ISO/IEC 27001; i, més recentment, un model de referència de processos per als sistemes d'aprenentatge automàtic, que es pot explorar amb [MLProcessMap](../../../tools/mlprocessmap/).
+
+    **Millora Lean i Agile.** Estudiam la millora contínua inherent als enfocaments Lean i Agile, tant a organitzacions tradicionals com àgils: marcs per a l'adopció d'Agile, mètriques Agile que demostren la conformitat amb els models de processos ISO, i jocs col·laboratius per a les retrospectives, recollits a la caixa d'eines InnoBox.
+
+    **Fonaments.** També treballam en la terminologia dels processos de desenvolupament de software, amb la proposta d'una ontologia que la faci coherent, i en l'adaptació dels models de processos al context de cada organització amb el marc Cynefin.
+
+    ## Temes principals
+
+    - Avaluació i millora de processos amb la ISO/IEC 15504 i la ISO/IEC 33000
+    - Millora de processos a petites i microempreses de software
+    - Models de referència i d'avaluació de processos: direcció de projectes, treball en equip, gestió de riscs, sistemes d'ML
+    - Integració d'estàndards ISO de sistemes de gestió
+    - Millora de processos Lean i Agile; jocs per a retrospectives
+    - Terminologia dels processos de software i adaptació de processos
 es:
   title: "Evaluación y mejora de procesos de software"
-  summary: "Resumen provisional: una o dos frases sobre esta línea de investigación."
+  summary: "La evaluación y la mejora de los procesos de software y de TI con estándares internacionales como la ISO/IEC 15504 y la ISO/IEC 33000: programas de mejora en las empresas, modelos de referencia y de evaluación de procesos para la dirección de proyectos, los riesgos, el trabajo en equipo y el ML, y la mejora Lean y Agile."
   description: |
-    Descripción provisional. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Algunos temas:
+    La mejora de los procesos de software forma parte del trabajo del grupo desde sus primeras publicaciones. Desarrollamos modelos de procesos y métodos de evaluación basados en estándares internacionales, y los ponemos en práctica en las empresas, especialmente en las pequeñas y microempresas.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    **Programas de mejora en la industria.** Desde 2002 dirigimos programas de mejora basados en la ISO/IEC 15504 (SPICE) en empresas de software de nuestro entorno, incluidas microempresas, y hemos publicado sus resultados y las lecciones aprendidas. También hemos aplicado la ISO/IEC 15504 a la gestión de los servicios de TI y a la seguridad de la información.
+
+    **Modelos de referencia y de evaluación de procesos.** Siguiendo los requisitos de la ISO/IEC 33004, desarrollamos modelos para ámbitos más allá del desarrollo de software: PMSPICE para la dirección de proyectos, basado en la ISO 21500; Team SPICE, para el trabajo en equipo; un modelo de evaluación de procesos de gestión integrada de riesgos para organizaciones de TI, construido a partir de la ISO 31000 y que integra la ISO 9001, la ISO 21500, la ISO/IEC 20000-1 y la ISO/IEC 27001; y, más recientemente, un modelo de referencia de procesos para los sistemas de aprendizaje automático, que se puede explorar con [MLProcessMap](../../../tools/mlprocessmap/).
+
+    **Mejora Lean y Agile.** Estudiamos la mejora continua inherente a los enfoques Lean y Agile, tanto en organizaciones tradicionales como ágiles: marcos para la adopción de Agile, métricas Agile que demuestran la conformidad con los modelos de procesos ISO, y juegos colaborativos para las retrospectivas, recogidos en la caja de herramientas InnoBox.
+
+    **Fundamentos.** También trabajamos en la terminología de los procesos de desarrollo de software, con la propuesta de una ontología que la haga coherente, y en la adaptación de los modelos de procesos al contexto de cada organización con el marco Cynefin.
+
+    ## Temas principales
+
+    - Evaluación y mejora de procesos con la ISO/IEC 15504 y la ISO/IEC 33000
+    - Mejora de procesos en pequeñas y microempresas de software
+    - Modelos de referencia y de evaluación de procesos: dirección de proyectos, trabajo en equipo, gestión de riesgos, sistemas de ML
+    - Integración de estándares ISO de sistemas de gestión
+    - Mejora de procesos Lean y Agile; juegos para retrospectivas
+    - Terminología de los procesos de software y adaptación de procesos

@@ -1,28 +1,55 @@
 en:
   title: "Intelligent systems engineering"
   order: 2
-  summary: "Placeholder summary: one or two sentences about this research line."
+  summary: "Engineering systems built on machine learning: well-defined processes and lifecycle models to develop them, the quality of ML systems in production, and deep-learning systems applied to environmental monitoring."
   description: |
-    Placeholder description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Topics include:
+    Machine learning has gone from experiments to critical components of software systems, yet the way these systems are built is often still ad hoc. This line works to turn ML development into a mature engineering discipline that can be defined and assessed.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    At its core is the definition of **processes for ML systems**. After systematically reviewing the lifecycle models proposed for ML development, we have developed a Process Reference Model for machine learning and artificial intelligence systems. Aligned with ISO/IEC 33004 and ISO/IEC 24774, and extending standards such as ISO/IEC 5338, it describes the technical processes of the ML lifecycle (their purpose, outcomes, inputs, outputs and base practices) as a basis to define, compare and assess ML development processes. [MLProcessMap](../../../tools/mlprocessmap/), our free web tool, lets anyone explore the model and build a lifecycle tailored to their project.
+
+    We also study the **quality of ML systems in production**: how attributes such as performance, availability or fairness are managed and prioritised once models are deployed, and the role MLOps practices play in it.
+
+    The line also includes **deep-learning systems for environmental monitoring**: detecting and tracking fish in underwater video, and monitoring shorelines and seagrass wrack on beaches from coastal imaging systems, with openly published labelled datasets such as BWILD.
+
+    ## Main topics
+
+    - Process reference models and lifecycle models for ML and AI systems
+    - Standards for AI engineering (ISO/IEC 5338, ISO/IEC 33004)
+    - Quality attributes and MLOps for ML systems in production
+    - Computer vision and deep learning for environmental monitoring
 ca:
   title: "Enginyeria de sistemes intel·ligents"
-  summary: "Resum provisional: una o dues frases sobre aquesta línia de recerca."
+  summary: "L'enginyeria dels sistemes basats en aprenentatge automàtic: processos i models de cicle de vida ben definits per desenvolupar-los, la qualitat dels sistemes d'ML en producció, i sistemes d'aprenentatge profund aplicats al seguiment ambiental."
   description: |
-    Descripció provisional. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Alguns temes:
+    L'aprenentatge automàtic (ML) ha passat de ser experimental a ser una peça crítica dels sistemes de software, però la manera de construir aquests sistemes sovint encara és improvisada. Aquesta línia vol convertir el desenvolupament d'ML en una disciplina d'enginyeria madura, que es pugui definir i avaluar.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    El seu nucli és la definició de **processos per als sistemes d'ML**. Després de revisar sistemàticament els models de cicle de vida proposats per al desenvolupament d'ML, hem desenvolupat un Model de Referència de Processos per als sistemes d'aprenentatge automàtic i d'intel·ligència artificial. Alineat amb la ISO/IEC 33004 i la ISO/IEC 24774, i ampliant estàndards com la ISO/IEC 5338, descriu els processos tècnics del cicle de vida de l'ML (el seu propòsit, resultats, entrades, sortides i pràctiques base) com a base per definir, comparar i avaluar els processos de desenvolupament d'ML. [MLProcessMap](../../../tools/mlprocessmap/), la nostra eina web gratuïta, permet a qualsevol explorar el model i construir un cicle de vida a la mida del seu projecte.
+
+    També estudiam la **qualitat dels sistemes d'ML en producció**: com es gestionen i prioritzen atributs com el rendiment, la disponibilitat o l'equitat un cop desplegats els models, i quin paper hi tenen les pràctiques de MLOps.
+
+    La línia inclou també **sistemes d'aprenentatge profund per al seguiment ambiental**: la detecció i el seguiment de peixos en vídeo submarí, i el seguiment de la línia de costa i de les acumulacions de posidònia a les platges a partir de sistemes d'imatges costaneres, amb conjunts de dades etiquetats publicats en obert, com BWILD.
+
+    ## Temes principals
+
+    - Models de referència de processos i models de cicle de vida per a sistemes d'ML i d'IA
+    - Estàndards per a l'enginyeria de la IA (ISO/IEC 5338, ISO/IEC 33004)
+    - Atributs de qualitat i MLOps per a sistemes d'ML en producció
+    - Visió per computador i aprenentatge profund per al seguiment ambiental
 es:
   title: "Ingeniería de sistemas inteligentes"
-  summary: "Resumen provisional: una o dos frases sobre esta línea de investigación."
+  summary: "La ingeniería de los sistemas basados en aprendizaje automático: procesos y modelos de ciclo de vida bien definidos para desarrollarlos, la calidad de los sistemas de ML en producción, y sistemas de aprendizaje profundo aplicados a la monitorización ambiental."
   description: |
-    Descripción provisional. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Algunos temas:
+    El aprendizaje automático (ML) ha pasado de ser experimental a ser una pieza crítica de los sistemas de software, pero la forma de construir estos sistemas a menudo sigue siendo improvisada. Esta línea busca convertir el desarrollo de ML en una disciplina de ingeniería madura, que se pueda definir y evaluar.
 
-    - Lorem ipsum dolor sit amet
-    - Consectetur adipiscing elit
-    - Sed do eiusmod tempor
+    Su núcleo es la definición de **procesos para los sistemas de ML**. Tras revisar sistemáticamente los modelos de ciclo de vida propuestos para el desarrollo de ML, hemos desarrollado un Modelo de Referencia de Procesos para los sistemas de aprendizaje automático y de inteligencia artificial. Alineado con la ISO/IEC 33004 y la ISO/IEC 24774, y ampliando estándares como la ISO/IEC 5338, describe los procesos técnicos del ciclo de vida del ML (su propósito, resultados, entradas, salidas y prácticas base) como base para definir, comparar y evaluar los procesos de desarrollo de ML. [MLProcessMap](../../../tools/mlprocessmap/), nuestra herramienta web gratuita, permite a cualquiera explorar el modelo y construir un ciclo de vida a la medida de su proyecto.
+
+    También estudiamos la **calidad de los sistemas de ML en producción**: cómo se gestionan y priorizan atributos como el rendimiento, la disponibilidad o la equidad una vez desplegados los modelos, y qué papel tienen las prácticas de MLOps.
+
+    La línea incluye también **sistemas de aprendizaje profundo para la monitorización ambiental**: la detección y el seguimiento de peces en vídeo submarino, y la monitorización de la línea de costa y de las acumulaciones de posidonia en las playas a partir de sistemas de imágenes costeras, con conjuntos de datos etiquetados publicados en abierto, como BWILD.
+
+    ## Temas principales
+
+    - Modelos de referencia de procesos y modelos de ciclo de vida para sistemas de ML y de IA
+    - Estándares para la ingeniería de la IA (ISO/IEC 5338, ISO/IEC 33004)
+    - Atributos de calidad y MLOps para sistemas de ML en producción
+    - Visión por computador y aprendizaje profundo para la monitorización ambiental
