@@ -26,13 +26,13 @@ publications:
     lines: [project-management]
   # 2026 · Machine Learning-Driven Shoreline Extraction and Beach Seagrass Wrack Detection from Beach Imaging Systems
   - publication: "doi:10.1007/978-3-032-15477-4_62"
-    lines: []
+    lines: [intelligent-systems-engineering]
   # 2026 · Improving Underwater Fish Detection and Tracking via Temporal Modeling and Deformable Convolutions
   - publication: "doi:10.5220/0014346800004084"
-    lines: []
+    lines: [intelligent-systems-engineering]
   # 2025 · Creativity Clogs: Identifying and Addressing Barriers to Innovation
   - publication: "doi:10.1109/ms.2025.3533017"
-    lines: []
+    lines: [software-quality]
   # 2025 · Lifecycle Models in Machine Learning Development
   - publication: "doi:10.1111/exsy.70029"
     lines: [intelligent-systems-engineering, software-process-improvement]
@@ -53,7 +53,7 @@ publications:
     lines: [project-management]
   # 2024 · BWILD: Beach seagrass Wrack Identification Labelled Dataset
   - publication: "doi:10.5281/zenodo.12698764"
-    lines: []
+    lines: [intelligent-systems-engineering]
   # 2024 · Empowering Software Project Success: Guidelines to Enhance the Impact of Human Critical Success Factors
   - publication: "doi:10.1007/978-3-031-71139-8_1"
     lines: [project-management]
@@ -62,7 +62,7 @@ publications:
     lines: [project-management]
   # 2022 · Investigating the Use of Artificial Intelligence (AI) in Educational Settings: A Systematic Review
   - publication: "doi:10.1007/978-3-031-15559-8_1"
-    lines: []
+    lines: [ai-for-software-projects]
   # 2022 · Fake Agile: What s It and How to Avoid It?
   - publication: "doi:10.1109/mitp.2021.3139826"
     lines: [project-management]
