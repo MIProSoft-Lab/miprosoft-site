@@ -305,7 +305,7 @@ a:hover { text-decoration: underline; }
 
 /* ---------- Sections ---------- */
 
-.section + .section { margin-top: 2.75rem; }
+.section ~ .section { margin-top: 2.75rem; }
 h2 {
   position: relative; margin: 0 0 1.25rem; padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--rule);
