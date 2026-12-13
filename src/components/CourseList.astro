@@ -3,8 +3,8 @@
 // theses: one group per course type that opens and closes, on a timeline by
 // year (newest first). Each title links to the course's own page, or to its
 // card on the Courses page if it has none.
-//   self: the member whose profile this is, shown in bold among the instructors
-//         (the other members link to their profiles), as in author lists
+//   self: the member or collaborator whose page this is, shown in bold among the
+//         instructors (the others link to their pages), as in author lists
 //   idPrefix: keeps the groups' ids unique if a page has more than one list
 //   flat: one list, without the per-type groups
 import { courseTypes } from '../lib/data.js';
@@ -17,6 +17,9 @@ const t = strings(lang);
 const c = t.courses;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const profileUrl = (id) => `${base}${lang}/team/${id}/`;
+const collaboratorUrl = (id) => `${base}${lang}/team/collaborators/${id}/`;
+// Guest instructors have no `id`: without `self`, nobody is in bold.
+const isSelf = (p) => Boolean(self) && (p.member ? p.id : p.collaborator?.id) === self;
 const yearOf = (course) => (course.start ?? course.end)?.year ?? '';
 
 const withText = (list) => list.map((x) => ({ ...x, text: localize(x.entry, lang) }));
@@ -57,7 +60,7 @@ const groups = flat
                     <span>
                       {c.instructors}:{' '}
                       {x.instructors.map((p, j) => (
-                        <>{p.id === self ? <strong>{p.name}</strong> : p.member ? <a class="member" href={profileUrl(p.id)}>{p.name}</a> : p.collaborator ? <a class="member" href={`${base}${lang}/team/#collaborator-${p.collaborator.id}`}>{p.name}</a> : p.name}{j < x.instructors.length - 1 ? ', ' : ''}</>
+                        <>{isSelf(p) ? <strong>{p.name}</strong> : p.member ? <a class="member" href={profileUrl(p.id)}>{p.name}</a> : p.collaborator ? <a class="member" href={collaboratorUrl(p.collaborator.id)}>{p.name}</a> : p.name}{j < x.instructors.length - 1 ? ', ' : ''}</>
                       ))}
                     </span>
                   </div>

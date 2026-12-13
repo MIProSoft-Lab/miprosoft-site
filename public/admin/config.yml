@@ -851,7 +851,7 @@ collections:
   - name: collaborators
     label: Collaborators
     label_singular: Collaborator
-    description: People outside the group who work with it, shown on the team page after the members. Group members are set in site.config.yaml.
+    description: People outside the group who work with it, shown on the team page after the members, each with a page listing the group’s publications, courses and theses they took part in. Group members are set in site.config.yaml.
     folder: content/collaborators
     extension: yaml
     format: yaml
@@ -867,6 +867,11 @@ collections:
       - name: name
         label: Name
         widget: string
+      - name: nameVariants
+        label: Name variants
+        widget: list
+        required: false
+        hint: Other ways their name is written in author lists (e.g. "Gilabert, J. M."), to find the group’s publications they co-authored. Their full name is always used.
       - name: order
         label: Order
         widget: number
@@ -985,6 +990,11 @@ collections:
                 widget: string
               - name: collaborators
                 label: Collaborators
+                i18n: true
+                required: false
+                widget: string
+              - name: noContributions
+                label: No contributions
                 i18n: true
                 required: false
                 widget: string

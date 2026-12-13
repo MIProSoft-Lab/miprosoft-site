@@ -14,6 +14,7 @@ team:
   piTitle: Investigador principal
   members: Membres
   collaborators: Col·laboradors
+  noContributions: Encara no hi ha cap contribució.
 research:
   title: Recerca
   lines: Línies de recerca

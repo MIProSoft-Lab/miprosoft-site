@@ -1,0 +1,89 @@
+---
+// A collaborator's page: /<lang>/team/collaborators/<id>/, with what they did
+// with the group: the group's publications they co-authored (from the members'
+// ORCID records; their own are not fetched), and the courses and theses that
+// name them. Built from content/collaborators/<id>.yaml.
+import Base from '../../../../../layouts/Base.astro';
+import Section from '../../../../../components/Section.astro';
+import Publications from '../../../../../components/Publications.astro';
+import Avatar from '../../../../../components/Avatar.astro';
+import ThesisList from '../../../../../components/ThesisList.astro';
+import CourseList from '../../../../../components/CourseList.astro';
+import { members, collaborators, group, config, languages, defaultLang } from '../../../../../lib/data.js';
+import { strings, loc } from '../../../../../lib/i18n.js';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) => collaborators.map((c) => ({ params: { lang, id: c.id }, props: { person: c } })));
+}
+
+const { lang, id } = Astro.params;
+const { person } = Astro.props;
+const t = strings(lang);
+const L = (x) => loc(x, lang, defaultLang);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const features = config.features ?? {};
+const groupName = L(group.name);
+const role = L(person.role);
+const institution = L(person.institution);
+
+const sections = [
+  ['publications', person.works.length],
+  ['courses', person.courses.length],
+  ['theses', person.theses.length],
+].filter(([, n]) => n > 0).map(([s]) => s);
+---
+<Base
+  lang={lang}
+  nav="team"
+  path={`team/collaborators/${id}/`}
+  title={`${person.name} — ${groupName}`}
+  description={[person.name, role, institution].filter(Boolean).join(' · ')}
+  lastModified={null}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: person.name,
+    jobTitle: role || undefined,
+    url: new URL(`${base}${lang}/team/collaborators/${id}/`, Astro.site).href,
+    image: person.profile.photo ? new URL(`${base}${person.profile.photo.replace(/^\//, '')}`, Astro.site).href : undefined,
+    affiliation: institution ? { '@type': 'Organization', name: institution } : undefined,
+    sameAs: person.links.length ? person.links.map((l) => l.url) : undefined,
+  }}
+>
+  <div slot="hero" class="page-head profile-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={`${base}${lang}/`}>{t.nav.home}</a></li>
+          <li><a href={`${base}${lang}/team/`}>{t.nav.team}</a></li>
+          <li><a href={`${base}${lang}/team/#collaborators-heading`}>{t.team.collaborators}</a></li>
+        </ol>
+      </nav>
+      <div class="profile">
+        <Avatar member={person} size={112} />
+        <div class="profile-text">
+          <h1>{person.name}</h1>
+          {role && <p class="profile-role">{role}</p>}
+          {institution && <p class="profile-org">{institution}</p>}
+          {person.links.length > 0 && (
+            <ul class="chips">
+              {person.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {sections.length === 0 && <p class="empty">{t.team.noContributions}</p>}
+
+  {sections.map((s) => (
+    <Section id={s} title={t.sections[s]}>
+      {s === 'publications' && (
+        <Publications works={person.works} lang={lang} members={members} self={person.id} showCitations={features.citations !== false} showAbstracts={features.abstracts !== false} showImpactFactor={features.impactFactor !== false} />
+      )}
+      {s === 'courses' && <CourseList courses={person.courses} lang={lang} self={person.id} />}
+      {s === 'theses' && <ThesisList theses={person.theses} lang={lang} self={person.id} />}
+    </Section>
+  ))}
+</Base>

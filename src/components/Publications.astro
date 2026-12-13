@@ -1,11 +1,11 @@
 ---
 import { strings } from '../lib/i18n.js';
-import { workGroupOrder, workKey, workAnchor } from '../lib/data.js';
+import { workGroupOrder, workKey, workAnchor, collaborators } from '../lib/data.js';
 import { getPosts, inLanguage } from '../lib/news.js';
 import { authorMatcher } from '../lib/authors.js';
 
-// In author lists, `self` (the id of the member whose profile this is) is shown in
-// bold, and the other `members` link to their profiles.
+// In author lists, `self` (the id of the member or collaborator whose page this is)
+// is shown in bold, and the other `members` and the collaborators link to their pages.
 //   flat:   one list, without the per-type groups (e.g. latest publications)
 //   post:   the slug of the news post the list is shown in, whose own link is left out
 //   idPrefix: keeps the lists' ids unique if a page has more than one list
@@ -14,9 +14,10 @@ import { authorMatcher } from '../lib/authors.js';
 const { works, lang, members = [], self, post: inPost, flat = false, idPrefix = 'pubs', anchors = true, showCitations, showAbstracts = true, showImpactFactor = true } = Astro.props;
 const abstractPrefix = idPrefix === 'pubs' ? 'abstract' : `${idPrefix}-abstract`;
 const t = strings(lang);
-const memberOf = authorMatcher(members);
+// Members first: an author who matches both is taken as the member.
+const memberOf = authorMatcher([...members, ...collaborators]);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const profileUrl = (m) => `${base}${lang}/team/${m.id}/`;
+const profileUrl = (m) => `${base}${lang}/team/${m.collaborator ? 'collaborators/' : ''}${m.id}/`;
 
 // "cc-by-nc-nd" -> "CC BY-NC-ND"; values like "CC BY-NC-ND 4.0" are kept.
 const licenseName = (l) => (/^cc-/i.test(l) ? l.toUpperCase().replace(/^CC-/, 'CC ') : l);
@@ -87,7 +88,7 @@ const groups = flat
                       const m = memberOf(a);
                       if (!m) return a;
                       if (m.id === self) return <strong>{a}</strong>;
-                      return <a class="member" href={profileUrl(m)} title={m.profile?.name}>{a}</a>;
+                      return <a class="member" href={profileUrl(m)} title={m.profile?.name ?? m.name}>{a}</a>;
                     })()}{j < w.authors.length - 1 ? ', ' : ''}</>
                   ))}
                 </div>

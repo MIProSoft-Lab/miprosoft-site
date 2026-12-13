@@ -293,10 +293,8 @@ a:hover { text-decoration: underline; }
 .member-card:hover .member-card-name { color: var(--accent); }
 .member-card-role { font-size: 0.9rem; }
 .member-card-org { color: var(--muted); font-size: 0.85rem; }
-/* Collaborators have no profile page: the card is not a link, its links are. */
-.collaborator-card:hover, .collaborator-card:focus-within { border-color: var(--rule); box-shadow: var(--shadow); transform: none; }
-.collaborator-card:hover .member-card-name { color: var(--fg); }
-.collaborator-card .member-card-name::after { content: none; }
+/* A collaborator's card links to their page, and its own links sit above that link. */
+.member-card-links { position: relative; z-index: 1; }
 .member-card-links { display: flex; flex-wrap: wrap; gap: 0 0.9rem; margin: 0.35rem 0 0; padding: 0; list-style: none; font: 700 0.8rem/1.5 var(--sans); }
 .pi-badge {
   align-self: flex-start; margin-top: 0.2rem; padding: 0.05rem 0.5rem; border-radius: 999px;

@@ -4,6 +4,7 @@ import { parse } from 'yaml';
 import { parseLooseDate } from './format.js';
 import { articleKey, orcidFile, personFile } from './articles.js';
 import { readEntries } from './content.js';
+import { authorMatcher } from './authors.js';
 
 const file = (path) => resolve(process.cwd(), path);
 const read = (path) => readFileSync(file(path), 'utf8');
@@ -331,8 +332,17 @@ function loadCollection(dir, map, { sort, bundles = false, name = (x) => x.entry
     .sort(sort ?? ((a, b) => (a.order ?? 999) - (b.order ?? 999) || String(name(a) ?? '').localeCompare(String(name(b) ?? ''))));
 }
 
-// People outside the group who work with it. They have no profile page; their
-// card lists their own `links`.
+// People outside the group who work with it. Each one has a page at
+// /<lang>/team/collaborators/<id>/ with their contributions to the group (see
+// below); their own works are not fetched, only those of the members.
+// For author lists, "José María Gilabert Flor" is taken as given names
+// "José María" and family names "Gilabert Flor" (the last two words, or the
+// last one in a two-word name); `nameVariants` adds other spellings.
+const splitName = (name) => {
+  const words = name.split(/\s+/);
+  const n = words.length >= 3 ? words.length - 2 : Math.max(words.length - 1, 1);
+  return { givenNames: words.slice(0, n).join(' '), familyName: words.slice(n).join(' ') };
+};
 export const collaborators = loadCollection('collaborators', ({ entry, id, order, base: b }) => {
   const name = String(b.name ?? '').trim();
   if (!name) return null;
@@ -341,6 +351,9 @@ export const collaborators = loadCollection('collaborators', ({ entry, id, order
     id,
     order,
     name,
+    collaborator: true,
+    nameVariants: [name, ...[].concat(b.nameVariants ?? []).map((v) => String(v).trim()).filter(Boolean)],
+    ...splitName(name),
     initials: initialsOf(name),
     role: perLanguage(entry, 'role'),
     institution: perLanguage(entry, 'institution'),
@@ -456,6 +469,20 @@ for (const m of members) m.theses = theses.filter((x) => [...x.supervisors, ...x
 
 // Each member's courses (as an instructor), for the "Courses" section of their profile.
 for (const m of members) m.courses = courses.filter((c) => c.instructors.some((p) => p.id === m.id));
+
+// Each collaborator's contributions to the group, for their page: the group's
+// works they co-authored (as found in the members' ORCID records; members win
+// over collaborators when an author matches both), and the courses and theses
+// that name them.
+{
+  const personOf = authorMatcher([...members, ...collaborators]);
+  const isThem = (c) => (p) => p.collaborator === c;
+  for (const c of collaborators) {
+    c.works = group.works.filter((w) => (w.authors ?? []).some((a) => personOf(a) === c));
+    c.courses = courses.filter((x) => x.instructors.some(isThem(c)));
+    c.theses = theses.filter((x) => [...x.supervisors, ...x.support].some(isThem(c)));
+  }
+}
 
 // Tools the group has developed: content/tools/<slug>/index.yaml, with their
 // images next to it. Each one has one or more `tags` (research, teaching) and
