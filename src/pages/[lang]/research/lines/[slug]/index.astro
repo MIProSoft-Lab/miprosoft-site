@@ -44,7 +44,7 @@ const featuredKinds = [
   ['courses', t.courses.title],
 ].filter(([kind]) => featured[kind].length > 0);
 
-// The sections with something in them, in this order, for the jump links.
+// The sections with something in them, in this order.
 const sections = [
   ['publications', r.publications, items.publications.length],
   ['theses', r.theses, items.theses.length],
@@ -76,22 +76,14 @@ const sections = [
     </div>
   </div>
 
-  <div class:list={['course-page', 'line-page', { 'no-aside': !line.members.length && !sections.length }]}>
+  <div class:list={['course-page', 'line-page', { 'no-aside': !line.members.length }]}>
     {html ? <article class="post prose" lang={textLang} set:html={html} /> : <div />}
-    {(line.members.length > 0 || sections.length > 0) && (
+    {line.members.length > 0 && (
       <aside class="course-aside">
-        {line.members.length > 0 && (
-          <div class="card-people">
-            <h2>{r.people}</h2>
-            <PeopleList people={line.members} lang={lang} stacked />
-          </div>
-        )}
-        {sections.length > 0 && (
-          <ul class="line-counts">
-            {featuredKinds.length > 0 && <li><a href="#featured">{r.featured}</a></li>}
-            {sections.map(([id, , n]) => <li><a href={`#${id}`}>{r.lineCounts[id](n)}</a></li>)}
-          </ul>
-        )}
+        <div class="card-people">
+          <h2>{r.people}</h2>
+          <PeopleList people={line.members} lang={lang} stacked />
+        </div>
       </aside>
     )}
   </div>

@@ -39,22 +39,6 @@ research:
   featured: Destacats
   lineMore: Més informació
   lineEmpty: Encara no hi ha res al web vinculat a aquesta línia de recerca.
-  lineCounts:
-    publications:
-      one: "{n} publicació"
-      other: "{n} publicacions"
-    theses:
-      one: "{n} tesi o treball"
-      other: "{n} tesis i treballs"
-    tools:
-      one: "{n} eina"
-      other: "{n} eines"
-    courses:
-      one: "{n} curs"
-      other: "{n} cursos"
-    news:
-      one: "{n} notícia"
-      other: "{n} notícies"
 courses:
   title: Formació
   lead: Cursos impartits per membres del grup de recerca.

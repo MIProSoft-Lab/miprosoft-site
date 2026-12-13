@@ -39,22 +39,6 @@ research:
   featured: Featured
   lineMore: More information
   lineEmpty: Nothing on the website is linked to this research line yet.
-  lineCounts:
-    publications:
-      one: "{n} publication"
-      other: "{n} publications"
-    theses:
-      one: "{n} thesis"
-      other: "{n} theses"
-    tools:
-      one: "{n} tool"
-      other: "{n} tools"
-    courses:
-      one: "{n} course"
-      other: "{n} courses"
-    news:
-      one: "{n} news post"
-      other: "{n} news posts"
 courses:
   title: Courses
   lead: Courses taught by members of the research group.
