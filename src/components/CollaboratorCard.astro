@@ -1,6 +1,6 @@
 ---
-// A collaborator on the team page: photo, name, role, institution and their own
-// links. The name links to their page (/<lang>/team/collaborators/<slug>/).
+// A collaborator on the team page: photo, name, role and institution. The name
+// links to their page (/<lang>/team/collaborators/<slug>/), which has their links.
 import Avatar from './Avatar.astro';
 import { defaultLang } from '../lib/data.js';
 import { loc } from '../lib/i18n.js';
@@ -17,10 +17,5 @@ const institution = L(person.institution);
     <a class="member-card-name" href={`${base}${lang}/team/collaborators/${person.id}/`}>{person.name}</a>
     {role && <span class="member-card-role">{role}</span>}
     {institution && <span class="member-card-org">{institution}</span>}
-    {person.links.length > 0 && (
-      <ul class="member-card-links">
-        {person.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
-      </ul>
-    )}
   </div>
 </li>
