@@ -1,0 +1,20 @@
+---
+// One of a person's links on their page, as a chip (in a .chips list), with an
+// icon for the common ones (lib/link-icons.js): email, LinkedIn, Google
+// Scholar, ORCID, the UIB, ResearcherID / Web of Science, GitHub.
+//   url, label: the link and its text
+import { linkIcon } from '../lib/link-icons.js';
+
+const { url, label } = Astro.props;
+const icon = linkIcon(url);
+const box = icon?.box ?? 24;
+const viewBox = typeof box === 'string' ? box : `0 0 ${box} ${box}`;
+---
+<li>
+  <a href={url} rel={/^mailto:/i.test(url) ? undefined : 'noopener'} class:list={[icon && `link-${icon.kind}`]}>
+    {icon?.fill && <svg class="link-icon" viewBox={viewBox} aria-hidden="true"><path fill="currentColor" d={icon.fill} /></svg>}
+    {icon?.paths && <svg class="link-icon" viewBox={viewBox} aria-hidden="true">{icon.paths.map((x) => <path fill={x.fill} d={x.d} />)}</svg>}
+    {icon?.stroke && <svg class="link-icon" viewBox={viewBox} aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d={icon.stroke} /></svg>}
+    {label}
+  </a>
+</li>

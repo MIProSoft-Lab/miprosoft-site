@@ -3,6 +3,7 @@
 // with the group: the group's publications they co-authored (from the members'
 // ORCID records; their own are not fetched), and the courses and theses that
 // name them. Built from content/collaborators/<id>.yaml.
+import ProfileLink from '../../../../../components/ProfileLink.astro';
 import Base from '../../../../../layouts/Base.astro';
 import Section from '../../../../../components/Section.astro';
 import Publications from '../../../../../components/Publications.astro';
@@ -67,7 +68,7 @@ const sections = [
           {institution && <p class="profile-org">{institution}</p>}
           {person.links.length > 0 && (
             <ul class="chips">
-              {person.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
+              {person.links.map((l) => <ProfileLink url={l.url} label={l.label} />)}
             </ul>
           )}
         </div>

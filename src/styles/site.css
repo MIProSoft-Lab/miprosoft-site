@@ -248,11 +248,13 @@ a:hover { text-decoration: underline; }
   border: 1px solid var(--rule); background: var(--surface); color: var(--fg);
 }
 .chips a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-.orcid::before {
-  content: 'iD'; display: inline-block; margin-right: 0.4em;
-  width: 1.25em; height: 1.25em; border-radius: 50%;
-  background: var(--orcid); color: #fff; font: bold 0.7em/1.8em var(--sans); text-align: center;
-}
+.chips a { gap: 0.45em; }
+/* A link's icon (ProfileLink): the network's logo, in its colour. */
+.link-icon { flex: none; width: 1.1em; height: 1.1em; }
+.link-linkedin .link-icon { color: #0a66c2; }
+.link-scholar .link-icon { color: #4285f4; }
+.link-email .link-icon { color: var(--accent); }
+.link-orcid .link-icon { color: var(--orcid); }
 
 .avatar { width: var(--size); height: var(--size); flex-shrink: 0; border-radius: 50%; object-fit: cover; }
 .avatar-initials {

@@ -1,4 +1,5 @@
 ---
+import ProfileLink from '../../../../components/ProfileLink.astro';
 import Base from '../../../../layouts/Base.astro';
 import Section from '../../../../components/Section.astro';
 import Entry from '../../../../components/Entry.astro';
@@ -74,10 +75,10 @@ const affiliationEntry = (it) => ({
           {role && <p class="profile-role">{role}</p>}
           {org && <p class="profile-org">{org}</p>}
           <ul class="chips">
-            {cv.profile.email && <li><a href={`mailto:${cv.profile.email}`}>{cv.profile.email}</a></li>}
+            {cv.profile.email && <ProfileLink url={`mailto:${cv.profile.email}`} label={cv.profile.email} />}
             {cv.profile.location && <li><span>{cv.profile.location}</span></li>}
-            <li><a class="orcid" href={`https://orcid.org/${cv.orcidId}`}>ORCID</a></li>
-            {cv.profile.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+            <ProfileLink url={`https://orcid.org/${cv.orcidId}`} label="ORCID" />
+            {cv.profile.links.map((l) => <ProfileLink url={l.url} label={l.label} />)}
           </ul>
         </div>
       </div>
