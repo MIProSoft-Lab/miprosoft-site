@@ -7,12 +7,14 @@
 //   level: heading level of the name, 2 (default), 3 or 4
 //   anchor: give the card the tool's slug as its id (default); false for a
 //           second card of the same tool on a page
+//   compact: a plain list entry (small logo, name, summary) without the box or
+//            the links, as on a research line's page
 import ToolLogo from './ToolLogo.astro';
 import ToolLinks from './ToolLinks.astro';
 import { linksOf } from '../lib/data.js';
 import { localize } from '../lib/content.js';
 
-const { tool, lang, label, level = 2, anchor = true } = Astro.props;
+const { tool, lang, label, level = 2, anchor = true, compact = false } = Astro.props;
 const Heading = `h${[2, 3, 4].includes(level) ? level : 2}`;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const text = localize(tool.entry, lang);
@@ -20,7 +22,7 @@ const href = `${base}${lang}/tools/${tool.id}/`;
 // Links per language (their texts are translated), or the default language's.
 const links = linksOf(text.links);
 ---
-<li class="card tool" id={anchor ? tool.id : undefined}>
+<li class:list={['card tool', { 'tool-compact': compact }]} id={anchor ? tool.id : undefined}>
   <div class="card-main" lang={text.translated ? undefined : text.lang}>
     {label && <span class="related-kind">{label}</span>}
     <div class="tool-head">
@@ -28,6 +30,6 @@ const links = linksOf(text.links);
       <Heading class="card-title"><a href={href}>{text.title}</a></Heading>
     </div>
     {text.summary && <p class="card-summary">{text.summary}</p>}
-    <ToolLinks links={links} name={text.title} />
+    {!compact && <ToolLinks links={links} name={text.title} />}
   </div>
 </li>

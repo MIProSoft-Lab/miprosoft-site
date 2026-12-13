@@ -118,7 +118,7 @@ const sections = [
               />
             )}
             {kind === 'theses' && <ThesisList theses={featured.theses} lang={lang} flat anchors={false} idPrefix="featured-theses" />}
-            {kind === 'tools' && <ul class="card-list">{featured.tools.map((tool) => <ToolCard tool={tool} lang={lang} level={4} anchor={false} />)}</ul>}
+            {kind === 'tools' && <ul class="card-list">{featured.tools.map((tool) => <ToolCard tool={tool} lang={lang} level={4} anchor={false} compact />)}</ul>}
             {kind === 'courses' && <CourseList courses={featured.courses} lang={lang} flat idPrefix="featured-courses" />}
           </div>
         ))}
@@ -137,7 +137,7 @@ const sections = [
           />
         )}
         {id === 'theses' && <ThesisList theses={items.theses} lang={lang} />}
-        {id === 'tools' && <ul class="card-list">{items.tools.map((tool) => <ToolCard tool={tool} lang={lang} level={3} />)}</ul>}
+        {id === 'tools' && <ul class="card-list">{items.tools.map((tool) => <ToolCard tool={tool} lang={lang} level={3} compact />)}</ul>}
         {id === 'courses' && <CourseList courses={items.courses} lang={lang} />}
         {id === 'news' && <div class="news-grid">{news.map((p) => <NewsCard post={p} lang={lang} />)}</div>}
       </Section>

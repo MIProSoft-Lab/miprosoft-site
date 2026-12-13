@@ -8,6 +8,8 @@ en:
       - "hdl:11705/JISBD/2026/139"
       - "doi:10.5220/0014346800004084"
       - "doi:10.1111/exsy.70029"
+    tools:
+      - "mlprocessmap"
   summary: "Engineering systems built on machine learning: well-defined processes and lifecycle models to develop them, the quality of ML systems in production, and deep-learning systems applied to environmental monitoring."
   description: |
     Machine learning has gone from experiments to critical components of software systems, yet the way these systems are built is often still ad hoc. This line works to turn ML development into a mature engineering discipline that can be defined and assessed.

@@ -657,6 +657,8 @@ h2 .count, h3 .count {
 .line-sections .card-list { gap: 1rem; }
 /* Featured items: a small label per type, as in a post's Related section. */
 .featured-group + .featured-group { margin-top: 1.75rem; }
+/* More room between a line's big blocks: Featured, Publications, Tools… */
+.line-sections .section ~ .section { margin-top: 4rem; }
 .featured-kind { margin: 0 0 0.75rem; padding: 0; border: 0; color: var(--accent); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
 .featured-kind::after { content: none; }
 /* Markdown text (a research line's description). */
@@ -729,6 +731,15 @@ h2 .count, h3 .count {
 .tool-link-icon { width: 1.05em; height: 1.05em; flex: none; }
 .tool .card-title a { color: var(--fg); }
 .tool .card-title a:hover { color: var(--accent); text-decoration: none; }
+/* A plain tool entry, without the card's box, like the publication, thesis
+   and course lists around it on a research line's page. */
+.card-list:has(.tool-compact) { gap: 1.1rem; }
+.card.tool-compact { display: block; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.tool-compact .card-main { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: 0.85rem; row-gap: 0.25rem; padding: 0; }
+.tool-compact .tool-head { display: contents; }
+.tool-compact .tool-logo { grid-row: span 2; width: 2rem; height: 2rem; border-radius: 6px; }
+.tool-compact .card-title { align-self: center; font-size: 1rem; line-height: 1.4; }
+.tool-compact .card-summary { grid-column: 2; max-width: 42rem; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
 /* A tool's own page: its sections, logo and name, summary, links. */
 .tool-page-head .news-meta { gap: 0.4rem; margin: 0.6rem 0 0.9rem; }
 .tool-page-head a.kind:hover { text-decoration: none; filter: brightness(1.1); }
