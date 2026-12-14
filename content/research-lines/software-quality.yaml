@@ -1,5 +1,5 @@
 en:
-  title: "Software engineering. Software quality"
+  title: "Software quality and IT management standards"
   order: 4
   featured:
     publications:
@@ -25,7 +25,7 @@ en:
     - Quality of ML systems in production
     - Creativity and innovation in software teams
 ca:
-  title: "Enginyeria del software. Qualitat del software"
+  title: "Qualitat del software i estàndards de gestió de TI"
   summary: "La qualitat del software des de la perspectiva dels processos i els estàndards: la integració d'estàndards de gestió de la qualitat, dels serveis de TI i de la seguretat de la informació, la qualitat dels sistemes d'ML en producció, i les pràctiques que afavoreixen la qualitat i la innovació als equips de software."
   description: |
     La qualitat del software depèn del producte, però també dels processos i les pràctiques de l'organització que el construeix i l'opera. Aquesta línia aborda la qualitat del software principalment a través dels estàndards internacionals i de com les empreses els adopten.
@@ -43,7 +43,7 @@ ca:
     - Qualitat dels sistemes d'ML en producció
     - Creativitat i innovació als equips de software
 es:
-  title: "Ingeniería del software. Calidad del software"
+  title: "Calidad del software y estándares de gestión de TI"
   summary: "La calidad del software desde la perspectiva de los procesos y los estándares: la integración de estándares de gestión de la calidad, de los servicios de TI y de la seguridad de la información, la calidad de los sistemas de ML en producción, y las prácticas que favorecen la calidad y la innovación en los equipos de software."
   description: |
     La calidad del software depende del producto, pero también de los procesos y las prácticas de la organización que lo construye y lo opera. Esta línea aborda la calidad del software principalmente a través de los estándares internacionales y de cómo las empresas los adoptan.

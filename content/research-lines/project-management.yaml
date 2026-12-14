@@ -1,5 +1,5 @@
 en:
-  title: "Project management. Lean and agile project management"
+  title: "Project management and project success"
   order: 1
   featured:
     publications:
@@ -33,7 +33,7 @@ en:
     - Serious games and coaching tools for agile teams
     - Project management education
 ca:
-  title: "Direcció de projectes. Lean & Agile project management"
+  title: "Direcció de projectes i èxit dels projectes"
   summary: "Com tenen èxit els projectes de software: els factors crítics d'èxit que hi intervenen, especialment els humans, i com funcionen els enfocaments Lean i Agile i estàndards com la Guia del PMBOK®, la ISO 21500 i la ISO/IEC 29110 a les empreses, als equips i a les aules."
   description: |
     Per què fracassen tants de projectes de software, i què hi poden fer les organitzacions? Aquesta línia estudia la direcció de projectes en el desenvolupament de software i més enllà, combinant estàndards internacionals i cossos de coneixement amb els enfocaments Lean i Agile.
@@ -55,7 +55,7 @@ ca:
     - Jocs seriosos i eines de *coaching* per a equips àgils
     - Docència de la direcció de projectes
 es:
-  title: "Dirección de proyectos. Lean & Agile project management"
+  title: "Dirección de proyectos y éxito de los proyectos"
   summary: "Cómo tienen éxito los proyectos de software: los factores críticos de éxito que intervienen, especialmente los humanos, y cómo funcionan los enfoques Lean y Agile y estándares como la Guía del PMBOK®, la ISO 21500 y la ISO/IEC 29110 en las empresas, en los equipos y en las aulas."
   description: |
     ¿Por qué fracasan tantos proyectos de software, y qué pueden hacer las organizaciones al respecto? Esta línea estudia la dirección de proyectos en el desarrollo de software y más allá, combinando estándares internacionales y cuerpos de conocimiento con los enfoques Lean y Agile.

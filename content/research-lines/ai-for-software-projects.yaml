@@ -1,5 +1,5 @@
 en:
-  title: "Artificial intelligence applications for software projects"
+  title: "AI for software engineering and project management"
   order: 3
   summary: "How artificial intelligence, and generative AI in particular, can support each phase of software development and the management of projects, from capturing requirements to the project manager's daily work."
   description: |
@@ -16,7 +16,7 @@ en:
     - AI tools for project managers
     - AI in education
 ca:
-  title: "Aplicacions de la intel·ligència artificial per a projectes de software"
+  title: "IA per a l'enginyeria del software i la direcció de projectes"
   summary: "Com la intel·ligència artificial, i en especial la IA generativa, pot donar suport a cada fase del desenvolupament de software i a la direcció de projectes, des de la captura de requisits fins a la feina diària del director de projecte."
   description: |
     La intel·ligència artificial està canviant la manera de planificar, construir i gestionar el software. Aquesta línia emergent estudia quines tasques del desenvolupament de software i de la direcció de projectes pot automatitzar o facilitar la IA, i amb quina evidència.
@@ -32,7 +32,7 @@ ca:
     - Eines d'IA per a directors de projecte
     - IA en l'educació
 es:
-  title: "Aplicaciones de la inteligencia artificial para proyectos de software"
+  title: "IA para la ingeniería del software y la dirección de proyectos"
   summary: "Cómo la inteligencia artificial, y en especial la IA generativa, puede apoyar cada fase del desarrollo de software y la dirección de proyectos, desde la captura de requisitos hasta el trabajo diario del director de proyecto."
   description: |
     La inteligencia artificial está cambiando la forma de planificar, construir y gestionar el software. Esta línea emergente estudia qué tareas del desarrollo de software y de la dirección de proyectos puede automatizar o facilitar la IA, y con qué evidencia.

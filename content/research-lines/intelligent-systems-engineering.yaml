@@ -1,5 +1,5 @@
 en:
-  title: "Intelligent systems engineering"
+  title: "Machine Learning engineering"
   order: 2
   featured:
     publications:
@@ -27,7 +27,7 @@ en:
     - Quality attributes and MLOps for ML systems in production
     - Computer vision and deep learning for environmental monitoring
 ca:
-  title: "Enginyeria de sistemes intel·ligents"
+  title: "Enginyeria de l'aprenentatge automàtic"
   summary: "L'enginyeria dels sistemes basats en aprenentatge automàtic: processos i models de cicle de vida ben definits per desenvolupar-los, la qualitat dels sistemes d'ML en producció, i sistemes d'aprenentatge profund aplicats al seguiment ambiental."
   description: |
     L'aprenentatge automàtic (ML) ha passat de ser experimental a ser una peça crítica dels sistemes de software, però la manera de construir aquests sistemes sovint encara és improvisada. Aquesta línia vol convertir el desenvolupament d'ML en una disciplina d'enginyeria madura, que es pugui definir i avaluar.
@@ -45,7 +45,7 @@ ca:
     - Atributs de qualitat i MLOps per a sistemes d'ML en producció
     - Visió per computador i aprenentatge profund per al seguiment ambiental
 es:
-  title: "Ingeniería de sistemas inteligentes"
+  title: "Ingeniería del aprendizaje automático"
   summary: "La ingeniería de los sistemas basados en aprendizaje automático: procesos y modelos de ciclo de vida bien definidos para desarrollarlos, la calidad de los sistemas de ML en producción, y sistemas de aprendizaje profundo aplicados a la monitorización ambiental."
   description: |
     El aprendizaje automático (ML) ha pasado de ser experimental a ser una pieza crítica de los sistemas de software, pero la forma de construir estos sistemas a menudo sigue siendo improvisada. Esta línea busca convertir el desarrollo de ML en una disciplina de ingeniería madura, que se pueda definir y evaluar.
