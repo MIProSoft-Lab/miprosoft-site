@@ -5,7 +5,6 @@
 // courses, news) ends with a "More" button to its full page, filtered by the
 // line (?line=<slug>); a type with nothing featured shows only the button.
 import Base from '../../../../../layouts/Base.astro';
-import Section from '../../../../../components/Section.astro';
 import PeopleList from '../../../../../components/PeopleList.astro';
 import Publications from '../../../../../components/Publications.astro';
 import ThesisList from '../../../../../components/ThesisList.astro';
@@ -86,7 +85,8 @@ const kinds = [
 
   {kinds.length > 0 && (
     <div class="line-sections">
-      <Section id="featured" title={r.featured}>
+      <section id="featured" class="section">
+        <h2>{r.featured}</h2>
         {kinds.map(([kind, label, n, href]) => (
           <div class="featured-group" id={kind}>
             <h3 class="featured-kind">{label}</h3>
@@ -111,7 +111,7 @@ const kinds = [
             </a>
           </div>
         ))}
-      </Section>
+      </section>
     </div>
   )}
 </Base>

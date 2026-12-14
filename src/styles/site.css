@@ -660,14 +660,22 @@ h2 .count, h3 .count {
 .line-sections { margin-top: 3rem; }
 .line-sections .card-list { gap: 1rem; }
 /* Featured items: a small label per type, as in a post's Related section. */
-.featured-group + .featured-group { margin-top: 1.75rem; }
+/* Each type in a block of its own, like a card: label on top, its "More" at the bottom. */
+.featured-group {
+  padding: 1.4rem 1.75rem 1.5rem;
+  border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: var(--radius);
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.featured-group + .featured-group { margin-top: 1.5rem; }
+.featured-group .pub:last-child .pub-body { padding-bottom: 0; }
+@media (max-width: 760px) { .featured-group { padding: 1.1rem 1.1rem 1.25rem; } }
 /* More room between a line's big blocks: Featured, Publications, Tools… */
 .line-sections .section ~ .section { margin-top: 4rem; }
-.featured-kind { margin: 0 0 0.75rem; padding: 0; border: 0; color: var(--accent); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.featured-kind { margin: 0 0 1rem; padding: 0; border: 0; color: var(--accent); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
 .featured-kind::after { content: none; }
 /* After each type's featured items, the button to all of them (its page, filtered by the line). */
-.featured-group .featured-more { margin-top: 1rem; }
-.featured-group .featured-kind + .featured-more { margin-top: 0; }
+.featured-group .featured-more { margin-top: 1.25rem; }
+.featured-group .featured-kind + .featured-more { margin-top: 0.25rem; }
 .featured-more-count {
   min-width: 1.5rem; padding: 0.05rem 0.4rem; border-radius: 999px; text-align: center;
   background: rgb(255 255 255 / 0.2); font-size: 0.75rem;
