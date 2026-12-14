@@ -1,9 +1,11 @@
 ---
 // Theses supervised by members (content/theses/*.yaml): PhD, master's and
-// bachelor's, each kind in its own group, newest first.
+// bachelor's, each kind in its own group, newest first, with a filter by
+// research line (?line=<slug> picks one).
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
 import ThesisList from '../../../../components/ThesisList.astro';
+import LineFilter from '../../../../components/LineFilter.astro';
 import { theses, group, languages, defaultLang } from '../../../../lib/data.js';
 import { strings, loc } from '../../../../lib/i18n.js';
 
@@ -21,6 +23,6 @@ const name = loc(group.name, lang, defaultLang);
   <PageHead slot="hero" title={t.research.theses} crumbs={[{ label: t.nav.home, href: `${base}${lang}/` }, { label: t.nav.research }]} />
 
   {theses.length
-    ? <ThesisList theses={theses} lang={lang} />
+    ? <><LineFilter items={theses} lang={lang} /><ThesisList theses={theses} lang={lang} /></>
     : <p class="empty">{r.thesesEmpty}</p>}
 </Base>

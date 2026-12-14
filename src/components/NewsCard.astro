@@ -12,7 +12,7 @@ const href = `${base}${lang}/news/${post.slug}/`;
 const Heading = `h${headingLevel}`;
 const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long' });
 ---
-<article class:list={['news-card', { 'has-image': post.image, 'news-card-row': row }]} data-kind={post.kind}>
+<article class:list={['news-card', { 'has-image': post.image, 'news-card-row': row }]} data-kind={post.kind} data-lines={(post.related?.lines ?? []).join(' ')}>
   {post.image && (
     <Image class="news-card-image" src={post.image} alt="" widths={[400, 800]} sizes={row ? '(max-width: 760px) 100vw, 26rem' : '(max-width: 760px) 100vw, 24rem'} loading="lazy" />
   )}

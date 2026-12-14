@@ -1,8 +1,10 @@
 ---
-// All news and blog posts, newest first, with a filter by kind.
+// All news and blog posts, newest first, with filters by kind and by research
+// line (?line=<slug> picks one).
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import NewsCard from '../../../components/NewsCard.astro';
+import LineFilter from '../../../components/LineFilter.astro';
 import { group, languages, defaultLang } from '../../../lib/data.js';
 import { getPosts, inLanguage } from '../../../lib/news.js';
 import { strings, loc } from '../../../lib/i18n.js';
@@ -29,6 +31,7 @@ const kinds = ['news', 'blog'].filter((k) => posts.some((p) => p.kind === k));
       ))}
     </div>
   )}
+  <LineFilter items={posts.map((p) => ({ lines: p.related.lines }))} lang={lang} />
 
   {posts.length
     ? <div class="news-rows news-list">{posts.map((p) => <NewsCard post={p} lang={lang} headingLevel={2} row />)}</div>

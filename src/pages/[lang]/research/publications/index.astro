@@ -1,8 +1,10 @@
 ---
-// The group's publications: every member's works, each paper once.
+// The group's publications: every member's works, each paper once, with a
+// filter by research line (?line=<slug> picks one).
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
 import Publications from '../../../../components/Publications.astro';
+import LineFilter from '../../../../components/LineFilter.astro';
 import { members, group, config, languages, defaultLang } from '../../../../lib/data.js';
 import { strings, loc } from '../../../../lib/i18n.js';
 
@@ -18,6 +20,7 @@ const name = loc(group.name, lang, defaultLang);
 ---
 <Base lang={lang} nav="research" subnav="publications" path="research/publications/" description={t.descriptions.publications} title={`${t.research.publications} — ${name}`} lastModified={group.lastModified}>
   <PageHead slot="hero" title={t.research.publications} crumbs={[{ label: t.nav.home, href: `${base}${lang}/` }, { label: t.nav.research }]} />
+  <LineFilter items={group.works} lang={lang} />
   <Publications
     works={group.works}
     lang={lang}

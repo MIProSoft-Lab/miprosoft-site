@@ -46,8 +46,12 @@ Pages:
   - `/<lang>/research/lines/`: research lines, each with a summary and how
     much is linked to it
   - `/<lang>/research/lines/<slug>/`: a research line's own page: its
-    description, researchers, and everything linked to it (see below)
+    description, researchers and featured items, each type ending with a
+    "More" button to its full page filtered by the line (see below)
   - `/<lang>/research/publications/`: the group's publications, each paper once
+
+  The publications, theses, tools, courses and news pages have a filter by
+  research line; `?line=<slug>` in the address picks one.
   - `/<lang>/research/theses/`: supervised theses, by type (also listed on each
     supervisor's profile, under "Supervised theses")
   - `/<lang>/research/tools/`: tools tagged `research` (hidden when there are none)
@@ -136,7 +140,9 @@ in English.
 
 ### Research lines
 
-Each research line has a page listing what is tagged with it. Theses, tools,
+Each research line has a page with its featured items, and everything tagged
+with it can be found through the filter by research line on the publications,
+theses, tools, courses and news pages. Theses, tools,
 courses and news posts are tagged in their own entries, with **Research lines**
 (`lines: [project-management]`, by the line's slug). Publications come from
 ORCID and have no entry of their own, so their tags are in
@@ -147,8 +153,9 @@ or a publication that doesn't exist stops the build.
 
 A research line can also **feature** up to five items of each type that best
 represent it (`featured:` with `publications`, `theses`, `tools` and `courses`,
-under **Featured** in the CMS). They are shown first on its page, before the
-full lists, and must be tagged with the line.
+under **Featured** in the CMS). They are what its page shows, each type
+followed by a "More" button to all of that type's items in the line (a type
+with nothing featured shows only the button). They must be tagged with the line.
 
 To review the classification, run `npm run lines`: every research line with
 what is tagged with it, then everything that has no line. Options:

@@ -39,6 +39,9 @@ research:
   featured: Destacados
   lineMore: Más información
   lineEmpty: Todavía no hay nada en la web vinculado a esta línea de investigación.
+  more: Más
+  filterByLine: Filtrar por línea de investigación
+  allLines: Todas
 courses:
   title: Formación
   lead: Cursos impartidos por miembros del grupo de investigación.

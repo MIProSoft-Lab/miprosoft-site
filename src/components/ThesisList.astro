@@ -55,7 +55,7 @@ const groups = flat
           ].filter(([, list]) => list.length);
           const tool = toolOf(x.tool);
           return (
-            <li class="pub" id={anchors ? `thesis-${x.id}` : undefined}>
+            <li class="pub" id={anchors ? `thesis-${x.id}` : undefined} data-lines={x.lines.join(' ')} data-year={x.year ?? ''}>
               {/* Timeline: the year is shown once per run of theses from the same year. */}
               <span class:list={['pub-year', { repeat: i > 0 && g.items[i - 1].year === x.year }]}><span class="year-label">{x.year ?? ''}</span></span>
               <div class="pub-body">

@@ -1,8 +1,10 @@
 ---
-// Courses taught by members of the group, current and past (content/courses/*.yaml).
+// Courses taught by members of the group, current and past (content/courses/*.yaml),
+// with filters by type and by research line (?line=<slug> picks one).
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
 import PeopleList from '../../../../components/PeopleList.astro';
+import LineFilter from '../../../../components/LineFilter.astro';
 import { courses, courseTypes, group, languages, defaultLang } from '../../../../lib/data.js';
 import { strings, loc } from '../../../../lib/i18n.js';
 import { courseText, courseFacts, courseMoreInfo } from '../../../../lib/courses.js';
@@ -43,20 +45,21 @@ const types = courseTypes.filter((type) => list.some((course) => course.type ===
   <PageHead slot="hero" title={c.title} lead={c.lead} crumbs={[{ label: t.nav.home, href: `${base}${lang}/` }, { label: t.nav.teaching }]} />
 
   {types.length > 1 && (
-    <div class="course-filter" role="group" aria-labelledby="course-filter-label">
-      <span class="course-filter-label" id="course-filter-label">{c.filterLabel}</span>
+    <div class="pill-filter course-filter" role="group" aria-labelledby="course-filter-label">
+      <span class="pill-filter-label" id="course-filter-label">{c.filterLabel}</span>
       {['all', ...types].map((type, i) => (
         <button type="button" data-type={type} aria-pressed={String(i === 0)}>
           {type === 'all' ? c.all : c.typeGroups[type]}
-          <span class="course-filter-count">{type === 'all' ? list.length : list.filter((course) => course.type === type).length}</span>
+          <span class="pill-filter-count">{type === 'all' ? list.length : list.filter((course) => course.type === type).length}</span>
         </button>
       ))}
     </div>
   )}
+  <LineFilter items={list} lang={lang} />
 
   <ul class="card-list course-list">
     {list.map((course) => (
-      <li class="card course" id={course.id} data-type={course.type}>
+      <li class="card course" id={course.id} data-type={course.type} data-lines={course.lines.join(' ')}>
         <div class="card-main">
           {course.type && <p class="news-meta"><span class="kind kind-news">{c.types[course.type] ?? course.type}</span></p>}
           <h2 class="card-title" lang={course.text.translated ? undefined : course.text.lang}>{course.hasPage ? <a href={course.moreInfo}>{course.text.title}</a> : course.text.title}</h2>
@@ -88,7 +91,7 @@ const types = courseTypes.filter((type) => list.some((course) => course.type ===
       const type = button.dataset.type;
       for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
       for (const card of document.querySelectorAll('.course-list > .course')) {
-        card.hidden = type !== 'all' && card.dataset.type !== type;
+        card.toggleAttribute('data-out-type', type !== 'all' && card.dataset.type !== type);
       }
     });
   }

@@ -22,7 +22,7 @@ const href = `${base}${lang}/tools/${tool.id}/`;
 // Links per language (their texts are translated), or the default language's.
 const links = linksOf(text.links);
 ---
-<li class:list={['card tool', { 'tool-compact': compact }]} id={anchor ? tool.id : undefined}>
+<li class:list={['card tool', { 'tool-compact': compact }]} id={anchor ? tool.id : undefined} data-lines={tool.lines.join(' ')}>
   <div class="card-main" lang={text.translated ? undefined : text.lang}>
     {label && <span class="related-kind">{label}</span>}
     <div class="tool-head">

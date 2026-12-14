@@ -39,6 +39,9 @@ research:
   featured: Destacats
   lineMore: Més informació
   lineEmpty: Encara no hi ha res al web vinculat a aquesta línia de recerca.
+  more: Més
+  filterByLine: Filtra per línia de recerca
+  allLines: Totes
 courses:
   title: Formació
   lead: Cursos impartits per membres del grup de recerca.

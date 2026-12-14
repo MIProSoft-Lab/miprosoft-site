@@ -67,7 +67,7 @@ const groups = flat
       )}
       <ol class="pubs" id={`${idPrefix}-${g.id}`}>
         {g.items.map((w, i) => (
-          <li class:list={['pub', { selected: w.selected }]} id={anchors ? workAnchor(w) : undefined}>
+          <li class:list={['pub', { selected: w.selected }]} id={anchors ? workAnchor(w) : undefined} data-lines={(w.lines ?? []).join(' ')} data-year={w.date?.year ?? ''}>
             {/* Timeline: the year is shown once per run of works from the same year. */}
             <span class:list={['pub-year', { repeat: i > 0 && g.items[i - 1].date?.year === w.date?.year }]}><span class="year-label">{w.date?.year ?? ''}</span></span>
             <div class="pub-body">
@@ -139,11 +139,13 @@ const groups = flat
 
 <script>
   import { setupToggles } from '../scripts/disclosure.js';
+  import { refreshLists } from '../scripts/lists.js';
 
   for (const btn of document.querySelectorAll('.pub-toggle button')) {
     btn.addEventListener('click', () => {
       document.querySelector('.publications').dataset.mode = btn.dataset.filter;
       for (const b of document.querySelectorAll('.pub-toggle button')) b.setAttribute('aria-pressed', String(b === btn));
+      refreshLists();
     });
   }
 

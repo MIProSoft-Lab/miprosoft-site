@@ -1,10 +1,9 @@
 ---
 // One research line's own page: /<lang>/research/lines/<slug>/, with its
-// description and researchers, and everything on the site linked to it: its
-// publications (chosen in the line), and the theses, tools, courses and news
-// posts tagged with it (their `lines`), each in a section that opens and closes.
-// The line's featured items (its `featured`, at most five of a type) come
-// first, in a section of their own, as a short read before the full lists.
+// description and researchers, and its featured items (its `featured`, at most
+// five of a type). Each type linked to the line (publications, theses, tools,
+// courses, news) ends with a "More" button to its full page, filtered by the
+// line (?line=<slug>); a type with nothing featured shows only the button.
 import Base from '../../../../../layouts/Base.astro';
 import Section from '../../../../../components/Section.astro';
 import PeopleList from '../../../../../components/PeopleList.astro';
@@ -12,7 +11,6 @@ import Publications from '../../../../../components/Publications.astro';
 import ThesisList from '../../../../../components/ThesisList.astro';
 import CourseList from '../../../../../components/CourseList.astro';
 import ToolCard from '../../../../../components/ToolCard.astro';
-import NewsCard from '../../../../../components/NewsCard.astro';
 import { researchLines, lineItems, lineFeatured, members, group, config, languages, defaultLang } from '../../../../../lib/data.js';
 import { postsAbout, inLanguage } from '../../../../../lib/news.js';
 import { strings, loc } from '../../../../../lib/i18n.js';
@@ -36,21 +34,17 @@ const html = markdown(text.description, lang);
 const items = lineItems(line);
 const news = (await postsAbout('lines', line.id)).map((p) => inLanguage(p, lang));
 const featured = lineFeatured(line);
-// Featured types with something in them, labelled as their full sections.
-const featuredKinds = [
-  ['publications', r.publications],
-  ['theses', r.theses],
-  ['tools', t.tools.title],
-  ['courses', t.courses.title],
-].filter(([kind]) => featured[kind].length > 0);
-
-// The sections with something in them, in this order.
-const sections = [
-  ['publications', r.publications, items.publications.length],
-  ['theses', r.theses, items.theses.length],
-  ['tools', t.tools.title, items.tools.length],
-  ['courses', t.courses.title, items.courses.length],
-  ['news', t.news.title, news.length],
+// Each type linked to the line, in this order, with the page that lists all
+// of them (tools: the research Tools page if any of the line's tools is there).
+const more = (path) => `${home}${path}?line=${encodeURIComponent(line.id)}`;
+const toolsTag = items.tools.some((tool) => tool.tags.includes('research')) ? 'research' : 'teaching';
+const toolsThere = items.tools.filter((tool) => tool.tags.includes(toolsTag));
+const kinds = [
+  ['publications', r.publications, items.publications.length, more('research/publications/')],
+  ['theses', r.theses, items.theses.length, more('research/theses/')],
+  ['tools', t.tools.title, toolsThere.length, more(`${toolsTag}/tools/`)],
+  ['courses', t.courses.title, items.courses.length, more('teaching/courses/')],
+  ['news', t.news.title, news.length, more('news/')],
 ].filter(([, , n]) => n > 0);
 ---
 <Base
@@ -88,15 +82,15 @@ const sections = [
     )}
   </div>
 
-  {sections.length === 0 && <p class="empty">{r.lineEmpty}</p>}
+  {kinds.length === 0 && <p class="empty">{r.lineEmpty}</p>}
 
-  <div class="line-sections">
-    {featuredKinds.length > 0 && (
+  {kinds.length > 0 && (
+    <div class="line-sections">
       <Section id="featured" title={r.featured}>
-        {featuredKinds.map(([kind, label]) => (
-          <div class="featured-group">
+        {kinds.map(([kind, label, n, href]) => (
+          <div class="featured-group" id={kind}>
             <h3 class="featured-kind">{label}</h3>
-            {kind === 'publications' && (
+            {kind === 'publications' && featured.publications.length > 0 && (
               <Publications
                 works={featured.publications}
                 lang={lang}
@@ -109,30 +103,15 @@ const sections = [
                 showImpactFactor={features.impactFactor !== false}
               />
             )}
-            {kind === 'theses' && <ThesisList theses={featured.theses} lang={lang} flat anchors={false} idPrefix="featured-theses" />}
-            {kind === 'tools' && <ul class="card-list">{featured.tools.map((tool) => <ToolCard tool={tool} lang={lang} level={4} anchor={false} compact />)}</ul>}
-            {kind === 'courses' && <CourseList courses={featured.courses} lang={lang} flat idPrefix="featured-courses" />}
+            {kind === 'theses' && featured.theses.length > 0 && <ThesisList theses={featured.theses} lang={lang} flat anchors={false} idPrefix="featured-theses" />}
+            {kind === 'tools' && featured.tools.length > 0 && <ul class="card-list">{featured.tools.map((tool) => <ToolCard tool={tool} lang={lang} level={4} anchor={false} compact />)}</ul>}
+            {kind === 'courses' && featured.courses.length > 0 && <CourseList courses={featured.courses} lang={lang} flat idPrefix="featured-courses" />}
+            <a class="button featured-more" href={href}>
+              {r.more}<span class="visually-hidden">: {label}</span> <span class="featured-more-count">{n}</span> <span aria-hidden="true">→</span>
+            </a>
           </div>
         ))}
       </Section>
-    )}
-    {sections.map(([id, title]) => (
-      <Section id={id} title={title}>
-        {id === 'publications' && (
-          <Publications
-            works={items.publications}
-            lang={lang}
-            members={members}
-            showCitations={features.citations !== false}
-            showAbstracts={features.abstracts !== false}
-            showImpactFactor={features.impactFactor !== false}
-          />
-        )}
-        {id === 'theses' && <ThesisList theses={items.theses} lang={lang} />}
-        {id === 'tools' && <ul class="card-list">{items.tools.map((tool) => <ToolCard tool={tool} lang={lang} level={3} compact />)}</ul>}
-        {id === 'courses' && <CourseList courses={items.courses} lang={lang} />}
-        {id === 'news' && <div class="news-grid">{news.map((p) => <NewsCard post={p} lang={lang} />)}</div>}
-      </Section>
-    ))}
-  </div>
+    </div>
+  )}
 </Base>

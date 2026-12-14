@@ -1124,6 +1124,21 @@ collections:
                 i18n: true
                 required: false
                 widget: string
+              - name: more
+                label: More
+                i18n: true
+                required: false
+                widget: string
+              - name: filterByLine
+                label: Filter by line
+                i18n: true
+                required: false
+                widget: string
+              - name: allLines
+                label: All lines
+                i18n: true
+                required: false
+                widget: string
           - name: courses
             label: Courses
             i18n: true
