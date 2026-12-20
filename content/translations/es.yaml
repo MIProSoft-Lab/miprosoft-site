@@ -9,6 +9,8 @@ nav:
   research: Investigación
   news: Noticias
   teaching: Docencia
+  transfer: Transferencia
+  training: Formación especializada
 team:
   pi: IP
   piTitle: Investigador principal
@@ -19,10 +21,8 @@ research:
   title: Investigación
   lines: Líneas de investigación
   publications: Publicaciones
-  theses: Tesis y trabajos
   people: Investigadores
   linesEmpty: Todavía no hay líneas de investigación.
-  thesesEmpty: Todavía no hay tesis ni trabajos.
   thesisGroups:
     phd: Tesis doctorales
     master: Trabajos de fin de máster
@@ -32,9 +32,14 @@ research:
     master: Trabajo de fin de máster
     bachelor: Trabajo de fin de grado
   inProgress: En curso
+  openProposal: Abierta a candidaturas
+  openProposals: Propuestas abiertas a candidaturas
+  openProposalsLead: Temas que proponemos, abiertos a los estudiantes que quieran hacerlos. Para solicitarlos, contactad con la dirección o, si está el botón, usad la web de la universidad.
+  applyOfficial: Solicítala en la web de la universidad
+  noMatchesTheses: No hay nada con este filtro.
   supervisors: Dirección
   support: Con el apoyo de
-  tool: Herramienta
+  tool: Producto
   document: Documento
   featured: Destacados
   lineMore: Más información
@@ -42,14 +47,18 @@ research:
   more: Más
   filterByLine: Filtrar por línea de investigación
   allLines: Todas
+  filterByYear: Filtrar por año
+  yearFrom: Desde
+  yearTo: Hasta
+  filterByOpenAccess: Filtrar por acceso abierto
+  allPublications: Todas
+  noMatches: Ninguna publicación coincide con estos filtros.
 courses:
-  title: Formación
-  lead: Cursos impartidos por miembros del grupo de investigación.
   types:
     microcredential: Microcredencial
     master: Máster
     postgraduate: Posgrado
-    in-house: Formación en la empresa
+    in-house: Formación in-company
     workshop: Taller
     online: Curso en línea
     other: Curso
@@ -57,7 +66,7 @@ courses:
     microcredential: Microcredenciales
     master: Másteres
     postgraduate: Cursos de posgrado
-    in-house: Formación en la empresa
+    in-house: Formación in-company
     workshop: Talleres
     online: Cursos en línea
     other: Otros cursos
@@ -81,17 +90,37 @@ courses:
   institution: Institución
   moreInfo: Más información
   officialSite: Web oficial
-tools:
-  title: Herramientas
-  research:
-    title: Herramientas de investigación
-    lead: Herramientas que hemos desarrollado en nuestra investigación, para otros investigadores, empresas y la sociedad.
-  teaching:
-    title: Herramientas docentes
-    lead: Herramientas que hemos desarrollado para la enseñanza y el aprendizaje.
-  tags:
-    research: Investigación
-    teaching: Docencia
+transfer:
+  consulting:
+    title: Asesoría especializada
+    lead: Servicios de asesoramiento y consultoría que ofrecemos a empresas e instituciones.
+  products:
+    title: Productos
+    lead: Productos que hemos desarrollado a partir de nuestra investigación, para otros investigadores, empresas y la sociedad.
+training:
+  postgraduate:
+    title: Cursos de posgrado
+  microcredentials:
+    title: Microcredenciales
+  in-company:
+    title: Formación in-company
+  other:
+    title: Otros
+trainingPage:
+  topics: Temas de formación in-company
+  topicsLead: Podemos ofrecer formación especializada a su organización sobre estos temas, entre otros.
+  courses: Cursos
+  showInactive: Mostrar también los cursos no activos
+  inactive: No activo
+projects:
+  title: Proyectos
+  lead: Proyectos de investigación del grupo, terminados y en curso.
+  pis: Investigadores principales
+  researchers: Equipo de investigación
+  funder: Financiado por
+  reference: Referencia
+  dates: Fechas
+  website: Web del proyecto
 cite:
   title: Cita
   formats: Formatos de cita
@@ -99,16 +128,14 @@ cite:
   copied: Copiado
   copyFailed: Selecciona el texto para copiarlo
 news:
-  title: Noticias y blog
+  title: Noticias
   latest: Últimas noticias
   all: Todas las noticias
-  kinds:
-    news: Noticia
-    blog: Blog
-  filters:
-    all: Todo
-    news: Noticias
-    blog: Blog
+  item: Noticia
+  tags: Etiquetas
+  filterByCategory: Categoría
+  filterByTag: Etiqueta
+  allFilter: Todas
   by: Por
   empty: Todavía no hay ninguna entrada.
   notTranslated: Esta entrada no está disponible en español; se muestra en {language}.
@@ -116,7 +143,7 @@ news:
   related: Relacionado
   relatedKinds:
     publication: Publicación
-    tool: Herramienta
+    tool: Producto
     thesis: Tesis
     course: Curso
     link: Página web
@@ -135,6 +162,7 @@ latestPublications: Últimas publicaciones
 allPublications: Todas las publicaciones
 viewProfile: Ver el perfil
 seeAll: Ver todas
+earlierYears: Años anteriores
 sections:
   members: Miembros
   about: Presentación
@@ -145,7 +173,7 @@ sections:
   funding: Financiación
   distinctions: Premios y distinciones
   talks: Ponencias
-  courses: Cursos
+  courses: Formación especializada
   teaching: Docencia
   supervision: Dirección de trabajos
   software: Software
@@ -198,11 +226,14 @@ via: vía
 metrics:
   source: Datos de citas de
 descriptions:
-  news: "Noticias y entradas del blog del grupo de investigación: nuevas publicaciones, herramientas, proyectos, eventos y docencia."
+  news: "Noticias del grupo de investigación: nuevas publicaciones, productos, proyectos, eventos, docencia y formación."
   team: Los miembros del grupo de investigación, y los investigadores de otros grupos e instituciones que colaboran con nosotros.
   lines: Las líneas de investigación del grupo, los temas en los que trabajamos, con los investigadores de cada una.
   publications: Artículos de revista, comunicaciones en congresos y otras publicaciones de los miembros del grupo de investigación.
-  theses: Tesis doctorales, trabajos de fin de máster y de grado dirigidos por miembros del grupo de investigación, terminados y en curso.
+  theses:
+    bachelor: Trabajos de fin de grado dirigidos por miembros del grupo de investigación, terminados y en curso.
+    master: Trabajos de fin de máster dirigidos por miembros del grupo de investigación, terminados y en curso.
+    phd: Tesis doctorales dirigidas por miembros del grupo de investigación, terminadas y en curso.
 notFound:
   title: Página no encontrada
   text: La página que buscas no existe o ha cambiado de dirección.

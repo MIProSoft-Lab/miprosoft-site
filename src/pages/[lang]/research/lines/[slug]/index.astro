@@ -1,16 +1,18 @@
 ---
 // One research line's own page: /<lang>/research/lines/<slug>/, with its
 // description and researchers, and its featured items (its `featured`, at most
-// five of a type). Each type linked to the line (publications, theses, tools,
-// courses, news) ends with a "More" button to its full page, filtered by the
-// line (?line=<slug>); a type with nothing featured shows only the button.
+// five of a type). Each page of the site with items linked to the line
+// (publications, projects, each type of thesis, consulting, products, each
+// training page, news) is a group, with the line's featured items on it and a
+// "More" button to the page, filtered by the line (?line=<slug>); a group with
+// nothing featured shows only the button.
 import Base from '../../../../../layouts/Base.astro';
 import PeopleList from '../../../../../components/PeopleList.astro';
 import Publications from '../../../../../components/Publications.astro';
 import ThesisList from '../../../../../components/ThesisList.astro';
 import CourseList from '../../../../../components/CourseList.astro';
 import ToolCard from '../../../../../components/ToolCard.astro';
-import { researchLines, lineItems, lineFeatured, members, group, config, languages, defaultLang } from '../../../../../lib/data.js';
+import { researchLines, lineItems, lineFeatured, members, group, config, languages, defaultLang, thesisPages, projects, consulting } from '../../../../../lib/data.js';
 import { postsAbout, inLanguage } from '../../../../../lib/news.js';
 import { strings, loc } from '../../../../../lib/i18n.js';
 import { localize } from '../../../../../lib/content.js';
@@ -33,18 +35,20 @@ const html = markdown(text.description, lang);
 const items = lineItems(line);
 const news = (await postsAbout('lines', line.id)).map((p) => inLanguage(p, lang));
 const featured = lineFeatured(line);
-// Each type linked to the line, in this order, with the page that lists all
-// of them (tools: the research Tools page if any of the line's tools is there).
+// Each page with items linked to the line, in menu order: [kind, id, label,
+// how many, its address filtered by the line, the featured items on it].
 const more = (path) => `${home}${path}?line=${encodeURIComponent(line.id)}`;
-const toolsTag = items.tools.some((tool) => tool.tags.includes('research')) ? 'research' : 'teaching';
-const toolsThere = items.tools.filter((tool) => tool.tags.includes(toolsTag));
+const tagged = (list) => list.filter((x) => x.lines.includes(line.id));
 const kinds = [
-  ['publications', r.publications, items.publications.length, more('research/publications/')],
-  ['theses', r.theses, items.theses.length, more('research/theses/')],
-  ['tools', t.tools.title, toolsThere.length, more(`${toolsTag}/tools/`)],
-  ['courses', t.courses.title, items.courses.length, more('teaching/courses/')],
-  ['news', t.news.title, news.length, more('news/')],
-].filter(([, , n]) => n > 0);
+  ['publications', 'publications', r.publications, items.publications.length, more('research/publications/'), featured.publications],
+  ['projects', 'projects', t.projects.title, tagged(projects).length, more('research/projects/'), []],
+  ...thesisPages.map((p) => ['theses', p.id, r.thesisGroups[p.type], items.theses.filter((x) => x.type === p.type).length, more(`teaching/${p.id}/`), featured.theses.filter((x) => x.type === p.type)]),
+  ['consulting', 'consulting', t.transfer.consulting.title, tagged(consulting).length, more('transfer/consulting/'), []],
+  ['tools', 'products', t.transfer.products.title, items.tools.length, more('transfer/products/'), featured.tools],
+  // Courses: only the featured ones (the Specialised training page has no filter by line).
+  ['courses', 'training', t.nav.training, featured.courses.length, null, featured.courses],
+  ['news', 'news', t.news.title, news.length, more('news/'), []],
+].filter(([, , , n]) => n > 0);
 ---
 <Base
   lang={lang}
@@ -87,12 +91,12 @@ const kinds = [
     <div class="line-sections">
       <section id="featured" class="section">
         <h2>{r.featured}</h2>
-        {kinds.map(([kind, label, n, href]) => (
-          <div class="featured-group" id={kind}>
+        {kinds.map(([kind, id, label, n, href, picks]) => (
+          <div class="featured-group" id={id}>
             <h3 class="featured-kind">{label}</h3>
-            {kind === 'publications' && featured.publications.length > 0 && (
+            {kind === 'publications' && picks.length > 0 && (
               <Publications
-                works={featured.publications}
+                works={picks}
                 lang={lang}
                 members={members}
                 flat
@@ -103,12 +107,14 @@ const kinds = [
                 showImpactFactor={features.impactFactor !== false}
               />
             )}
-            {kind === 'theses' && featured.theses.length > 0 && <ThesisList theses={featured.theses} lang={lang} flat anchors={false} idPrefix="featured-theses" />}
-            {kind === 'tools' && featured.tools.length > 0 && <ul class="card-list">{featured.tools.map((tool) => <ToolCard tool={tool} lang={lang} level={4} anchor={false} compact />)}</ul>}
-            {kind === 'courses' && featured.courses.length > 0 && <CourseList courses={featured.courses} lang={lang} flat idPrefix="featured-courses" />}
-            <a class="button featured-more" href={href}>
-              {r.more}<span class="visually-hidden">: {label}</span> <span class="featured-more-count">{n}</span> <span aria-hidden="true">→</span>
-            </a>
+            {kind === 'theses' && picks.length > 0 && <ThesisList theses={picks} lang={lang} flat anchors={false} idPrefix={`featured-${id}`} />}
+            {kind === 'tools' && picks.length > 0 && <ul class="card-list">{picks.map((tool) => <ToolCard tool={tool} lang={lang} level={4} anchor={false} compact />)}</ul>}
+            {kind === 'courses' && picks.length > 0 && <CourseList courses={picks} lang={lang} flat idPrefix={`featured-${id}`} />}
+            {href && (
+              <a class="button featured-more" href={href}>
+                {r.more}<span class="visually-hidden">: {label}</span> <span class="featured-more-count">{n}</span> <span aria-hidden="true">→</span>
+              </a>
+            )}
           </div>
         ))}
       </section>

@@ -2,10 +2,10 @@
 
 A multilingual research group website for GitHub Pages that keeps itself up to
 date from [ORCID](https://orcid.org), styled after the UIB's visual identity:
-a home page with latest news and latest publications; a team page
-with members and collaborators; a page per member; a research section with the
-research lines, the group's publications and supervised theses; multilingual
-news and blog posts; and the courses the group teaches.
+a home page with latest news and latest publications; multilingual news; a team page with members and collaborators, and a page per member;
+and three menus: Research (research lines, publications, projects), Teaching
+(supervised bachelor's, master's and PhD theses), Transfer (specialised
+consulting, products); plus a Specialised training page with the courses.
 
 Every Monday (and on every push) a GitHub Action:
 
@@ -25,9 +25,11 @@ Every Monday (and on every push) a GitHub Action:
 | `site.config.yaml` | Group name, description and institution, **members** (`id` + ORCID iD), languages, profile sections, features |
 | `data/people/<id>.yaml` | Per-member content ORCID lacks: name variants, title, teaching, talks…, plus per-member overrides (selected works, hidden items) |
 | `data/overrides.yaml` | Corrections to works (by DOI) applied for every member |
-| `content/news/<slug>/index.yaml` | News and blog posts, every language in one file, with their images beside it (*CMS*) |
+| `content/news/<slug>/index.yaml` | News posts, every language in one file, with their images beside it (*CMS*) |
 | `content/courses/<slug>.yaml` | Courses taught by members of the group, current and past (*CMS*) |
-| `content/tools/<slug>/index.yaml` | Tools the group has developed, tagged `research`, `teaching` or both, with their images beside it: each is listed as a card on the Tools page of its sections and has a page of its own (*CMS*) |
+| `content/tools/<slug>/index.yaml` | Tools the group has developed (the *Products* of the Transfer menu), with their images beside it: each is listed as a card and has a page of its own (*CMS*) |
+| `content/projects/<slug>.yaml` | Research projects (*CMS*) |
+| `content/consulting/<slug>.yaml` | Specialised consulting services (*CMS*) |
 | `content/research-lines/<slug>.yaml` | Research lines (*CMS*) |
 | `content/publication-lines.yaml` | The research lines of each publication (*CMS*) |
 | `content/theses/<slug>.yaml` | PhD, master's and bachelor's theses supervised by members (*CMS*) |
@@ -37,31 +39,49 @@ Every Monday (and on every push) a GitHub Action:
 | `data/orcid/<orcid>.json` | *Fetched.* One ORCID record per member, with references to their works |
 | `data/works.json` | *Fetched.* One entry per article (by DOI, or handle for SISTEDES), shared by all members |
 
-Pages:
+Pages (the group's name, at the top left, leads to the home page; it is not in
+the menu). In the menus, a page that has no content is hidden, and so is a menu
+with none:
 
 - `/<lang>/`: home page: latest news and latest publications
+- `/<lang>/news/` and `/<lang>/news/<slug>/`: news, with filters by category,
+  tag and research line (`?category=`, `?tag=`, `?line=`)
 - `/<lang>/team/`: members (principal investigators first) and collaborators
-- `/<lang>/team/<id>/`: a member's profile
-- Research (a menu in the navigation; `/<lang>/research/` goes to the first page):
-  - `/<lang>/research/lines/`: research lines, each with a summary and how
-    much is linked to it
+- `/<lang>/team/<id>/`: a member's profile. Its publications (journal
+  articles, conference papers, books and chapters only) and its master's and
+  bachelor's theses show the last 3 years, the current one included; earlier
+  ones are behind an "Earlier years" button (`profileWorkGroups` and
+  `profileRecentYears` in `src/lib/data.js`). PhD theses and courses are all shown
+- Research (`/<lang>/research/` goes to the first page):
+  - `/<lang>/research/lines/`: research lines, each with a summary
   - `/<lang>/research/lines/<slug>/`: a research line's own page: its
-    description, researchers and featured items, each type ending with a
-    "More" button to its full page filtered by the line (see below)
-  - `/<lang>/research/publications/`: the group's publications, each paper once
+    description, researchers and, for every page with items linked to it, its
+    featured items and a "More" button to that page filtered by the line (see below)
+  - `/<lang>/research/publications/`: the group's publications, each paper once,
+    with filters by year range (`?from=2020&to=2026`) and open access (`?oa=1`)
+  - `/<lang>/research/projects/`: research projects
+- Teaching: supervised theses, one page per type (also listed on each
+  supervisor's profile, under "Supervised theses"):
+  - `/<lang>/teaching/bachelor-theses/`, `/<lang>/teaching/master-theses/`,
+    `/<lang>/teaching/phd-theses/`
+    A thesis's `status` is `open` (a proposal open to candidates: listed first,
+    in a box of its own, and not on profiles), `ongoing`, `defended` (the
+    default) or `hidden` (kept in its file but shown nowhere).
+- Transfer:
+  - `/<lang>/transfer/consulting/`: specialised consulting services
+  - `/<lang>/transfer/products/`: the tools the group has developed, and
+    `/<lang>/transfer/products/<slug>/`: a tool's own page (text, pictures, guides, links)
+- `/<lang>/training/`: Specialised training, one page: a box with the logo of
+  Project Management UIB and an introduction (`content/pages/training/index.yaml`,
+  under **Pages** in the CMS, with the logo next to it), the topics we offer
+  in-company training on (the titles of the `in-house` courses), and the
+  courses: only the active ones (`active: true`) at first, the others with
+  "Show inactive courses" (`?inactive=1`), labelled as inactive
+  - `/<lang>/training/<slug>/`: a course's own page, if it has page text
 
-  The publications, theses, tools, courses and news pages have a filter by
-  research line; `?line=<slug>` in the address picks one.
-  - `/<lang>/research/theses/`: supervised theses, by type (also listed on each
-    supervisor's profile, under "Supervised theses")
-  - `/<lang>/research/tools/`: tools tagged `research` (hidden when there are none)
-- `/<lang>/news/` and `/<lang>/news/<slug>/`: news and blog posts
-- `/<lang>/tools/<slug>/`: a tool's own page (text, pictures, guides, links); it
-  sits in the menu of its first tag
-- Teaching (a menu in the navigation; each page is hidden when it has no content):
-  - `/<lang>/teaching/courses/`: courses taught by members of the group
-  - `/<lang>/teaching/tools/`: tools tagged `teaching` (the old
-    `/<lang>/teaching/transfer/` redirects here)
+The other list pages have a filter by research line; `?line=<slug>` in the address
+picks one. The old addresses (`/research/theses/`, `/research/tools/`,
+`/teaching/courses/`, `/tools/<slug>/`…) redirect to the new ones.
 
 Members' names in author lists link to their profiles.
 
@@ -109,7 +129,8 @@ is missing is shown in English, with a notice on news posts.
 en:
   title: Our new website
   date: 2026-11-02
-  kind: news                 # news | blog
+  categories: [research]     # team | research | teaching | transfer | training (one or more)
+  tags: [Machine learning]   # free text, the same in every language
   authors: [antonio-crespi]  # member ids: linked to their profiles
   guestAuthors: [Jane Doe]   # anyone else
   image: cover.jpg           # optional, in the same folder
@@ -130,8 +151,15 @@ Courses (`content/courses/<slug>.yaml`) work the same way: `title`, `summary`,
 `schedule` and `institution` are translated; `order`, `type` (`master`,
 `postgraduate`, `in-house`, `workshop`, `online`), `instructors`,
 `guestInstructors`, `start`/`end` (`2027` or `2027-02`), `format` (`in-person`,
-`online`, `hybrid`), `languages`, `ects`/`hours` and `url` are shared. With no
-courses, the Courses tab disappears.
+`online`, `hybrid`), `languages`, `ects`/`hours` and `url` are shared. `active`
+(true or false) decides whether it is shown on the Specialised training page
+at first; with no courses at all, the menu entry disappears.
+
+Projects (`content/projects/<slug>.yaml`) have `title`, `summary` and `funder`
+translated, and `acronym`, `reference`, `start`/`end`, `pis`/`guestPis`,
+`researchers`/`guestResearchers`, `url` and `lines` shared. Consulting services
+(`content/consulting/<slug>.yaml`) have a `title`, `summary` and `body`
+(Markdown), and `order` and `lines`.
 
 Interface texts (`content/translations/<lang>.yaml`) keep `{n}`, `{total}`,
 `{year}` and `{language}` as placeholders for values, and `one`/`other` for

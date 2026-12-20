@@ -3,6 +3,7 @@
 import { localize } from './content.js';
 import { strings } from './i18n.js';
 import { formatRange } from './format.js';
+import { courseUrl } from './paths.js';
 
 const languageName = (code, lang) => {
   try {
@@ -33,10 +34,7 @@ export function courseFacts(course, text, lang) {
 }
 
 // The course's own page on this site (only courses with page text have one).
-export const coursePageUrl = (course, lang) => {
-  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-  return `${base}${lang}/teaching/courses/${course.id}/`;
-};
+export const coursePageUrl = (course, lang) => courseUrl(course, lang);
 
 // Where "More information" leads: the course's own page if it has one, or
 // else its external link (or nowhere).

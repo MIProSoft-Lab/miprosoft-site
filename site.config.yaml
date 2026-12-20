@@ -86,10 +86,10 @@ sections:
   - education
   - publications
   - theses
+  - courses
   - funding
   - distinctions
   - talks
-  - courses
   - teaching
   - supervision
   - software
@@ -102,8 +102,8 @@ sections:
 # Every section can be opened and closed by clicking its heading. Sections
 # listed here start closed (useful for long lists); a member can choose their
 # own with `collapsed:` in data/people/<id>.yaml.
-collapsed: []
-#  - publications
+collapsed:
+  - education
 
 features:
   citations: true   # citation counts from OpenAlex

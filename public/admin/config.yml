@@ -22,9 +22,9 @@ i18n:
   initial_locales: all
 collections:
   - name: news
-    label: News & blog
+    label: News
     label_singular: Post
-    description: News and blog posts. The latest three are shown on the home page.
+    description: News posts. The latest three are shown on the home page.
     folder: content/news
     path: "{{slug}}/index"
     extension: yaml
@@ -46,15 +46,28 @@ collections:
         label: Date
         widget: datetime
         type: date
-      - name: kind
-        label: Type
+      - name: categories
+        label: Categories
         widget: select
-        default: news
+        multiple: true
+        required: false
+        hint: The sections of the website the news is about; one or more. The news page can be filtered by them.
         options:
-          - label: News
-            value: news
-          - label: Blog post
-            value: blog
+          - label: Team
+            value: team
+          - label: Research
+            value: research
+          - label: Teaching
+            value: teaching
+          - label: Transfer
+            value: transfer
+          - label: Specialised training
+            value: training
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        hint: Free words or short phrases, separated by commas, e.g. "Machine learning, ISO 21500". They are the same in every language; the news page can be filtered by them. Reuse the spelling of tags already in use, so they group together.
       - name: authors
         label: Authors
         widget: select
@@ -284,7 +297,7 @@ collections:
           - label: 2007 · Software process improvement through teamwork management (Lecture Notes in Computer Science (including subseries Lecture Notes in Artificial Intelligence and Lecture Notes in Bioinformatics))
             value: title:softwareprocessimprovementthroughteamworkmanagement
       - name: tools
-        label: Related tools
+        label: Related products
         widget: relation
         collection: tools
         multiple: true
@@ -294,7 +307,7 @@ collections:
         value_field: "{{slug}}"
         display_fields:
           - "{{title}}"
-        hint: Tools the post is about. Their pages show the post under “In the news”.
+        hint: Products the post is about. Their pages show the post under “In the news”.
       - name: theses
         label: Related theses
         widget: relation
@@ -433,7 +446,7 @@ collections:
             display_fields:
               - "{{year}} · {{student}} · {{title}}"
           - name: tools
-            label: Tools
+            label: Products
             widget: relation
             collection: tools
             multiple: true
@@ -488,17 +501,126 @@ collections:
                 value_field: "{{slug}}"
                 display_fields:
                   - title
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Research projects of the group, finished and in progress. They are listed on Research › Projects, which appears in the menu once there is one.
+    folder: content/projects
+    extension: yaml
+    format: yaml
+    create: true
+    i18n: true
+    summary: "{{acronym}} {{title}}"
+    sortable_fields:
+      - start
+      - order
+      - title
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        i18n: true
+      - name: acronym
+        label: Acronym
+        widget: string
+        required: false
+      - name: order
+        label: Order
+        widget: number
+        value_type: int
+        required: false
+        hint: Projects are listed newest first, by start date; this number (lowest first) only orders projects that start in the same month.
+      - name: summary
+        label: Description
+        widget: text
+        i18n: true
+        required: false
+      - name: funder
+        label: Funded by
+        widget: string
+        i18n: true
+        required: false
+        hint: E.g. "Ministerio de Ciencia e Innovación, Plan Estatal de I+D+i".
+      - name: reference
+        label: Reference
+        widget: string
+        required: false
+        hint: The grant number, e.g. PID2023-123456OB-I00.
+      - name: start
+        label: Start
+        widget: string
+        required: false
+        pattern:
+          - ^\d{4}(-\d{2})?$
+          - A year or year-month, e.g. 2027 or 2027-02
+      - name: end
+        label: End
+        widget: string
+        required: false
+        pattern:
+          - ^\d{4}(-\d{2})?$
+          - A year or year-month, e.g. 2027 or 2027-06
+      - name: pis
+        label: Principal investigators
+        widget: select
+        multiple: true
+        required: false
+        options: *a1
+        hint: Group members; they link to their profiles.
+      - name: guestPis
+        label: Other principal investigators
+        widget: list
+        required: false
+        hint: People who are not members of the group.
+        field:
+          name: name
+          label: Name
+          widget: string
+      - name: researchers
+        label: Research team
+        widget: select
+        multiple: true
+        required: false
+        options: *a1
+        hint: Group members; they link to their profiles.
+      - name: guestResearchers
+        label: Other researchers
+        widget: list
+        required: false
+        hint: People who are not members of the group.
+        field:
+          name: name
+          label: Name
+          widget: string
+      - name: url
+        label: Link
+        widget: string
+        required: false
+        hint: The project’s website, shown as a button.
+      - name: lines
+        label: Research lines
+        widget: relation
+        collection: research-lines
+        multiple: true
+        required: false
+        search_fields:
+          - title
+        value_field: "{{slug}}"
+        display_fields:
+          - title
+        hint: The research lines the project belongs to. It is listed on their pages (Research › Research lines).
   - name: theses
     label: Theses
     label_singular: Thesis
-    description: PhD theses, master’s theses (TFM) and bachelor’s theses (TFG) supervised by members. They are listed on the Research page and on the supervisors’ profiles.
+    description: PhD theses, master’s theses (TFM) and bachelor’s theses (TFG) supervised by members, and proposals open to candidates. Each type has its page under Teaching (Bachelor’s theses, Master’s theses, PhD theses), with the open proposals first; theses in progress and defended are also listed on the supervisors’ profiles.
     folder: content/theses
     extension: yaml
     format: yaml
     create: true
     i18n: true
-    summary: "{{year}} · {{student}} · {{title}}"
+    summary: "{{status}} · {{year}} · {{student}} · {{title}}"
     sortable_fields:
+      - status
       - year
       - title
       - student
@@ -510,6 +632,8 @@ collections:
       - name: student
         label: Student
         widget: string
+        required: false
+        hint: Empty for an open proposal.
       - name: type
         label: Type
         widget: select
@@ -525,11 +649,22 @@ collections:
         label: Status
         widget: select
         default: defended
+        hint: "Open proposal: shown first on its page, for students to apply; when a student takes it, change it to In progress and add the student. Hidden: not shown anywhere on the website, without deleting it."
         options:
-          - label: Defended
-            value: defended
+          - label: Open proposal
+            value: open
           - label: In progress
             value: ongoing
+          - label: Defended
+            value: defended
+          - label: Hidden
+            value: hidden
+      - name: description
+        label: Description
+        widget: text
+        i18n: true
+        required: false
+        hint: What the thesis is about, in a few lines. Shown under its title; above all for open proposals.
       - name: year
         label: Year
         widget: number
@@ -584,8 +719,16 @@ collections:
         widget: string
         required: false
         hint: The thesis in a repository, e.g. UIB’s or TDX.
+      - name: applyUrl
+        label: Application link
+        widget: string
+        required: false
+        pattern:
+          - ^https?://
+          - A full address starting with https://
+        hint: "Optional, for an open proposal: its page on the university’s official tool, where students apply. Shown as a button while the status is Open proposal."
       - name: tool
-        label: Tool
+        label: Product
         widget: relation
         collection: tools
         search_fields:
@@ -594,7 +737,7 @@ collections:
         display_fields:
           - title
         required: false
-        hint: The tool the thesis developed, if it is on the Tools pages. The thesis then links to it.
+        hint: The product the thesis developed, if it is one of the Products. The thesis then links to it.
       - name: lines
         label: Research lines
         widget: relation
@@ -607,10 +750,134 @@ collections:
         display_fields:
           - title
         hint: The research lines the thesis belongs to. It is listed on their pages (Research › Research lines).
+  - name: consulting
+    label: Consulting
+    label_singular: Consulting service
+    description: Specialised consulting services the group offers to companies and institutions. They are listed on Transfer › Specialised consulting, which appears in the menu once there is one.
+    folder: content/consulting
+    extension: yaml
+    format: yaml
+    create: true
+    i18n: true
+    summary: "{{title}}"
+    sortable_fields:
+      - order
+      - title
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        i18n: true
+      - name: order
+        label: Order
+        widget: number
+        value_type: int
+        required: false
+        hint: Services are listed by this number, lowest first.
+      - name: summary
+        label: Summary
+        widget: text
+        i18n: true
+        required: false
+        hint: One or two sentences, shown under the title.
+      - name: body
+        label: Description
+        widget: markdown
+        i18n: true
+        required: false
+        hint: "Optional: what the service includes, who it is for, how to contact us…"
+      - name: lines
+        label: Research lines
+        widget: relation
+        collection: research-lines
+        multiple: true
+        required: false
+        search_fields:
+          - title
+        value_field: "{{slug}}"
+        display_fields:
+          - title
+        hint: The research lines the service belongs to. It is listed on their pages (Research › Research lines).
+  - name: tools
+    label: Products
+    label_singular: Product
+    description: Products (tools) the group has developed, listed under Transfer › Products. Each one is listed there, as a card with its summary, and has a page of its own with the full text.
+    folder: content/tools
+    extension: yaml
+    format: yaml
+    create: true
+    i18n: true
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    summary: "{{title}}"
+    sortable_fields:
+      - order
+      - title
+    fields:
+      - name: title
+        label: Name
+        widget: string
+        i18n: true
+      - name: order
+        label: Order
+        widget: number
+        value_type: int
+        required: false
+        hint: Products are listed by this number, lowest first.
+      - name: summary
+        label: Summary
+        widget: text
+        i18n: true
+        required: false
+        hint: One or two sentences, shown on the card and at the top of the tool’s page.
+      - name: image
+        label: Logo
+        widget: image
+        required: false
+        hint: Shown small, next to the name. Square works best.
+      - name: body
+        label: Page text
+        widget: markdown
+        i18n: true
+        required: false
+        hint: "The tool’s own page: what it does, pictures, guides, results… An image followed by a line in italics shows the italics as its caption. A code block with the language “cite” holding a DOI of one of the group’s publications (e.g. doi:10.1002/cae.21990), or a BibTeX entry, shows a box to cite it in IEEE, APA, Chicago, BibTeX and RIS."
+      - name: links
+        label: Links
+        widget: list
+        i18n: true
+        required: false
+        label_singular: Link
+        hint: "Shown on the tool’s page, and the first one also on its card. The first one is shown as a button, e.g. the tool itself (unless it is a GitHub link: the code alone is never the button); then a demo, the code, a paper… Each language has its own list, so the texts can be translated; if a language has none, the default language’s are shown."
+        summary: "{{label}} · {{url}}"
+        fields:
+          - name: label
+            label: Text
+            widget: string
+            required: false
+            hint: E.g. "Try it". If empty, the site name is shown.
+          - name: url
+            label: URL
+            widget: string
+            pattern:
+              - ^(https?://|mailto:)
+              - A full address starting with https:// (or mailto:)
+      - name: lines
+        label: Research lines
+        widget: relation
+        collection: research-lines
+        multiple: true
+        required: false
+        search_fields:
+          - title
+        value_field: "{{slug}}"
+        display_fields:
+          - title
+        hint: The research lines the tool belongs to. It is listed on their pages (Research › Research lines).
   - name: courses
     label: Courses
     label_singular: Course
-    description: Courses taught by members of the group, current and past.
+    description: "Courses taught by members of the group, current and past. They are listed on the Specialised training page: the active ones first, the rest only with “Show inactive courses”. The titles of the in-company courses are also its list of topics."
     folder: content/courses
     extension: yaml
     format: yaml
@@ -636,6 +903,7 @@ collections:
         label: Type
         widget: select
         required: false
+        hint: In-company courses also give their title to the list of topics of the Specialised training page.
         options:
           - label: Microcredential
             value: microcredential
@@ -643,7 +911,7 @@ collections:
             value: master
           - label: Postgraduate
             value: postgraduate
-          - label: In-house training
+          - label: In-company training
             value: in-house
           - label: Workshop
             value: workshop
@@ -651,6 +919,11 @@ collections:
             value: online
           - label: Course
             value: other
+      - name: active
+        label: Active
+        widget: boolean
+        required: false
+        hint: "Currently offered: shown on the Specialised training page. Inactive courses are only shown there with “Show inactive courses”, labelled as inactive."
       - name: summary
         label: Description
         widget: text
@@ -759,95 +1032,6 @@ collections:
         display_fields:
           - title
         hint: The research lines the course belongs to. It is listed on their pages (Research › Research lines).
-  - name: tools
-    label: Tools
-    label_singular: Tool
-    description: Tools the group has developed. Each one is listed, as a card with its summary, on the Tools page of Research, of Teaching, or of both, as its sections say, and has a page of its own with the full text.
-    folder: content/tools
-    extension: yaml
-    format: yaml
-    create: true
-    i18n: true
-    path: "{{slug}}/index"
-    media_folder: ""
-    public_folder: ""
-    summary: "{{title}}"
-    sortable_fields:
-      - order
-      - title
-    fields:
-      - name: title
-        label: Name
-        widget: string
-        i18n: true
-      - name: tags
-        label: Sections
-        widget: select
-        multiple: true
-        min: 1
-        default:
-          - research
-        hint: "Where the tool is listed: under Research, under Teaching, or both."
-        options:
-          - label: Research
-            value: research
-          - label: Teaching
-            value: teaching
-      - name: order
-        label: Order
-        widget: number
-        value_type: int
-        required: false
-        hint: Tools are listed by this number, lowest first.
-      - name: summary
-        label: Summary
-        widget: text
-        i18n: true
-        required: false
-        hint: One or two sentences, shown on the card and at the top of the tool’s page.
-      - name: image
-        label: Logo
-        widget: image
-        required: false
-        hint: Shown small, next to the name. Square works best.
-      - name: body
-        label: Page text
-        widget: markdown
-        i18n: true
-        required: false
-        hint: "The tool’s own page: what it does, pictures, guides, results… An image followed by a line in italics shows the italics as its caption. A code block with the language “cite” holding a DOI of one of the group’s publications (e.g. doi:10.1002/cae.21990), or a BibTeX entry, shows a box to cite it in IEEE, APA, Chicago, BibTeX and RIS."
-      - name: links
-        label: Links
-        widget: list
-        i18n: true
-        required: false
-        label_singular: Link
-        hint: "Shown on the tool’s page, and the first one also on its card. The first one is shown as a button, e.g. the tool itself (unless it is a GitHub link: the code alone is never the button); then a demo, the code, a paper… Each language has its own list, so the texts can be translated; if a language has none, the default language’s are shown."
-        summary: "{{label}} · {{url}}"
-        fields:
-          - name: label
-            label: Text
-            widget: string
-            required: false
-            hint: E.g. "Try it". If empty, the site name is shown.
-          - name: url
-            label: URL
-            widget: string
-            pattern:
-              - ^(https?://|mailto:)
-              - A full address starting with https:// (or mailto:)
-      - name: lines
-        label: Research lines
-        widget: relation
-        collection: research-lines
-        multiple: true
-        required: false
-        search_fields:
-          - title
-        value_field: "{{slug}}"
-        display_fields:
-          - title
-        hint: The research lines the tool belongs to. It is listed on their pages (Research › Research lines).
   - name: collaborators
     label: Collaborators
     label_singular: Collaborator
@@ -913,6 +1097,41 @@ collections:
             pattern:
               - ^(https?://|mailto:)
               - A full address starting with https:// (or mailto:)
+  - name: pages
+    label: Pages
+    description: Texts of some pages of the website.
+    i18n: true
+    files:
+      - name: training
+        label: Specialised training
+        file: content/pages/training/index.yaml
+        format: yaml
+        i18n: true
+        media_folder: ""
+        public_folder: ""
+        fields:
+          - name: title
+            label: Title
+            widget: string
+            i18n: true
+            hint: "Only for the editor: the page’s title is the menu entry’s."
+          - name: logo
+            label: Logo
+            widget: image
+            required: false
+            hint: The logo of Project Management UIB, shown at the top of the page.
+          - name: logoAlt
+            label: Logo description
+            widget: string
+            i18n: true
+            required: false
+            hint: For people who cannot see it, e.g. “Project Management UIB”.
+          - name: intro
+            label: Introduction
+            widget: markdown
+            i18n: true
+            required: false
+            hint: Shown in a box at the top of the page, next to the logo.
   - name: translations
     label: Translations
     description: Texts of the website interface (menus, labels, buttons) in every language.
@@ -963,6 +1182,16 @@ collections:
                 widget: string
               - name: teaching
                 label: Teaching
+                i18n: true
+                required: false
+                widget: string
+              - name: transfer
+                label: Transfer
+                i18n: true
+                required: false
+                widget: string
+              - name: training
+                label: Training
                 i18n: true
                 required: false
                 widget: string
@@ -1020,11 +1249,6 @@ collections:
                 i18n: true
                 required: false
                 widget: string
-              - name: theses
-                label: Theses
-                i18n: true
-                required: false
-                widget: string
               - name: people
                 label: People
                 i18n: true
@@ -1032,11 +1256,6 @@ collections:
                 widget: string
               - name: linesEmpty
                 label: Lines empty
-                i18n: true
-                required: false
-                widget: string
-              - name: thesesEmpty
-                label: Theses empty
                 i18n: true
                 required: false
                 widget: string
@@ -1086,6 +1305,31 @@ collections:
                     widget: string
               - name: inProgress
                 label: In progress
+                i18n: true
+                required: false
+                widget: string
+              - name: openProposal
+                label: Open proposal
+                i18n: true
+                required: false
+                widget: string
+              - name: openProposals
+                label: Open proposals
+                i18n: true
+                required: false
+                widget: string
+              - name: openProposalsLead
+                label: Open proposals lead
+                i18n: true
+                required: false
+                widget: text
+              - name: applyOfficial
+                label: Apply official
+                i18n: true
+                required: false
+                widget: string
+              - name: noMatchesTheses
+                label: No matches theses
                 i18n: true
                 required: false
                 widget: string
@@ -1139,6 +1383,36 @@ collections:
                 i18n: true
                 required: false
                 widget: string
+              - name: filterByYear
+                label: Filter by year
+                i18n: true
+                required: false
+                widget: string
+              - name: yearFrom
+                label: Year from
+                i18n: true
+                required: false
+                widget: string
+              - name: yearTo
+                label: Year to
+                i18n: true
+                required: false
+                widget: string
+              - name: filterByOpenAccess
+                label: Filter by open access
+                i18n: true
+                required: false
+                widget: string
+              - name: allPublications
+                label: All publications
+                i18n: true
+                required: false
+                widget: string
+              - name: noMatches
+                label: No matches
+                i18n: true
+                required: false
+                widget: string
           - name: courses
             label: Courses
             i18n: true
@@ -1146,16 +1420,6 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - name: title
-                label: Title
-                i18n: true
-                required: false
-                widget: string
-              - name: lead
-                label: Lead
-                i18n: true
-                required: false
-                widget: string
               - name: types
                 label: Types
                 i18n: true
@@ -1293,20 +1557,32 @@ collections:
                 i18n: true
                 required: false
                 widget: string
-          - name: tools
-            label: Tools
+          - name: transfer
+            label: Transfer
             i18n: true
             required: false
             widget: object
             collapsed: true
             fields:
-              - name: title
-                label: Title
+              - name: consulting
+                label: Consulting
                 i18n: true
                 required: false
-                widget: string
-              - name: research
-                label: Research
+                widget: object
+                collapsed: true
+                fields:
+                  - name: title
+                    label: Title
+                    i18n: true
+                    required: false
+                    widget: string
+                  - name: lead
+                    label: Lead
+                    i18n: true
+                    required: false
+                    widget: string
+              - name: products
+                label: Products
                 i18n: true
                 required: false
                 widget: object
@@ -1322,40 +1598,101 @@ collections:
                     i18n: true
                     required: false
                     widget: text
-              - name: teaching
-                label: Teaching
+          - name: training
+            label: Training
+            i18n: true
+            required: false
+            widget: object
+            fields:
+              - name: one
+                label: Exactly one
+                widget: string
                 i18n: true
                 required: false
-                widget: object
-                collapsed: true
-                fields:
-                  - name: title
-                    label: Title
-                    i18n: true
-                    required: false
-                    widget: string
-                  - name: lead
-                    label: Lead
-                    i18n: true
-                    required: false
-                    widget: string
-              - name: tags
-                label: Tags
+              - name: other
+                label: Any other number
+                widget: string
                 i18n: true
                 required: false
-                widget: object
-                collapsed: true
-                fields:
-                  - name: research
-                    label: Research
-                    i18n: true
-                    required: false
-                    widget: string
-                  - name: teaching
-                    label: Teaching
-                    i18n: true
-                    required: false
-                    widget: string
+          - name: trainingPage
+            label: Training page
+            i18n: true
+            required: false
+            widget: object
+            collapsed: true
+            fields:
+              - name: topics
+                label: Topics
+                i18n: true
+                required: false
+                widget: string
+              - name: topicsLead
+                label: Topics lead
+                i18n: true
+                required: false
+                widget: text
+              - name: courses
+                label: Courses
+                i18n: true
+                required: false
+                widget: string
+              - name: showInactive
+                label: Show inactive
+                i18n: true
+                required: false
+                widget: string
+              - name: inactive
+                label: Inactive
+                i18n: true
+                required: false
+                widget: string
+          - name: projects
+            label: Projects
+            i18n: true
+            required: false
+            widget: object
+            collapsed: true
+            fields:
+              - name: title
+                label: Title
+                i18n: true
+                required: false
+                widget: string
+              - name: lead
+                label: Lead
+                i18n: true
+                required: false
+                widget: string
+              - name: pis
+                label: Pis
+                i18n: true
+                required: false
+                widget: string
+              - name: researchers
+                label: Researchers
+                i18n: true
+                required: false
+                widget: string
+              - name: funder
+                label: Funder
+                i18n: true
+                required: false
+                widget: string
+              - name: reference
+                label: Reference
+                i18n: true
+                required: false
+                widget: string
+              - name: dates
+                label: Dates
+                i18n: true
+                required: false
+                widget: string
+              - name: website
+                label: Website
+                i18n: true
+                required: false
+                widget: string
           - name: cite
             label: Cite
             i18n: true
@@ -1410,45 +1747,31 @@ collections:
                 i18n: true
                 required: false
                 widget: string
-              - name: kinds
-                label: Kinds
+              - name: item
+                label: Item
                 i18n: true
                 required: false
-                widget: object
-                collapsed: true
-                fields:
-                  - name: news
-                    label: News
-                    i18n: true
-                    required: false
-                    widget: string
-                  - name: blog
-                    label: Blog
-                    i18n: true
-                    required: false
-                    widget: string
-              - name: filters
-                label: Filters
+                widget: string
+              - name: tags
+                label: Tags
                 i18n: true
                 required: false
-                widget: object
-                collapsed: true
-                fields:
-                  - name: all
-                    label: All
-                    i18n: true
-                    required: false
-                    widget: string
-                  - name: news
-                    label: News
-                    i18n: true
-                    required: false
-                    widget: string
-                  - name: blog
-                    label: Blog
-                    i18n: true
-                    required: false
-                    widget: string
+                widget: string
+              - name: filterByCategory
+                label: Filter by category
+                i18n: true
+                required: false
+                widget: string
+              - name: filterByTag
+                label: Filter by tag
+                i18n: true
+                required: false
+                widget: string
+              - name: allFilter
+                label: All filter
+                i18n: true
+                required: false
+                widget: string
               - name: by
                 label: By
                 i18n: true
@@ -1579,6 +1902,11 @@ collections:
             widget: string
           - name: seeAll
             label: See all
+            i18n: true
+            required: false
+            widget: string
+          - name: earlierYears
+            label: Earlier years
             i18n: true
             required: false
             widget: string
@@ -1911,7 +2239,24 @@ collections:
                 label: Theses
                 i18n: true
                 required: false
-                widget: text
+                widget: object
+                collapsed: true
+                fields:
+                  - name: bachelor
+                    label: Bachelor
+                    i18n: true
+                    required: false
+                    widget: text
+                  - name: master
+                    label: Master
+                    i18n: true
+                    required: false
+                    widget: text
+                  - name: phd
+                    label: Phd
+                    i18n: true
+                    required: false
+                    widget: text
           - name: notFound
             label: Not found
             i18n: true

@@ -9,6 +9,8 @@ nav:
   research: Recerca
   news: Notícies
   teaching: Docència
+  transfer: Transferència
+  training: Formació especialitzada
 team:
   pi: IP
   piTitle: Investigador principal
@@ -19,10 +21,8 @@ research:
   title: Recerca
   lines: Línies de recerca
   publications: Publicacions
-  theses: Tesis i treballs
   people: Investigadors
   linesEmpty: Encara no hi ha línies de recerca.
-  thesesEmpty: Encara no hi ha tesis ni treballs.
   thesisGroups:
     phd: Tesis doctorals
     master: Treballs de fi de màster
@@ -32,9 +32,14 @@ research:
     master: Treball de fi de màster
     bachelor: Treball de fi de grau
   inProgress: En curs
+  openProposal: Oberta a candidatures
+  openProposals: Propostes obertes a candidatures
+  openProposalsLead: Temes que proposam, oberts als estudiants que els vulguin fer. Per sol·licitar-los, contactau amb la direcció o, si hi ha el botó, emprau el web de la universitat.
+  applyOfficial: Sol·licita-la al web de la universitat
+  noMatchesTheses: No hi ha res amb aquest filtre.
   supervisors: Direcció
   support: Amb el suport de
-  tool: Eina
+  tool: Producte
   document: Document
   featured: Destacats
   lineMore: Més informació
@@ -42,14 +47,18 @@ research:
   more: Més
   filterByLine: Filtra per línia de recerca
   allLines: Totes
+  filterByYear: Filtra per any
+  yearFrom: Des de
+  yearTo: Fins a
+  filterByOpenAccess: Filtra per accés obert
+  allPublications: Totes
+  noMatches: Cap publicació no coincideix amb aquests filtres.
 courses:
-  title: Formació
-  lead: Cursos impartits per membres del grup de recerca.
   types:
     microcredential: Microcredencial
     master: Màster
     postgraduate: Postgrau
-    in-house: Formació a l'empresa
+    in-house: Formació in-company
     workshop: Taller
     online: Curs en línia
     other: Curs
@@ -57,7 +66,7 @@ courses:
     microcredential: Microcredencials
     master: Màsters
     postgraduate: Cursos de postgrau
-    in-house: Formació a l'empresa
+    in-house: Formació in-company
     workshop: Tallers
     online: Cursos en línia
     other: Altres cursos
@@ -81,17 +90,37 @@ courses:
   institution: Institució
   moreInfo: Més informació
   officialSite: Web oficial
-tools:
-  title: Eines
-  research:
-    title: Eines de recerca
-    lead: Eines que hem desenvolupat en la nostra recerca, per a altres investigadors, empreses i la societat.
-  teaching:
-    title: Eines docents
-    lead: Eines que hem desenvolupat per a l'ensenyament i l'aprenentatge.
-  tags:
-    research: Recerca
-    teaching: Docència
+transfer:
+  consulting:
+    title: Assessoria especialitzada
+    lead: Serveis d'assessorament i consultoria que oferim a empreses i institucions.
+  products:
+    title: Productes
+    lead: Productes que hem desenvolupat a partir de la nostra recerca, per a altres investigadors, empreses i la societat.
+training:
+  postgraduate:
+    title: Cursos de postgrau
+  microcredentials:
+    title: Microcredencials
+  in-company:
+    title: Formació in-company
+  other:
+    title: Altres
+trainingPage:
+  topics: Temes de formació in-company
+  topicsLead: Podem oferir formació especialitzada a la vostra organització sobre aquests temes, entre d'altres.
+  courses: Cursos
+  showInactive: Mostra també els cursos no actius
+  inactive: No actiu
+projects:
+  title: Projectes
+  lead: Projectes de recerca del grup, acabats i en curs.
+  pis: Investigadors principals
+  researchers: Equip de recerca
+  funder: Finançat per
+  reference: Referència
+  dates: Dates
+  website: Web del projecte
 cite:
   title: Citació
   formats: Formats de cita
@@ -99,16 +128,14 @@ cite:
   copied: Copiat
   copyFailed: Seleccionau el text per copiar-lo
 news:
-  title: Notícies i blog
+  title: Notícies
   latest: Darreres notícies
   all: Totes les notícies
-  kinds:
-    news: Notícia
-    blog: Blog
-  filters:
-    all: Tot
-    news: Notícies
-    blog: Blog
+  item: Notícia
+  tags: Etiquetes
+  filterByCategory: Categoria
+  filterByTag: Etiqueta
+  allFilter: Totes
   by: Per
   empty: Encara no hi ha cap publicació.
   notTranslated: Aquesta entrada no està disponible en català; es mostra en {language}.
@@ -116,7 +143,7 @@ news:
   related: Relacionat
   relatedKinds:
     publication: Publicació
-    tool: Eina
+    tool: Producte
     thesis: Tesi
     course: Curs
     link: Pàgina web
@@ -135,6 +162,7 @@ latestPublications: Darreres publicacions
 allPublications: Totes les publicacions
 viewProfile: Veure el perfil
 seeAll: Veure-les totes
+earlierYears: Anys anteriors
 sections:
   members: Membres
   about: Presentació
@@ -145,7 +173,7 @@ sections:
   funding: Finançament
   distinctions: Premis i distincions
   talks: Ponències
-  courses: Cursos
+  courses: Formació especialitzada
   teaching: Docència
   supervision: Direcció de treballs
   software: Programari
@@ -198,11 +226,14 @@ via: via
 metrics:
   source: Dades de citacions de
 descriptions:
-  news: "Notícies i entrades del blog del grup de recerca: noves publicacions, eines, projectes, esdeveniments i docència."
+  news: "Notícies del grup de recerca: noves publicacions, productes, projectes, esdeveniments, docència i formació."
   team: Els membres del grup de recerca, i els investigadors d'altres grups i institucions que hi col·laboren.
   lines: Les línies de recerca del grup, els temes en què treballam, amb els investigadors de cadascuna.
   publications: Articles de revista, comunicacions a congressos i altres publicacions dels membres del grup de recerca.
-  theses: Tesis doctorals, treballs de fi de màster i de grau dirigits per membres del grup de recerca, acabats i en curs.
+  theses:
+    bachelor: Treballs de fi de grau dirigits per membres del grup de recerca, acabats i en curs.
+    master: Treballs de fi de màster dirigits per membres del grup de recerca, acabats i en curs.
+    phd: Tesis doctorals dirigides per membres del grup de recerca, acabades i en curs.
 notFound:
   title: No s'ha trobat la pàgina
   text: La pàgina que cerques no existeix o ha canviat d'adreça.

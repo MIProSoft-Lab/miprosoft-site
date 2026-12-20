@@ -9,6 +9,8 @@ nav:
   research: Research
   news: News
   teaching: Teaching
+  transfer: Transfer
+  training: Specialised training
 team:
   pi: PI
   piTitle: Principal investigator
@@ -19,10 +21,8 @@ research:
   title: Research
   lines: Research lines
   publications: Publications
-  theses: Theses
   people: Researchers
   linesEmpty: No research lines yet.
-  thesesEmpty: No theses yet.
   thesisGroups:
     phd: PhD theses
     master: Master's theses
@@ -32,9 +32,14 @@ research:
     master: Master's thesis
     bachelor: Bachelor's thesis
   inProgress: In progress
+  openProposal: Open to candidates
+  openProposals: Open proposals
+  openProposalsLead: Topics we propose, open to students who want to do them. To apply, contact the supervisors or, where there is a button, use the university’s website.
+  applyOfficial: Apply on the university’s website
+  noMatchesTheses: Nothing matches this filter.
   supervisors: Supervisors
   support: With the support of
-  tool: Tool
+  tool: Product
   document: Document
   featured: Featured
   lineMore: More information
@@ -42,14 +47,18 @@ research:
   more: More
   filterByLine: Filter by research line
   allLines: All
+  filterByYear: Filter by year
+  yearFrom: From
+  yearTo: To
+  filterByOpenAccess: Filter by open access
+  allPublications: All
+  noMatches: No publication matches these filters.
 courses:
-  title: Courses
-  lead: Courses taught by members of the research group.
   types:
     microcredential: Microcredential
     master: Master's
     postgraduate: Postgraduate
-    in-house: In-house training
+    in-house: In-company training
     workshop: Workshop
     online: Online course
     other: Course
@@ -57,7 +66,7 @@ courses:
     microcredential: Microcredentials
     master: Master's degrees
     postgraduate: Postgraduate courses
-    in-house: In-house training
+    in-house: In-company training
     workshop: Workshops
     online: Online courses
     other: Other courses
@@ -81,17 +90,37 @@ courses:
   institution: Institution
   moreInfo: More information
   officialSite: Official website
-tools:
-  title: Tools
-  research:
-    title: Research tools
-    lead: Tools we have developed in our research, for other researchers, companies and society.
-  teaching:
-    title: Teaching tools
-    lead: Tools we have developed for teaching and learning.
-  tags:
-    research: Research
-    teaching: Teaching
+transfer:
+  consulting:
+    title: Specialised consulting
+    lead: Advice and consulting services we offer to companies and institutions.
+  products:
+    title: Products
+    lead: Products we have developed from our research, for other researchers, companies and society.
+training:
+  postgraduate:
+    title: Postgraduate courses
+  microcredentials:
+    title: Microcredentials
+  in-company:
+    title: In-company training
+  other:
+    title: Other
+trainingPage:
+  topics: Topics for in-company training
+  topicsLead: We can offer specialised training for your organisation on these topics, among others.
+  courses: Courses
+  showInactive: Show inactive courses
+  inactive: Inactive
+projects:
+  title: Projects
+  lead: Research projects of the group, finished and in progress.
+  pis: Principal investigators
+  researchers: Research team
+  funder: Funded by
+  reference: Reference
+  dates: Dates
+  website: Project website
 cite:
   title: Cite
   formats: Citation formats
@@ -99,16 +128,14 @@ cite:
   copied: Copied
   copyFailed: Select the text to copy it
 news:
-  title: News & blog
+  title: News
   latest: Latest news
   all: All news
-  kinds:
-    news: News
-    blog: Blog
-  filters:
-    all: All
-    news: News
-    blog: Blog
+  item: News
+  tags: Tags
+  filterByCategory: Category
+  filterByTag: Tag
+  allFilter: All
   by: By
   empty: Nothing posted yet.
   notTranslated: This post is not available in English; it is shown in {language}.
@@ -116,7 +143,7 @@ news:
   related: Related
   relatedKinds:
     publication: Publication
-    tool: Tool
+    tool: Product
     thesis: Thesis
     course: Course
     link: Web page
@@ -135,6 +162,7 @@ latestPublications: Latest publications
 allPublications: All publications
 viewProfile: View profile
 seeAll: See all
+earlierYears: Earlier years
 sections:
   members: Members
   about: About
@@ -145,7 +173,7 @@ sections:
   funding: Funding
   distinctions: Awards & distinctions
   talks: Talks
-  courses: Courses
+  courses: Specialised training
   teaching: Teaching
   supervision: Supervision
   software: Software
@@ -198,11 +226,14 @@ via: via
 metrics:
   source: Citation data from
 descriptions:
-  news: "News and blog posts from the research group: new publications, tools, projects, events and teaching."
+  news: "News from the research group: new publications, products, projects, events, teaching and training."
   team: The members of the research group, and the researchers from other groups and institutions who work with us.
   lines: The research lines of the group, the topics we work on, with the researchers in each one.
   publications: Journal articles, conference papers and other publications by the members of the research group.
-  theses: PhD, master's and bachelor's theses supervised by members of the research group, finished and in progress.
+  theses:
+    bachelor: Bachelor's theses supervised by members of the research group, finished and in progress.
+    master: Master's theses supervised by members of the research group, finished and in progress.
+    phd: PhD theses supervised by members of the research group, finished and in progress.
 notFound:
   title: Page not found
   text: The page you are looking for does not exist or has moved.

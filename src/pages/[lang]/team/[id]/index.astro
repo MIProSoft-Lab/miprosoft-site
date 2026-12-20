@@ -7,7 +7,7 @@ import Publications from '../../../../components/Publications.astro';
 import Avatar from '../../../../components/Avatar.astro';
 import ThesisList from '../../../../components/ThesisList.astro';
 import CourseList from '../../../../components/CourseList.astro';
-import { members, memberById, group, config, languages, defaultLang, hasContent } from '../../../../lib/data.js';
+import { members, memberById, group, config, languages, defaultLang, hasContent, profileWorks, profileRecentYears } from '../../../../lib/data.js';
 import { strings, loc } from '../../../../lib/i18n.js';
 import { formatRange, formatDate, formatPlace } from '../../../../lib/format.js';
 
@@ -23,6 +23,9 @@ const L = (x) => loc(x, lang, defaultLang);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const features = config.features ?? {};
 const sections = cv.sections.filter((s) => hasContent(cv, s));
+// Publications, and master's and bachelor's theses, show the last few years
+// (this one included); earlier ones are behind an "Earlier years" button.
+const recentSince = new Date().getFullYear() - profileRecentYears + 1;
 const title = L(cv.profile.title);
 const aboutText = L(cv.about);
 
@@ -100,7 +103,7 @@ const affiliationEntry = (it) => ({
         cv[s].map((it) => <Entry {...affiliationEntry(it)} />)}
 
       {s === 'publications' && (
-        <Publications works={cv.works} lang={lang} members={members} self={cv.id} showCitations={features.citations !== false} showAbstracts={features.abstracts !== false} showImpactFactor={features.impactFactor !== false} />
+        <Publications works={profileWorks(cv)} lang={lang} members={members} self={cv.id} recentSince={recentSince} showCitations={features.citations !== false} showAbstracts={features.abstracts !== false} showImpactFactor={features.impactFactor !== false} />
       )}
 
       {s === 'funding' && cv.funding.map((f) => (
@@ -128,7 +131,7 @@ const affiliationEntry = (it) => ({
         <Entry when={L(c.years)} title={L(c.course)} subtitle={[L(c.role), L(c.institution)].filter(Boolean).join(', ')} description={L(c.details)} />
       ))}
 
-      {s === 'theses' && <ThesisList theses={cv.theses} lang={lang} self={cv.id} />}
+      {s === 'theses' && <ThesisList theses={cv.theses} lang={lang} self={cv.id} recentSince={recentSince} olderIn={['master', 'bachelor']} />}
 
       {s === 'courses' && <CourseList courses={cv.courses} lang={lang} self={cv.id} />}
 

@@ -1,5 +1,5 @@
 ---
-// One news or blog post: /<lang>/news/<slug>/. Every post is built in every
+// One news post: /<lang>/news/<slug>/. Every post is built in every
 // language; a missing translation shows another language with a notice.
 import { Image, getImage } from 'astro:assets';
 import Base from '../../../../layouts/Base.astro';
@@ -9,7 +9,7 @@ import Publications from '../../../../components/Publications.astro';
 import ToolCard from '../../../../components/ToolCard.astro';
 import PostSocial from '../../../../components/PostSocial.astro';
 import { group, members, config, tools, workKey, languages, defaultLang } from '../../../../lib/data.js';
-import { getPosts, inLanguage, renderBody, relatedItems } from '../../../../lib/news.js';
+import { getPosts, inLanguage, renderBody, relatedItems, tagKey } from '../../../../lib/news.js';
 import { strings, loc } from '../../../../lib/i18n.js';
 
 export async function getStaticPaths() {
@@ -44,6 +44,8 @@ const shareImage = post.image && await getImage({
 });
 const url = new URL(`${base}${lang}/news/${slug}/`, Astro.site).href;
 // The next posts after this one, to keep reading.
+// Its categories and tags lead to the news page filtered by them.
+const newsPage = `${base}${lang}/news/`;
 const more = all.filter((p) => p.slug !== slug).slice(0, 3).map((p) => inLanguage(p, lang));
 ---
 <Base
@@ -61,7 +63,8 @@ const more = all.filter((p) => p.slug !== slug).slice(0, 3).map((p) => inLanguag
   }}
   jsonLd={{
     '@context': 'https://schema.org',
-    '@type': post.kind === 'blog' ? 'BlogPosting' : 'NewsArticle',
+    '@type': 'NewsArticle',
+    keywords: post.tags.length ? post.tags.join(', ') : undefined,
     headline: post.title,
     datePublished: post.date.toISOString().slice(0, 10),
     inLanguage: post.lang,
@@ -91,7 +94,7 @@ const more = all.filter((p) => p.slug !== slug).slice(0, 3).map((p) => inLanguag
         </ol>
       </nav>
       <p class="news-meta">
-        <span class:list={['kind', `kind-${post.kind}`]}>{t.news.kinds[post.kind]}</span>
+        {post.categories.map((c) => <a class="kind kind-news" href={`${newsPage}?category=${c}`}>{t.nav[c]}</a>)}
         <time datetime={post.date.toISOString().slice(0, 10)}>{date.format(post.date)}</time>
       </p>
       <h1 lang={post.translated ? undefined : post.lang}>{post.title}</h1>
@@ -107,6 +110,11 @@ const more = all.filter((p) => p.slug !== slug).slice(0, 3).map((p) => inLanguag
       <Image class="post-image" src={post.image} alt={post.imageAlt} widths={[800, 1400]} sizes="(max-width: 760px) 100vw, 46rem" />
     )}
     <div class="prose" lang={post.translated ? undefined : post.lang} set:html={html} />
+    {post.tags.length > 0 && (
+      <ul class="post-tags" aria-label={t.news.tags}>
+        {post.tags.map((tag) => <li><a href={`${newsPage}?tag=${encodeURIComponent(tagKey(tag))}`}>#{tag}</a></li>)}
+      </ul>
+    )}
     <PostSocial post={post} url={url} lang={lang} />
   </article>
 

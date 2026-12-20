@@ -1,8 +1,9 @@
-// News and blog posts: content/news/<slug>/index.yaml (all languages, edited in
+// News posts: content/news/<slug>/index.yaml (all languages, edited in
 // the CMS at /admin/), with their images in the same folder.
 import { peopleOf, group, tools, theses, courses, researchLines, workKey, workAnchor as workAnchorOf, defaultLang, linksOf, hostOf } from './data.js';
 import { readEntries, localize, toDate } from './content.js';
 import { loc } from './i18n.js';
+import { courseUrl, thesisUrl, toolUrl } from './paths.js';
 import { imageOf as bundleImage, renderMarkdown } from './bundle.js';
 import { postNetworks, socialIcons } from './social.js';
 
@@ -67,6 +68,25 @@ function socialOf(base, path) {
   });
 }
 
+// The categories a post can have (`categories`): the sections of the main
+// menu, named as in it (nav.<category> in the interface texts). An unknown one
+// stops the build.
+export const newsCategories = ['team', 'research', 'teaching', 'transfer', 'training'];
+function categoriesOf(base, path) {
+  const wanted = [...new Set([].concat(base.categories ?? []).map((x) => String(x).trim()).filter(Boolean))];
+  const unknown = wanted.filter((x) => !newsCategories.includes(x));
+  if (unknown.length) throw new Error(`${path}: unknown categories: ${unknown.join(', ')} (use ${newsCategories.join(', ')})`);
+  return newsCategories.filter((x) => wanted.includes(x));
+}
+
+// Its tags (`tags`): free text, the same in every language, to filter the
+// news page by. Spaces are tidied; the same tag written with different
+// capitals counts once (the first spelling found is kept).
+const tidyTag = (x) => String(x).normalize('NFC').trim().replace(/\s+/g, ' ');
+const tagsOf = (base) => [...new Map([].concat(base.tags ?? []).map(tidyTag).filter(Boolean).map((x) => [x.toLocaleLowerCase(), x])).values()];
+// A tag as it goes in an address (?tag=…) and in data-tags: lower case, no spaces.
+export const tagKey = (tag) => tag.toLocaleLowerCase().replace(/\s+/g, '-');
+
 let cache;
 
 // All posts, newest first. Cached for the build; in dev, read every time so
@@ -83,7 +103,8 @@ export async function getPosts() {
         entry,
         slug,
         date,
-        kind: base.kind ?? 'news',
+        categories: categoriesOf(base, path),
+        tags: tagsOf(base),
         image: imageOf(slug, base.image),
         authors: peopleOf(base.authors, base.guestAuthors),
         related: relatedOf(base, path),
@@ -140,12 +161,12 @@ export function relatedItems(post, lang) {
   for (const id of r.tools) {
     const x = tools.find((t) => t.id === id);
     const text = localize(x.entry, lang);
-    items.push({ kind: 'tool', title: text.title, href: `${home}tools/${id}/`, meta: '', lang: text.translated ? undefined : text.lang });
+    items.push({ kind: 'tool', title: text.title, href: toolUrl(x, lang), meta: '', lang: text.translated ? undefined : text.lang });
   }
   for (const id of r.theses) {
     const x = theses.find((t) => t.id === id);
     items.push({
-      kind: 'thesis', title: x.title, href: `${home}research/theses/#thesis-${id}`, year: x.year,
+      kind: 'thesis', title: x.title, href: thesisUrl(x, lang), year: x.year,
       meta: [x.student, L(x.degree)].filter(Boolean).join(' · '),
     });
   }
@@ -154,7 +175,7 @@ export function relatedItems(post, lang) {
     const text = localize(x.entry, lang);
     items.push({
       kind: 'course', title: text.title, lang: text.translated ? undefined : text.lang,
-      href: x.hasPage ? `${home}teaching/courses/${id}/` : `${home}teaching/courses/#${id}`,
+      href: courseUrl(x, lang),
       meta: L(text.institution) || '', summary: text.summary || '',
     });
   }

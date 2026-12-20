@@ -128,9 +128,9 @@ const linesField = (what) => ({
 
 const news = {
   name: 'news',
-  label: 'News & blog',
+  label: 'News',
   label_singular: 'Post',
-  description: 'News and blog posts. The latest three are shown on the home page.',
+  description: 'News posts. The latest three are shown on the home page.',
   folder: 'content/news',
   path: '{{slug}}/index',
   extension: 'yaml',
@@ -146,8 +146,13 @@ const news = {
     { name: 'title', label: 'Title', widget: 'string', i18n: true },
     { name: 'date', label: 'Date', widget: 'datetime', type: 'date' },
     {
-      name: 'kind', label: 'Type', widget: 'select', default: 'news',
-      options: [{ label: 'News', value: 'news' }, { label: 'Blog post', value: 'blog' }],
+      name: 'categories', label: 'Categories', widget: 'select', multiple: true, required: false,
+      hint: 'The sections of the website the news is about; one or more. The news page can be filtered by them.',
+      options: ['team', 'research', 'teaching', 'transfer', 'training'].map((value) => ({ label: texts.nav?.[value] ?? value, value })),
+    },
+    {
+      name: 'tags', label: 'Tags', widget: 'list', required: false,
+      hint: 'Free words or short phrases, separated by commas, e.g. "Machine learning, ISO 21500". They are the same in every language; the news page can be filtered by them. Reuse the spelling of tags already in use, so they group together.',
     },
     memberSelect('authors', 'Authors', 'Group members; they link to their profiles.'),
     guestList('guestAuthors', 'Other authors'),
@@ -162,7 +167,7 @@ const news = {
       hint: 'The group’s publications the post is about. They are listed at the end of the post, and each one links back to it in the publication lists.',
       options: publicationOptions,
     },
-    relatedField('tools', 'Related tools', 'title', 'Tools the post is about. Their pages show the post under “In the news”.'),
+    relatedField('tools', 'Related products', 'title', 'Products the post is about. Their pages show the post under “In the news”.'),
     relatedField('theses', 'Related theses', 'title', 'Theses the post is about. They link back to the post on the Theses page and on profiles.', ['{{year}} · {{student}} · {{title}}']),
     relatedField('courses', 'Related courses', 'title', 'Courses the post is about. Their pages show the post under “In the news”.'),
     linesField('the post'),
@@ -183,7 +188,7 @@ const courses = folderCollection({
   name: 'courses',
   label: 'Courses',
   label_singular: 'Course',
-  description: 'Courses taught by members of the group, current and past.',
+  description: 'Courses taught by members of the group, current and past. They are listed on the Specialised training page: the active ones first, the rest only with “Show inactive courses”. The titles of the in-company courses are also its list of topics.',
   summary: '{{title}}',
   sortable_fields: ['start', 'order', 'title'],
   fields: [
@@ -191,8 +196,10 @@ const courses = folderCollection({
     orderField('Courses are listed newest first, by date; this number (lowest first) only orders courses that start in the same month.'),
     {
       name: 'type', label: 'Type', widget: 'select', required: false,
+      hint: 'In-company courses also give their title to the list of topics of the Specialised training page.',
       options: optionsFrom(texts.courses?.types),
     },
+    { name: 'active', label: 'Active', widget: 'boolean', required: false, hint: 'Currently offered: shown on the Specialised training page. Inactive courses are only shown there with “Show inactive courses”, labelled as inactive.' },
     { name: 'summary', label: 'Description', widget: 'text', i18n: true, required: false },
     memberSelect('instructors', 'Instructors', 'Group members; they link to their profiles.'),
     guestList('guestInstructors', 'Other instructors'),
@@ -234,7 +241,7 @@ const researchLines = folderCollection({
       hint: 'Up to five of each type that best represent the line, shown first on its page, before the full lists. Each must be tagged with this line (publications under Publications, the rest in their own entries).',
       fields: [
         { name: 'publications', label: 'Publications', widget: 'select', multiple: true, required: false, max: 5, options: publicationOptions },
-        ...[['theses', 'Theses', ['{{year}} · {{student}} · {{title}}']], ['tools', 'Tools', ['{{title}}']], ['courses', 'Courses', ['{{title}}']]].map(([collection, label, display]) => ({
+        ...[['theses', 'Theses', ['{{year}} · {{student}} · {{title}}']], ['tools', 'Products', ['{{title}}']], ['courses', 'Courses', ['{{title}}']]].map(([collection, label, display]) => ({
           name: collection, label, widget: 'relation', collection, multiple: true, required: false, max: 5,
           search_fields: ['title'], value_field: '{{slug}}', display_fields: display,
         })),
@@ -247,20 +254,27 @@ const theses = folderCollection({
   name: 'theses',
   label: 'Theses',
   label_singular: 'Thesis',
-  description: 'PhD theses, master’s theses (TFM) and bachelor’s theses (TFG) supervised by members. They are listed on the Research page and on the supervisors’ profiles.',
-  summary: '{{year}} · {{student}} · {{title}}',
-  sortable_fields: ['year', 'title', 'student'],
+  description: 'PhD theses, master’s theses (TFM) and bachelor’s theses (TFG) supervised by members, and proposals open to candidates. Each type has its page under Teaching (Bachelor’s theses, Master’s theses, PhD theses), with the open proposals first; theses in progress and defended are also listed on the supervisors’ profiles.',
+  summary: '{{status}} · {{year}} · {{student}} · {{title}}',
+  sortable_fields: ['status', 'year', 'title', 'student'],
   fields: [
     { name: 'title', label: 'Title', widget: 'string', hint: 'In the language the thesis is written in.' },
-    { name: 'student', label: 'Student', widget: 'string' },
+    { name: 'student', label: 'Student', widget: 'string', required: false, hint: 'Empty for an open proposal.' },
     {
       name: 'type', label: 'Type', widget: 'select', default: 'phd',
       options: optionsFrom(texts.research?.thesisTypes),
     },
     {
       name: 'status', label: 'Status', widget: 'select', default: 'defended',
-      options: [{ label: 'Defended', value: 'defended' }, { label: 'In progress', value: 'ongoing' }],
+      hint: 'Open proposal: shown first on its page, for students to apply; when a student takes it, change it to In progress and add the student. Hidden: not shown anywhere on the website, without deleting it.',
+      options: [
+        { label: 'Open proposal', value: 'open' },
+        { label: 'In progress', value: 'ongoing' },
+        { label: 'Defended', value: 'defended' },
+        { label: 'Hidden', value: 'hidden' },
+      ],
     },
+    { name: 'description', label: 'Description', widget: 'text', i18n: true, required: false, hint: 'What the thesis is about, in a few lines. Shown under its title; above all for open proposals.' },
     { name: 'year', label: 'Year', widget: 'number', value_type: 'int', required: false, hint: 'Year of the defence (or of the start, if in progress).' },
     memberSelect('supervisors', 'Supervisors', 'Group members; they link to their profiles, and the thesis is listed on them.'),
     guestList('guestSupervisors', 'Other supervisors'),
@@ -269,9 +283,10 @@ const theses = folderCollection({
     { name: 'degree', label: 'Degree or programme', widget: 'string', i18n: true, required: false, hint: 'E.g. "Doctoral Programme in Information and Communication Technologies".' },
     { name: 'institution', label: 'University', widget: 'string', i18n: true, required: false },
     { name: 'url', label: 'Link', widget: 'string', required: false, hint: 'The thesis in a repository, e.g. UIB’s or TDX.' },
+    { name: 'applyUrl', label: 'Application link', widget: 'string', required: false, pattern: ['^https?://', 'A full address starting with https://'], hint: 'Optional, for an open proposal: its page on the university’s official tool, where students apply. Shown as a button while the status is Open proposal.' },
     {
-      name: 'tool', label: 'Tool', widget: 'relation', collection: 'tools', search_fields: ['title'], value_field: '{{slug}}', display_fields: ['title'], required: false,
-      hint: 'The tool the thesis developed, if it is on the Tools pages. The thesis then links to it.',
+      name: 'tool', label: 'Product', widget: 'relation', collection: 'tools', search_fields: ['title'], value_field: '{{slug}}', display_fields: ['title'], required: false,
+      hint: 'The product the thesis developed, if it is one of the Products. The thesis then links to it.',
     },
     linesField('the thesis'),
   ],
@@ -279,9 +294,9 @@ const theses = folderCollection({
 
 const tools = folderCollection({
   name: 'tools',
-  label: 'Tools',
-  label_singular: 'Tool',
-  description: 'Tools the group has developed. Each one is listed, as a card with its summary, on the Tools page of Research, of Teaching, or of both, as its sections say, and has a page of its own with the full text.',
+  label: 'Products',
+  label_singular: 'Product',
+  description: 'Products (tools) the group has developed, listed under Transfer › Products. Each one is listed there, as a card with its summary, and has a page of its own with the full text.',
   path: '{{slug}}/index',
   // Images are kept in each tool's folder.
   media_folder: '',
@@ -290,12 +305,7 @@ const tools = folderCollection({
   sortable_fields: ['order', 'title'],
   fields: [
     { name: 'title', label: 'Name', widget: 'string', i18n: true },
-    {
-      name: 'tags', label: 'Sections', widget: 'select', multiple: true, min: 1, default: ['research'],
-      hint: 'Where the tool is listed: under Research, under Teaching, or both.',
-      options: optionsFrom(texts.tools?.tags),
-    },
-    orderField('Tools are listed by this number, lowest first.'),
+    orderField('Products are listed by this number, lowest first.'),
     { name: 'summary', label: 'Summary', widget: 'text', i18n: true, required: false, hint: 'One or two sentences, shown on the card and at the top of the tool’s page.' },
     { name: 'image', label: 'Logo', widget: 'image', required: false, hint: 'Shown small, next to the name. Square works best.' },
     { name: 'body', label: 'Page text', widget: 'markdown', i18n: true, required: false, hint: 'The tool’s own page: what it does, pictures, guides, results… An image followed by a line in italics shows the italics as its caption. A code block with the language “cite” holding a DOI of one of the group’s publications (e.g. doi:10.1002/cae.21990), or a BibTeX entry, shows a box to cite it in IEEE, APA, Chicago, BibTeX and RIS.' },
@@ -305,6 +315,47 @@ const tools = folderCollection({
       hint: 'Shown on the tool’s page, and the first one also on its card. The first one is shown as a button, e.g. the tool itself (unless it is a GitHub link: the code alone is never the button); then a demo, the code, a paper… Each language has its own list, so the texts can be translated; if a language has none, the default language’s are shown.',
     }),
     linesField('the tool'),
+  ],
+});
+
+const projects = folderCollection({
+  name: 'projects',
+  label: 'Projects',
+  label_singular: 'Project',
+  description: 'Research projects of the group, finished and in progress. They are listed on Research › Projects, which appears in the menu once there is one.',
+  summary: '{{acronym}} {{title}}',
+  sortable_fields: ['start', 'order', 'title'],
+  fields: [
+    { name: 'title', label: 'Title', widget: 'string', i18n: true },
+    { name: 'acronym', label: 'Acronym', widget: 'string', required: false },
+    orderField('Projects are listed newest first, by start date; this number (lowest first) only orders projects that start in the same month.'),
+    { name: 'summary', label: 'Description', widget: 'text', i18n: true, required: false },
+    { name: 'funder', label: 'Funded by', widget: 'string', i18n: true, required: false, hint: 'E.g. "Ministerio de Ciencia e Innovación, Plan Estatal de I+D+i".' },
+    { name: 'reference', label: 'Reference', widget: 'string', required: false, hint: 'The grant number, e.g. PID2023-123456OB-I00.' },
+    { name: 'start', label: 'Start', widget: 'string', required: false, pattern: ['^\\d{4}(-\\d{2})?$', 'A year or year-month, e.g. 2027 or 2027-02'] },
+    { name: 'end', label: 'End', widget: 'string', required: false, pattern: ['^\\d{4}(-\\d{2})?$', 'A year or year-month, e.g. 2027 or 2027-06'] },
+    memberSelect('pis', 'Principal investigators', 'Group members; they link to their profiles.'),
+    guestList('guestPis', 'Other principal investigators'),
+    memberSelect('researchers', 'Research team', 'Group members; they link to their profiles.'),
+    guestList('guestResearchers', 'Other researchers'),
+    { name: 'url', label: 'Link', widget: 'string', required: false, hint: 'The project’s website, shown as a button.' },
+    linesField('the project'),
+  ],
+});
+
+const consulting = folderCollection({
+  name: 'consulting',
+  label: 'Consulting',
+  label_singular: 'Consulting service',
+  description: 'Specialised consulting services the group offers to companies and institutions. They are listed on Transfer › Specialised consulting, which appears in the menu once there is one.',
+  summary: '{{title}}',
+  sortable_fields: ['order', 'title'],
+  fields: [
+    { name: 'title', label: 'Title', widget: 'string', i18n: true },
+    orderField('Services are listed by this number, lowest first.'),
+    { name: 'summary', label: 'Summary', widget: 'text', i18n: true, required: false, hint: 'One or two sentences, shown under the title.' },
+    { name: 'body', label: 'Description', widget: 'markdown', i18n: true, required: false, hint: 'Optional: what the service includes, who it is for, how to contact us…' },
+    linesField('the service'),
   ],
 });
 
@@ -358,6 +409,32 @@ const publications = {
   ],
 };
 
+// Pages with texts of their own, every language in one file.
+const pages = {
+  name: 'pages',
+  label: 'Pages',
+  description: 'Texts of some pages of the website.',
+  i18n: true,
+  files: [
+    {
+      name: 'training',
+      label: 'Specialised training',
+      file: 'content/pages/training/index.yaml',
+      format: 'yaml',
+      i18n: true,
+      // The logo is kept next to the file.
+      media_folder: '',
+      public_folder: '',
+      fields: [
+        { name: 'title', label: 'Title', widget: 'string', i18n: true, hint: 'Only for the editor: the page’s title is the menu entry’s.' },
+        { name: 'logo', label: 'Logo', widget: 'image', required: false, hint: 'The logo of Project Management UIB, shown at the top of the page.' },
+        { name: 'logoAlt', label: 'Logo description', widget: 'string', i18n: true, required: false, hint: 'For people who cannot see it, e.g. “Project Management UIB”.' },
+        { name: 'intro', label: 'Introduction', widget: 'markdown', i18n: true, required: false, hint: 'Shown in a box at the top of the page, next to the logo.' },
+      ],
+    },
+  ],
+};
+
 const translations = {
   name: 'translations',
   label: 'Translations',
@@ -398,7 +475,7 @@ const cms = {
   media_folder: '/public/media',
   public_folder: '/media',
   i18n: { structure: 'single_file', locales: languages, default_locale: defaultLang, initial_locales: 'all' },
-  collections: [news, researchLines, publications, theses, courses, tools, collaborators, translations],
+  collections: [news, researchLines, publications, projects, theses, consulting, tools, courses, collaborators, pages, translations],
 };
 
 await mkdir(new URL('public/admin/fonts/', root), { recursive: true });

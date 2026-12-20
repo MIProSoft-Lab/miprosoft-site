@@ -1,12 +1,15 @@
 ---
-// All news and blog posts, newest first, with filters by kind and by research
-// line (?line=<slug> picks one).
+// All news posts, newest first, with filters by category (the sections of the
+// main menu), by tag and by research line. They add up: a post shows if it
+// matches the choice in each one. The choices are kept in the address
+// (?category=<category>, ?tag=<tag>, ?line=<slug>), so a post's categories and
+// tags, and a research line's page, can link to the filtered list.
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import NewsCard from '../../../components/NewsCard.astro';
 import LineFilter from '../../../components/LineFilter.astro';
 import { group, languages, defaultLang } from '../../../lib/data.js';
-import { getPosts, inLanguage } from '../../../lib/news.js';
+import { getPosts, inLanguage, newsCategories, tagKey } from '../../../lib/news.js';
 import { strings, loc } from '../../../lib/i18n.js';
 
 export function getStaticPaths() {
@@ -17,20 +20,38 @@ const { lang } = Astro.params;
 const t = strings(lang);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const posts = (await getPosts()).map((p) => inLanguage(p, lang));
-const kinds = ['news', 'blog'].filter((k) => posts.some((p) => p.kind === k));
+// The categories used, in menu order, and the tags used, the most frequent
+// first (then alphabetically), each with how many posts have it.
+const categories = newsCategories
+  .map((id) => ({ id, label: t.nav[id], n: posts.filter((p) => p.categories.includes(id)).length }))
+  .filter((c) => c.n > 0);
+const tagCounts = new Map();
+for (const tag of posts.flatMap((p) => p.tags)) {
+  const key = tagKey(tag);
+  tagCounts.set(key, { id: key, label: tagCounts.get(key)?.label ?? tag, n: (tagCounts.get(key)?.n ?? 0) + 1 });
+}
+const tags = [...tagCounts.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, lang));
+const filters = [
+  { name: 'category', label: t.news.filterByCategory, options: categories },
+  { name: 'tag', label: t.news.filterByTag, options: tags, prefix: '#' },
+].filter((f) => f.options.length > 0);
 ---
 <Base lang={lang} nav="news" path="news/" description={t.descriptions.news} title={`${t.news.title} — ${loc(group.name, lang, defaultLang)}`} lastModified={group.lastModified}>
   <PageHead slot="hero" title={t.news.title} crumbs={[{ label: t.nav.home, href: `${base}${lang}/` }]} />
 
-  {kinds.length > 1 && (
-    <div class="pub-toggle news-filter" role="group">
-      {['all', ...kinds].map((k, i) => (
-        <button type="button" data-kind={k} aria-pressed={String(i === 0)}>
-          {t.news.filters[k]} <span class="filter-count">{k === 'all' ? posts.length : posts.filter((p) => p.kind === k).length}</span>
+  {filters.map((f) => (
+    <div class="pill-filter news-filter" role="group" aria-labelledby={`${f.name}-filter-label`} data-filter={f.name}>
+      <span class="pill-filter-label" id={`${f.name}-filter-label`}>{f.label}</span>
+      <button type="button" data-value="all" aria-pressed="true">
+        {t.news.allFilter} <span class="pill-filter-count">{posts.length}</span>
+      </button>
+      {f.options.map((o) => (
+        <button type="button" data-value={o.id} aria-pressed="false">
+          {f.prefix}{o.label} <span class="pill-filter-count">{o.n}</span>
         </button>
       ))}
     </div>
-  )}
+  ))}
   <LineFilter items={posts.map((p) => ({ lines: p.related.lines }))} lang={lang} />
 
   {posts.length
@@ -39,14 +60,24 @@ const kinds = ['news', 'blog'].filter((k) => posts.some((p) => p.kind === k));
 </Base>
 
 <script>
-  const buttons = document.querySelectorAll('.news-filter button');
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      const kind = button.dataset.kind;
-      for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+  // Each filter hides the cards that don't match it (data-out-category,
+  // data-out-tag), and keeps its choice in the address.
+  for (const filter of document.querySelectorAll('.news-filter')) {
+    const name = filter.dataset.filter;
+    const buttons = [...filter.querySelectorAll('button')];
+    const apply = (value) => {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.value === value));
       for (const card of document.querySelectorAll('.news-list .news-card')) {
-        card.hidden = kind !== 'all' && card.dataset.kind !== kind;
+        const values = (card.dataset[`${name === 'category' ? 'categories' : 'tags'}`] ?? '').split(' ');
+        card.toggleAttribute(`data-out-${name}`, value !== 'all' && !values.includes(value));
       }
-    });
+      const url = new URL(location.href);
+      if (value === 'all') url.searchParams.delete(name);
+      else url.searchParams.set(name, value);
+      history.replaceState(history.state, '', url);
+    };
+    for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.value));
+    const wanted = new URLSearchParams(location.search).get(name);
+    if (wanted && buttons.some((b) => b.dataset.value === wanted)) apply(wanted);
   }
 </script>

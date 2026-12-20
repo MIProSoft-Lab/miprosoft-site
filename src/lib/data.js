@@ -411,7 +411,15 @@ const PUBLICATION_LINES = 'content/publication-lines.yaml';
 // Courses taught by members of the group, current and past: newest first, by
 // start (or end) date; courses without dates last. `order` (then the title)
 // only decides between courses that start in the same month.
-export const courseTypes = ['microcredential', 'master', 'postgraduate', 'in-house', 'workshop', 'online', 'other'];
+export const courseTypes = ['postgraduate', 'master', 'microcredential', 'in-house', 'workshop', 'online', 'other'];
+// The groups of course types, in this order: on the profiles' "Specialised
+// training" section, and in the type labels. Every type is in one group.
+export const trainingPages = [
+  { id: 'postgraduate', types: ['postgraduate', 'master'] },
+  { id: 'microcredentials', types: ['microcredential'] },
+  { id: 'in-company', types: ['in-house'] },
+  { id: 'other', types: ['workshop', 'online', 'other'] },
+];
 const monthsOf = (d) => (d ? d.year * 12 + (d.month ?? 1) : -Infinity);
 export const courses = loadCollection('courses', ({ entry, id, order, base: b }) => ({
   entry,
@@ -427,7 +435,10 @@ export const courses = loadCollection('courses', ({ entry, id, order, base: b })
   url: b.url,
   // Taught when someone asks for it (e.g. in-house for a company), with no dates of its own.
   onDemand: Boolean(b.onDemand),
-  // Courses with page text get a page of their own (/<lang>/teaching/courses/<slug>/).
+  // Currently offered: listed on the Specialised training page; the others
+  // only show there with "Show inactive courses".
+  active: Boolean(b.active),
+  // Courses with page text get a page of their own (/<lang>/training/<slug>/).
   hasPage: languages.some((l) => String(entry.data[l]?.body ?? '').trim()),
   instructors: peopleOf(b.instructors, b.guestInstructors),
   lines: linesOf(b, entry),
@@ -439,10 +450,24 @@ export const courses = loadCollection('courses', ({ entry, id, order, base: b })
 
 // PhD, master's and bachelor's theses supervised by members, newest first (by
 // year: of the defence, or of the start if ongoing; ongoing first within a year).
+// Each has a `status`: `open` (a proposal open to candidates, with no student
+// yet), `ongoing`, `defended` (the default) or `hidden` (kept in its file but
+// shown nowhere). `theses` holds the ongoing and defended ones; the open
+// proposals are in `thesisProposals`.
 export const thesisTypes = ['phd', 'master', 'bachelor'];
-export const theses = loadCollection('theses', ({ entry, id, base: b }) => {
+const thesisStatuses = ['open', 'ongoing', 'defended', 'hidden'];
+// The pages of the Teaching menu (/<lang>/teaching/<page>/), in its order: one
+// per type of thesis.
+export const thesisPages = [
+  { id: 'bachelor-theses', type: 'bachelor' },
+  { id: 'master-theses', type: 'master' },
+  { id: 'phd-theses', type: 'phd' },
+];
+export const thesisPageOf = (thesis) => thesisPages.find((p) => p.type === thesis.type).id;
+const allTheses = loadCollection('theses', ({ entry, id, base: b }) => {
   const title = String(b.title ?? '').trim();
-  if (!title) return null;
+  const status = thesisStatuses.includes(b.status) ? b.status : 'defended';
+  if (!title || status === 'hidden') return null;
   return {
     entry,
     id,
@@ -450,7 +475,11 @@ export const theses = loadCollection('theses', ({ entry, id, base: b }) => {
     title,
     student: String(b.student ?? '').trim(),
     year: b.year ? Number(b.year) : null,
-    ongoing: b.status === 'ongoing',
+    status,
+    ongoing: status === 'ongoing',
+    proposal: status === 'open',
+    // What the thesis is about, translated: shown under its title (above all for proposals).
+    description: perLanguage(entry, 'description'),
     // The title is in the thesis's own language; these are translated.
     degree: perLanguage(entry, 'degree'),
     institution: perLanguage(entry, 'institution'),
@@ -458,11 +487,16 @@ export const theses = loadCollection('theses', ({ entry, id, base: b }) => {
     // People who helped without being supervisors ("With the support of").
     support: peopleOf(b.support, b.guestSupport),
     url: b.url || '',
+    // For an open proposal: its page on the university's official tool, to apply.
+    applyUrl: status === 'open' ? String(b.applyUrl ?? '').trim() : '',
     // The slug of the tool the thesis developed (content/tools/<slug>/), if any.
     tool: b.tool || '',
     lines: linesOf(b, entry),
   };
 }, { sort: (a, b) => (b.year ?? 0) - (a.year ?? 0) || b.ongoing - a.ongoing || a.title.localeCompare(b.title) });
+export const theses = allTheses.filter((x) => !x.proposal);
+// Open proposals, by title: shown first on the Teaching page of their type.
+export const thesisProposals = allTheses.filter((x) => x.proposal).sort((a, b) => a.title.localeCompare(b.title));
 
 // Each member's supervised (or supported) theses, for the "Theses" section of their profile.
 for (const m of members) m.theses = theses.filter((x) => [...x.supervisors, ...x.support].some((p) => p.id === m.id));
@@ -484,25 +518,59 @@ for (const m of members) m.courses = courses.filter((c) => c.instructors.some((p
   }
 }
 
-// Tools the group has developed: content/tools/<slug>/index.yaml, with their
-// images next to it. Each one has one or more `tags` (research, teaching) and
-// is listed, as a card, on the Tools page of each of those sections, and has a
-// page of its own at /<lang>/tools/<slug>/; tools without a valid tag are left
-// out. Their links are per language (see ToolCard).
-export const toolTags = ['research', 'teaching'];
-export const tools = loadCollection('tools', ({ entry, id, order, base: b }) => {
-  const tags = [].concat(b.tags ?? []).filter((x) => toolTags.includes(x));
-  if (!tags.length) return null;
-  return {
-    entry,
-    id,
-    order,
-    tags,
-    image: b.image || '',
-    lines: linesOf(b, entry),
-  };
-}, { bundles: true });
-export const toolsFor = (tag) => tools.filter((x) => x.tags.includes(tag));
+// Tools the group has developed (the Products of the Transfer menu):
+// content/tools/<slug>/index.yaml, with their images next to it. Each one is
+// listed, as a card, on /<lang>/transfer/products/ and has a page of its own at
+// /<lang>/transfer/products/<slug>/. Their links are per language (see ToolCard).
+export const tools = loadCollection('tools', ({ entry, id, order, base: b }) => ({
+  entry,
+  id,
+  order,
+  image: b.image || '',
+  lines: linesOf(b, entry),
+}), { bundles: true });
+
+// Research projects (content/projects/<slug>.yaml), newest first by start
+// date; listed on /<lang>/research/projects/, which is only built when there is one.
+export const projects = loadCollection('projects', ({ entry, id, order, base: b }) => ({
+  entry,
+  id,
+  order,
+  acronym: String(b.acronym ?? '').trim(),
+  reference: String(b.reference ?? '').trim(),
+  start: parseLooseDate(b.start),
+  end: parseLooseDate(b.end),
+  url: b.url || '',
+  // Principal investigators first, then the rest of the team.
+  pis: peopleOf(b.pis, b.guestPis),
+  researchers: peopleOf(b.researchers, b.guestResearchers),
+  lines: linesOf(b, entry),
+}), {
+  sort: (a, b) => monthsOf(b.start ?? b.end) - monthsOf(a.start ?? a.end) || a.order - b.order ||
+    String(a.entry.base.title ?? '').localeCompare(String(b.entry.base.title ?? '')),
+});
+
+// The Specialised training page's own content (content/pages/training/index.yaml,
+// with its logo next to it): an introduction (Markdown, per language) and the
+// logo of Project Management UIB, shown at its top.
+const trainingPageData = readYaml('content/pages/training/index.yaml');
+export const trainingPage = {
+  entry: { slug: 'training', path: 'content/pages/training/index.yaml', data: trainingPageData, base: trainingPageData[defaultLang] ?? {} },
+  logo: trainingPageData[defaultLang]?.logo || '',
+};
+
+// Specialised consulting services the group offers (content/consulting/<slug>.yaml),
+// by `order`; listed on /<lang>/transfer/consulting/, which is only built when there is one.
+export const consulting = loadCollection('consulting', ({ entry, id, order, base: b }) => ({
+  entry,
+  id,
+  order,
+  lines: linesOf(b, entry),
+}));
+
+// The pages of the Teaching menu that have content, in menu order: only these
+// are built and listed in the navigation.
+export const shownThesisPages = thesisPages.filter((p) => allTheses.some((x) => x.type === p.type));
 
 // What is tagged with a research line, for its page (news posts are in
 // lib/news.js: postsAbout('lines', id)).
@@ -532,9 +600,16 @@ for (const line of researchLines) lineFeatured(line);
 // The research lines of a publication, thesis, tool, course…, in their order.
 export const linesFor = (item) => researchLines.filter((l) => (item.lines ?? []).includes(l.id));
 
+// The kinds of publication listed on a member's profile (the rest, such as
+// preprints and datasets, are only on the group's publications page), and how
+// many years, the current one included, are shown before "Earlier years".
+export const profileWorkGroups = ['journal', 'conference', 'book'];
+export const profileRecentYears = 3;
+export const profileWorks = (cv) => cv.works.filter((w) => profileWorkGroups.includes(w.group));
+
 export function hasContent(cv, section) {
   if (section === 'theses') return cv.theses.length > 0;
   if (section === 'about') return Boolean(cv.about) || cv.profile.keywords.length > 0;
-  if (section === 'publications') return cv.works.length > 0;
+  if (section === 'publications') return profileWorks(cv).length > 0;
   return Array.isArray(cv[section]) && cv[section].length > 0;
 }

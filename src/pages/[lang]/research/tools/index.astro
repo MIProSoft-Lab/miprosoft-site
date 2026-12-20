@@ -1,13 +1,15 @@
 ---
-// Tools for research (content/tools/*.yaml tagged "research").
-import ToolList from '../../../../components/ToolList.astro';
-import { toolsFor, languages } from '../../../../lib/data.js';
+// The tools used to be at /<lang>/research/tools/; they are now the Products of the
+// Transfer menu: keep old links working.
+import Redirect from '../../../../components/Redirect.astro';
+import { tools, languages } from '../../../../lib/data.js';
 
-// Only built when there are such tools (the menu entry is hidden otherwise).
 export function getStaticPaths() {
-  return toolsFor('research').length ? languages.map((lang) => ({ params: { lang } })) : [];
+  const to = 'transfer/products/';
+  return tools.length ? languages.map((lang) => ({ params: { lang }, props: { to } })) : [];
 }
 
 const { lang } = Astro.params;
+const { to } = Astro.props;
 ---
-<ToolList lang={lang} section="research" />
+<Redirect to={`${lang}/${to}`} />

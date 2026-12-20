@@ -1,0 +1,138 @@
+---
+// The Specialised training page: /<lang>/training/. At its top, a box with the
+// logo of Project Management UIB and an introduction (content/pages/training/);
+// then the topics we can offer in-company training on (the titles of the
+// in-company courses), and the courses (content/courses/*.yaml). Only the
+// active ones (`active: true`) show at first; "Show inactive courses" adds the
+// rest, each with an "Inactive" label (?inactive=1 in the address).
+// Only built when there are courses (the menu entry is hidden otherwise).
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import PeopleList from '../../../components/PeopleList.astro';
+import { courses, trainingPage, group, languages, defaultLang } from '../../../lib/data.js';
+import { strings, loc } from '../../../lib/i18n.js';
+import { localize } from '../../../lib/content.js';
+import { markdown } from '../../../lib/markdown.js';
+import { imageOf } from '../../../lib/bundle.js';
+import { courseText, courseFacts, courseMoreInfo } from '../../../lib/courses.js';
+import { courseUrl } from '../../../lib/paths.js';
+
+export function getStaticPaths() {
+  return courses.length ? languages.map((lang) => ({ params: { lang } })) : [];
+}
+
+const { lang } = Astro.params;
+const t = strings(lang);
+const c = t.courses;
+const tr = t.trainingPage;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const page = localize(trainingPage.entry, lang);
+const title = t.nav.training;
+const intro = markdown(page.intro, lang);
+const logo = imageOf('pages', 'training', trainingPage.logo);
+
+// Each course's texts in this language (or the default one where missing), the
+// facts shown next to it, and where "More information" leads (its own page, if
+// it has page text, or its external link). Active courses first.
+const list = courses
+  .map((course) => {
+    const text = courseText(course, lang);
+    return { ...course, text, facts: courseFacts(course, text, lang), moreInfo: courseMoreInfo(course, lang) };
+  })
+  .sort((a, b) => b.active - a.active);
+const inactive = list.filter((course) => !course.active).length;
+// The in-company courses' titles, as the topics we can offer training on.
+const topics = list.filter((course) => course.type === 'in-house').sort((a, b) => a.text.title.localeCompare(b.text.title, lang));
+---
+<Base lang={lang} nav="training" path="training/" title={`${title} — ${loc(group.name, lang, defaultLang)}`} description={page.intro ? page.intro.split('\n')[0] : undefined} lastModified={null}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@graph': list.filter((course) => course.active).map((course) => ({
+      '@type': 'Course',
+      name: course.text.title,
+      description: course.text.summary || undefined,
+      url: course.moreInfo ? new URL(course.moreInfo, Astro.site).href : undefined,
+      provider: { '@type': 'Organization', name: course.text.institution || loc(group.name, lang, defaultLang) },
+    })),
+  }}
+>
+  <PageHead slot="hero" title={title} crumbs={[{ label: t.nav.home, href: `${base}${lang}/` }]} />
+
+  {(intro || logo) && (
+    <section class="training-intro">
+      {logo && <Image class="training-logo" src={logo} alt={page.logoAlt ?? ''} width={704} />}
+      {intro && <div class="prose" lang={page.translated ? undefined : page.lang} set:html={intro} />}
+    </section>
+  )}
+
+  {topics.length > 0 && (
+    <section class="block training-topics" aria-labelledby="topics-heading">
+      <div class="block-head"><h2 id="topics-heading">{tr.topics}</h2></div>
+      <p class="training-topics-lead">{tr.topicsLead}</p>
+      <ul class="topic-list">
+        {topics.map((course) => <li><a href={courseUrl(course, lang)} lang={course.text.translated ? undefined : course.text.lang}>{course.text.title}</a></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section class="block" aria-labelledby="courses-heading">
+    <div class="block-head"><h2 id="courses-heading">{tr.courses}</h2></div>
+    {inactive > 0 && (
+      <div class="pill-filter inactive-filter" role="group" aria-label={tr.courses}>
+        <button type="button" aria-pressed="false">{tr.showInactive} <span class="pill-filter-count">{inactive}</span></button>
+      </div>
+    )}
+    <ul class="card-list course-list">
+      {list.map((course) => (
+        <li class:list={['card course', { 'course-inactive': !course.active }]} id={course.id} data-inactive={course.active ? undefined : ''}>
+          <div class="card-main">
+            <p class="news-meta">
+              {course.type && <span class="kind kind-news">{c.types[course.type] ?? course.type}</span>}
+              {!course.active && <span class="kind kind-inactive">{tr.inactive}</span>}
+            </p>
+            <h3 class="card-title" lang={course.text.translated ? undefined : course.text.lang}>{course.hasPage ? <a href={course.moreInfo}>{course.text.title}</a> : course.text.title}</h3>
+            {course.text.summary && <p class="card-summary" lang={course.text.translated ? undefined : course.text.lang}>{course.text.summary}</p>}
+            {course.instructors.length > 0 && (
+              <div class="card-people">
+                <h4>{c.instructors}</h4>
+                <PeopleList people={course.instructors} lang={lang} />
+              </div>
+            )}
+          </div>
+          <div class="card-side">
+            {course.facts.length > 0 && (
+              <dl class="course-facts">
+                {course.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+              </dl>
+            )}
+            {course.moreInfo && <a class="button" href={course.moreInfo}>{c.moreInfo}<span class="visually-hidden">: {course.text.title}</span> <span aria-hidden="true">→</span></a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  // "Show inactive courses": a switch, kept in the address (?inactive=1). A
+  // link to an inactive course's card (#slug) shows them too.
+  const button = document.querySelector('.inactive-filter button');
+  const list = document.querySelector('.course-list');
+  if (button && list) {
+    const apply = (show) => {
+      button.setAttribute('aria-pressed', String(show));
+      list.classList.toggle('show-inactive', show);
+      const url = new URL(location.href);
+      if (show) url.searchParams.set('inactive', '1');
+      else url.searchParams.delete('inactive');
+      history.replaceState(history.state, '', url);
+    };
+    button.addEventListener('click', () => apply(button.getAttribute('aria-pressed') !== 'true'));
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (new URLSearchParams(location.search).get('inactive') === '1' || target?.hasAttribute('data-inactive')) {
+      apply(true);
+      target?.scrollIntoView();
+    }
+  }
+</script>

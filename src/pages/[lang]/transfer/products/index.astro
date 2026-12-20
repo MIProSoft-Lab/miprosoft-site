@@ -1,0 +1,31 @@
+---
+// Products of the Transfer menu: the tools the group has developed
+// (content/tools/<slug>/index.yaml), as cards. Each card has the tool's
+// summary, its name linking to its own page (./[slug]/), and the same links as
+// that page (ToolLinks). A filter by research line (?line=<slug> picks one)
+// sits above them. Only built when there are tools (the menu entry is hidden otherwise).
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import ToolCard from '../../../../components/ToolCard.astro';
+import LineFilter from '../../../../components/LineFilter.astro';
+import { tools, group, languages, defaultLang } from '../../../../lib/data.js';
+import { strings, loc } from '../../../../lib/i18n.js';
+
+export function getStaticPaths() {
+  return tools.length ? languages.map((lang) => ({ params: { lang } })) : [];
+}
+
+const { lang } = Astro.params;
+const t = strings(lang);
+const page = t.transfer.products;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const name = loc(group.name, lang, defaultLang);
+---
+<Base lang={lang} nav="transfer" subnav="products" path="transfer/products/" title={`${page.title} — ${name}`} description={page.lead} lastModified={null}>
+  <PageHead slot="hero" title={page.title} lead={page.lead} crumbs={[{ label: t.nav.home, href: `${base}${lang}/` }, { label: t.nav.transfer }]} />
+
+  <LineFilter items={tools} lang={lang} />
+  <ul class="card-list">
+    {tools.map((tool) => <ToolCard tool={tool} lang={lang} />)}
+  </ul>
+</Base>

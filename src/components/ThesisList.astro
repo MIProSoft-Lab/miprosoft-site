@@ -10,10 +10,15 @@
 //            of the same theses on a page
 import { thesisTypes, tools, defaultLang } from '../lib/data.js';
 import { localize } from '../lib/content.js';
+import { toolUrl } from '../lib/paths.js';
 import { strings, loc } from '../lib/i18n.js';
 import { postsAbout, inLanguage } from '../lib/news.js';
 
-const { theses, lang, self, idPrefix = 'theses', flat = false, anchors = true } = Astro.props;
+//   recentSince, olderIn: in the groups of the types in olderIn (e.g. ['master',
+//            'bachelor']), the theses from before the year recentSince (or
+//            without a year) are hidden behind an "Earlier years" button at its end
+const { theses, lang, self, idPrefix = 'theses', flat = false, anchors = true, recentSince, olderIn = [] } = Astro.props;
+const isOlder = (type, year) => recentSince != null && olderIn.includes(type) && !(year >= recentSince);
 const t = strings(lang);
 const r = t.research;
 const L = (x) => loc(x, lang, defaultLang);
@@ -24,7 +29,7 @@ const isSelf = (p) => Boolean(self) && (p.member ? p.id : p.collaborator?.id) ==
 // The tool a thesis developed: its name and page (if it is on the Tools pages).
 const toolOf = (slug) => {
   const tool = slug && tools.find((x) => x.id === slug);
-  return tool ? { name: localize(tool.entry, lang).title, href: `${base}${lang}/tools/${tool.id}/` } : null;
+  return tool ? { name: localize(tool.entry, lang).title, href: toolUrl(tool, lang) } : null;
 };
 
 // News posts about each thesis (their `theses`), linked from its links row.
@@ -46,7 +51,8 @@ const groups = flat
           </button>
         </h3>
       )}
-      <ol class="pubs" id={`${idPrefix}-${g.type}`}>
+      <div id={`${idPrefix}-${g.type}`}>
+      <ol class="pubs" id={`${idPrefix}-${g.type}-list`}>
         {g.items.map((x, i) => {
           const where = [L(x.degree), L(x.institution)].filter(Boolean).join(', ');
           const people = [
@@ -55,15 +61,17 @@ const groups = flat
           ].filter(([, list]) => list.length);
           const tool = toolOf(x.tool);
           return (
-            <li class="pub" id={anchors ? `thesis-${x.id}` : undefined} data-lines={x.lines.join(' ')} data-year={x.year ?? ''}>
+            <li class="pub" id={anchors ? `thesis-${x.id}` : undefined} data-lines={x.lines.join(' ')} data-year={x.year ?? ''} data-older={isOlder(x.type, x.year) ? '' : undefined}>
               {/* Timeline: the year is shown once per run of theses from the same year. */}
               <span class:list={['pub-year', { repeat: i > 0 && g.items[i - 1].year === x.year }]}><span class="year-label">{x.year ?? ''}</span></span>
               <div class="pub-body">
                 <div class="pub-title">
                   {x.url ? <a href={x.url}>{x.title}</a> : x.title}
                   {x.ongoing && <span class="status-badge">{r.inProgress}</span>}
+                  {x.proposal && <span class="status-badge status-open">{r.openProposal}</span>}
                 </div>
-                <div class="authors">{x.student}</div>
+                {x.student && <div class="authors">{x.student}</div>}
+                {L(x.description) && <p class="thesis-description">{L(x.description)}</p>}
                 {where && <div class="pub-meta"><em class="venue">{where}</em></div>}
                 {people.length > 0 && (
                   <div class="pub-metrics">
@@ -77,11 +85,14 @@ const groups = flat
                     ))}
                   </div>
                 )}
+                {x.applyUrl && (
+                  <a class="button apply-button" href={x.applyUrl} rel="noopener">{r.applyOfficial}<span class="visually-hidden">: {x.title}</span> <span aria-hidden="true">→</span></a>
+                )}
                 {(x.url || tool || newsOf.get(x.id).length > 0) && (
                   <div class="pub-links">
                     {x.url && <a href={x.url}>{r.document}</a>}
                     {tool && <a href={tool.href}>{r.tool}: {tool.name}</a>}
-                    {newsOf.get(x.id).map((p) => <a class="news-link" href={`${base}${lang}/news/${p.slug}/`} title={p.title}>{t.news.kinds[p.kind]}</a>)}
+                    {newsOf.get(x.id).map((p) => <a class="news-link" href={`${base}${lang}/news/${p.slug}/`} title={p.title}>{t.news.item}</a>)}
                   </div>
                 )}
               </div>
@@ -89,12 +100,20 @@ const groups = flat
           );
         })}
       </ol>
+      {g.items.some((x) => isOlder(x.type, x.year)) && (
+        <button type="button" class="older-toggle disclosure" aria-expanded="false" aria-controls={`${idPrefix}-${g.type}-list`}>
+          {t.earlierYears} <span class="count">{g.items.filter((x) => isOlder(x.type, x.year)).length}</span>
+        </button>
+      )}
+      </div>
     </div>
   ))}
 </div>
 
 <script>
   import { setupToggles } from '../scripts/disclosure.js';
+  import { setupOlder } from '../scripts/older.js';
 
   setupToggles('.theses .group-toggle');
+  setupOlder();
 </script>

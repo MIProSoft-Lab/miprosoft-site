@@ -1,73 +1,14 @@
 ---
-// One tool's own page: /<lang>/tools/<slug>/, with its full text (pictures,
-// guides…) and links. It belongs to the menu of its first section (tag); the
-// Tools pages of its sections list it as a card.
-import RelatedNews from '../../../../components/RelatedNews.astro';
-import Base from '../../../../layouts/Base.astro';
-import ToolLogo from '../../../../components/ToolLogo.astro';
-import ToolLinks from '../../../../components/ToolLinks.astro';
-import { tools, linksOf, linesFor, group, languages, defaultLang } from '../../../../lib/data.js';
-import { strings, loc } from '../../../../lib/i18n.js';
-import { localize } from '../../../../lib/content.js';
-import { renderMarkdown } from '../../../../lib/bundle.js';
+// A tool's own page used to be at /<lang>/tools/<slug>/: send old links to its
+// page under Transfer › Products.
+import Redirect from '../../../../components/Redirect.astro';
+import { tools, languages } from '../../../../lib/data.js';
 
 export function getStaticPaths() {
-  return languages.flatMap((lang) => tools.map((tool) => ({ params: { lang, slug: tool.id }, props: { tool } })));
+  return languages.flatMap((lang) => tools.map((tool) => ({ params: { lang, slug: tool.id }, props: { to: `transfer/products/${tool.id}/` } })));
 }
 
 const { lang } = Astro.params;
-const { tool } = Astro.props;
-const t = strings(lang);
-const x = t.tools;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const home = `${base}${lang}/`;
-const text = localize(tool.entry, lang);
-const links = linksOf(text.links);
-const html = await renderMarkdown(text.body, 'tools', tool.id, lang);
-const section = tool.tags[0];
-const textLang = text.translated ? undefined : text.lang;
-// The research lines it is tagged with, linking to their pages.
-const lines = linesFor(tool).map((l) => ({ href: `${home}research/lines/${l.id}/`, ...localize(l.entry, lang) }));
+const { to } = Astro.props;
 ---
-<Base
-  lang={lang}
-  nav={section}
-  subnav="tools"
-  path={`tools/${tool.id}/`}
-  title={`${text.title} — ${loc(group.name, lang, defaultLang)}`}
-  description={text.summary}
-  lastModified={null}
-  jsonLd={{
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: text.title,
-    description: text.summary || undefined,
-    url: links[0]?.url,
-    creator: { '@type': 'ResearchOrganization', name: loc(group.name, lang, defaultLang) },
-  }}
->
-  <div slot="hero" class="page-head tool-page-head">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <ol>
-          <li><a href={home}>{t.nav.home}</a></li>
-          <li><span>{t.nav[section]}</span></li>
-          <li><a href={`${home}${section}/tools/`}>{x[section].title}</a></li>
-        </ol>
-      </nav>
-      <p class="news-meta">
-        {tool.tags.map((tag) => <a class="kind kind-news" href={`${home}${tag}/tools/`}>{x[tag].title}</a>)}
-        {lines.map((l) => <a class="kind kind-blog" href={l.href} lang={l.translated ? undefined : l.lang} title={t.research.lines}>{l.title}</a>)}
-      </p>
-      <div class="tool-head">
-        <ToolLogo tool={tool} />
-        <h1 lang={textLang}>{text.title}</h1>
-      </div>
-      {text.summary && <p class="lead" lang={textLang}>{text.summary}</p>}
-      <ToolLinks links={links} />
-    </div>
-  </div>
-
-  {html && <article class="post prose" lang={textLang} set:html={html} />}
-  <RelatedNews kind="tools" id={tool.id} lang={lang} />
-</Base>
+<Redirect to={`${lang}/${to}`} />

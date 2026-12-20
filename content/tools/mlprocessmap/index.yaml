@@ -5,8 +5,6 @@ en:
     - software-process-improvement
   order: 1
   image: logo.svg
-  tags:
-    - research
   summary: An interactive map of the process reference model for Machine Learning applications, to explore its processes and build a lifecycle model tailored to each project.
   body: |
     MLProcessMap is a web tool to explore the process reference model (PRM) for Machine Learning developed in a doctoral thesis at the Universitat de les Illes Balears. Following ISO/IEC 33004 and ISO/IEC/IEEE 24774, the PRM focuses on the technical processes and specifies each one with its purpose, outcomes, activities, inputs and outputs. It keeps the names and structure of ISO/IEC/IEEE 12207, ISO/IEC/IEEE 15288 and ISO/IEC 5338, so they can be used together.

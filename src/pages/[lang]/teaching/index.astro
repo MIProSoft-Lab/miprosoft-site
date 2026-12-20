@@ -2,14 +2,14 @@
 // /<lang>/teaching/ has no page of its own (the menu lists its pages): send
 // visitors to the first one that exists.
 import Redirect from '../../../components/Redirect.astro';
-import { courses, toolsFor, languages } from '../../../lib/data.js';
+import { shownThesisPages, languages } from '../../../lib/data.js';
 
 export function getStaticPaths() {
-  const first = courses.length ? 'courses' : toolsFor('teaching').length ? 'tools' : null;
-  return first ? languages.map((lang) => ({ params: { lang }, props: { first } })) : [];
+  const to = shownThesisPages[0] && `teaching/${shownThesisPages[0].id}/`;
+  return to ? languages.map((lang) => ({ params: { lang }, props: { to } })) : [];
 }
 
 const { lang } = Astro.params;
-const { first } = Astro.props;
+const { to } = Astro.props;
 ---
-<Redirect to={`${lang}/teaching/${first}/`} />
+<Redirect to={`${lang}/${to}`} />

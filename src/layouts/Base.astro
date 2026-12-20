@@ -2,9 +2,10 @@
 // Page shell shared by every page: top bar (institution, languages, theme),
 // masthead with the group name and navigation, and footer.
 //   path:         the page's path after the language, e.g. "team/jane-doe/" ("" for the home page)
-//   nav:          the navigation entry to mark as current: home | news | team | research | teaching
-//   subnav:       the entry of its menu to mark as current (research: lines | publications | theses | tools;
-//                 teaching: courses | tools)
+//   nav:          the navigation entry to mark as current: news | team | research | teaching | transfer | training
+//                 (the home page has none: the group's name, at the left, leads to it)
+//   subnav:       the entry of its menu to mark as current (research: lines | publications | projects;
+//                 teaching: bachelor-theses | master-theses | phd-theses; transfer: consulting | products)
 //   jsonLd:       optional schema.org object
 //   lastModified: shown in the footer
 //   share:        optional, for the preview shown when the page is shared on
@@ -16,7 +17,7 @@
 //                 it then has no canonical address or language versions.
 // Slots: "hero" (full-width band above the content) and the default slot.
 import '../styles/site.css';
-import { languages, group, defaultLang, courses, toolsFor, goatcounter } from '../lib/data.js';
+import { languages, group, defaultLang, projects, tools, consulting, courses, shownThesisPages, goatcounter } from '../lib/data.js';
 import { strings, ui, loc } from '../lib/i18n.js';
 import SocialLinks from '../components/SocialLinks.astro';
 
@@ -37,31 +38,39 @@ const ogLocale = (l) => ({ en: 'en_GB', ca: 'ca_ES', es: 'es_ES' })[l] ?? l;
 const logo = { src: `${base}logo.png`, width: 512, height: 512, alt: groupName };
 const ogImage = { ...(share.image ?? logo), src: new URL((share.image ?? logo).src, Astro.site).href };
 
+// The main menu. Its menus open on hover (and on click or tap, for touch
+// screens and keyboards); each page is only listed when it has content, and a
+// menu only when one of its pages is.
 const links = [
-  { id: 'home', label: t.nav.home, href: home },
   { id: 'news', label: t.nav.news, href: `${home}news/` },
   { id: 'team', label: t.nav.team, href: `${home}team/` },
   {
     id: 'research',
     label: t.nav.research,
-    // A menu: opens on hover (and on click or tap, for touch screens and keyboards).
     items: [
       { id: 'lines', label: t.research.lines, href: `${home}research/lines/` },
       { id: 'publications', label: t.research.publications, href: `${home}research/publications/` },
-      { id: 'theses', label: t.research.theses, href: `${home}research/theses/` },
-      toolsFor('research').length > 0 && { id: 'tools', label: t.tools.title, href: `${home}research/tools/` },
-    ].filter(Boolean),
+      projects.length > 0 && { id: 'projects', label: t.projects.title, href: `${home}research/projects/` },
+    ],
   },
   {
     id: 'teaching',
     label: t.nav.teaching,
-    // Each page only when it has content; the menu only when one of them has.
-    items: [
-      courses.length > 0 && { id: 'courses', label: t.courses.title, href: `${home}teaching/courses/` },
-      toolsFor('teaching').length > 0 && { id: 'tools', label: t.tools.title, href: `${home}teaching/tools/` },
-    ].filter(Boolean),
+    items: shownThesisPages.map((p) => ({ id: p.id, label: t.research.thesisGroups[p.type], href: `${home}teaching/${p.id}/` })),
   },
-].filter((l) => !l.items || l.items.length);
+  {
+    id: 'transfer',
+    label: t.nav.transfer,
+    items: [
+      consulting.length > 0 && { id: 'consulting', label: t.transfer.consulting.title, href: `${home}transfer/consulting/` },
+      tools.length > 0 && { id: 'products', label: t.transfer.products.title, href: `${home}transfer/products/` },
+    ],
+  },
+  courses.length > 0 && { id: 'training', label: t.nav.training, href: `${home}training/` },
+]
+  .filter(Boolean)
+  .map((l) => (l.items ? { ...l, items: l.items.filter(Boolean) } : l))
+  .filter((l) => !l.items || l.items.length);
 ---
 <!doctype html>
 <html lang={lang}>

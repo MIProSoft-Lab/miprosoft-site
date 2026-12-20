@@ -2,13 +2,11 @@ en:
   title: RECORD
   order: 2
   image: logo.svg
-  tags:
-    - research
   summary: A web application for research groups to keep a shared record of their scientific publications and of the journals that interest them, with journal impact metrics synced from Clarivate's Web of Science.
   body: |
     RECORD is a web application to manage academic research groups and their scientific publications. Researchers organise themselves into groups, invite colleagues, mark the journals they are interested in, and keep a shared record of the group's publications, enriched with journal impact metrics synced from Clarivate's Web of Science.
 
-    RECORD started as a [bachelor's thesis (TFG)](../../research/theses/#thesis-record-castillo-benito) by Jesús Castillo Benito, and is now maintained by MIProSoft.
+    RECORD started as a [bachelor's thesis (TFG)](../../../teaching/bachelor-theses/#thesis-record-castillo-benito) by Jesús Castillo Benito, and is now maintained by MIProSoft.
 
     ## What you can do
 
@@ -29,7 +27,7 @@ ca:
   body: |
     RECORD és una aplicació web per gestionar grups de recerca acadèmics i les seves publicacions científiques. Els investigadors s'organitzen en grups, conviden col·legues, marquen les revistes que els interessen i mantenen un registre compartit de les publicacions del grup, enriquit amb les mètriques d'impacte de les revistes sincronitzades de la Web of Science de Clarivate.
 
-    RECORD va néixer com a [treball de fi de grau (TFG)](../../research/theses/#thesis-record-castillo-benito) de Jesús Castillo Benito, i ara és mantinguda per MIProSoft.
+    RECORD va néixer com a [treball de fi de grau (TFG)](../../../teaching/bachelor-theses/#thesis-record-castillo-benito) de Jesús Castillo Benito, i ara és mantinguda per MIProSoft.
 
     ## Què hi podeu fer
 
@@ -50,7 +48,7 @@ es:
   body: |
     RECORD es una aplicación web para gestionar grupos de investigación académicos y sus publicaciones científicas. Los investigadores se organizan en grupos, invitan a colegas, marcan las revistas que les interesan y mantienen un registro compartido de las publicaciones del grupo, enriquecido con las métricas de impacto de las revistas sincronizadas desde la Web of Science de Clarivate.
 
-    RECORD nació como [trabajo de fin de grado (TFG)](../../research/theses/#thesis-record-castillo-benito) de Jesús Castillo Benito, y ahora la mantiene MIProSoft.
+    RECORD nació como [trabajo de fin de grado (TFG)](../../../teaching/bachelor-theses/#thesis-record-castillo-benito) de Jesús Castillo Benito, y ahora la mantiene MIProSoft.
 
     ## Qué puedes hacer
 

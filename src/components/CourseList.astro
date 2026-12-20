@@ -7,10 +7,11 @@
 //         instructors (the others link to their pages), as in author lists
 //   idPrefix: keeps the groups' ids unique if a page has more than one list
 //   flat: one list, without the per-type groups
-import { courseTypes } from '../lib/data.js';
+import { trainingPages } from '../lib/data.js';
 import { strings } from '../lib/i18n.js';
 import { localize } from '../lib/content.js';
-import { coursePageUrl, courseDates } from '../lib/courses.js';
+import { courseDates } from '../lib/courses.js';
+import { courseUrl } from '../lib/paths.js';
 
 const { courses, lang, self, idPrefix = 'courses', flat = false } = Astro.props;
 const t = strings(lang);
@@ -25,8 +26,8 @@ const yearOf = (course) => (course.start ?? course.end)?.year ?? '';
 const withText = (list) => list.map((x) => ({ ...x, text: localize(x.entry, lang) }));
 const groups = flat
   ? [{ type: 'all', items: withText(courses) }]
-  : courseTypes
-      .map((type) => ({ type, items: withText(courses.filter((x) => x.type === type)) }))
+  : trainingPages
+      .map((p) => ({ type: p.id, items: withText(courses.filter((x) => p.types.includes(x.type))) }))
       .filter((g) => g.items.length);
 ---
 <div class="publications courses">
@@ -35,7 +36,7 @@ const groups = flat
       {!flat && (
         <h3>
           <button type="button" class="group-toggle disclosure" aria-expanded="true" aria-controls={`${idPrefix}-${g.type}`}>
-            {c.typeGroups[g.type]} <span class="count">{g.items.length}</span>
+            {t.training[g.type].title} <span class="count">{g.items.length}</span>
           </button>
         </h3>
       )}
@@ -52,7 +53,7 @@ const groups = flat
               {/* Timeline: the year is shown once per run of courses from the same year. */}
               <span class:list={['pub-year', { repeat: i > 0 && yearOf(g.items[i - 1]) === yearOf(x) }]}><span class="year-label">{yearOf(x)}</span></span>
               <div class="pub-body">
-                <div class="pub-title" lang={textLang}><a href={x.hasPage ? coursePageUrl(x, lang) : `${base}${lang}/teaching/courses/#${x.id}`}>{x.text.title}</a></div>
+                <div class="pub-title" lang={textLang}><a href={courseUrl(x, lang)}>{x.text.title}</a></div>
                 {x.text.institution && <div class="pub-meta"><em class="venue">{x.text.institution}</em></div>}
                 {meta && <div class="pub-meta">{meta}</div>}
                 {x.instructors.length > 0 && (

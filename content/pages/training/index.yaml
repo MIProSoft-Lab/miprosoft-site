@@ -1,0 +1,31 @@
+# The Specialised training page (/<lang>/training/): its introduction, shown in
+# a box at the top with the logo, and the title of its list of topics. Edit it
+# in the CMS (Pages › Specialised training). The logo goes next to this file.
+en:
+  title: Specialised training
+  logo: project-management-uib.png
+  logoAlt: Universitat de les Illes Balears · Project Management UIB
+  intro: |
+    At Project Management UIB we offer a set of specialisation courses in different areas related to Project Management.
+
+    All these courses can be adapted to the needs of organisations (in-company training) in number of hours, number of students and schedule.
+
+    These courses are also eligible for funding through the Spanish State Foundation for Training in Employment (FUNDAE).
+ca:
+  title: Formació especialitzada
+  logoAlt: Universitat de les Illes Balears · Project Management UIB
+  intro: |
+    Des de Project Management UIB posam a la vostra disposició un conjunt de cursos d'especialització en diferents àrees relacionades amb la Direcció de Projectes.
+
+    Tots aquests cursos es poden adaptar a les necessitats de les organitzacions (formació in-company) quant al nombre d'hores, el nombre d'alumnes i els horaris.
+
+    A més, aquests cursos són bonificables a través de la Fundació Estatal per a la Formació en l'Ocupació (FUNDAE).
+es:
+  title: Formación especializada
+  logoAlt: Universitat de les Illes Balears · Project Management UIB
+  intro: |
+    Desde Project Management UIB hemos puesto a su disposición un conjunto de cursos de especialización en diferentes áreas relacionadas con la Dirección de Proyectos.
+
+    Todos estos cursos son adaptables a las necesidades de las organizaciones (Formación in-company), en cuanto al número de horas, número de alumnos y horarios.
+
+    Además, estos cursos son bonificables a través de la Fundación Estatal para la Formación en el Empleo (FUNDAE).

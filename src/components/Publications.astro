@@ -11,7 +11,10 @@ import { authorMatcher } from '../lib/authors.js';
 //   idPrefix: keeps the lists' ids unique if a page has more than one list
 //   anchors: give each work its id (pub-…), for links to it; false for a second
 //            list of the same works on a page (e.g. a research line's featured works)
-const { works, lang, members = [], self, post: inPost, flat = false, idPrefix = 'pubs', anchors = true, showCitations, showAbstracts = true, showImpactFactor = true } = Astro.props;
+//   recentSince: a year: in each group, the works from before it (or without a
+//            year) are hidden behind an "Earlier years" button at its end
+const { works, lang, members = [], self, post: inPost, flat = false, idPrefix = 'pubs', anchors = true, showCitations, showAbstracts = true, showImpactFactor = true, recentSince } = Astro.props;
+const isOlder = (year) => recentSince != null && !(year >= recentSince);
 const abstractPrefix = idPrefix === 'pubs' ? 'abstract' : `${idPrefix}-abstract`;
 const t = strings(lang);
 // Members first: an author who matches both is taken as the member.
@@ -65,9 +68,10 @@ const groups = flat
           </button>
         </h3>
       )}
-      <ol class="pubs" id={`${idPrefix}-${g.id}`}>
+      <div id={`${idPrefix}-${g.id}`}>
+      <ol class="pubs" id={`${idPrefix}-${g.id}-list`}>
         {g.items.map((w, i) => (
-          <li class:list={['pub', { selected: w.selected }]} id={anchors ? workAnchor(w) : undefined} data-lines={(w.lines ?? []).join(' ')} data-year={w.date?.year ?? ''}>
+          <li class:list={['pub', { selected: w.selected }]} id={anchors ? workAnchor(w) : undefined} data-lines={(w.lines ?? []).join(' ')} data-year={w.date?.year ?? ''} data-older={isOlder(w.date?.year) ? '' : undefined} data-open-access={w.openAccess ? '' : undefined}>
             {/* Timeline: the year is shown once per run of works from the same year. */}
             <span class:list={['pub-year', { repeat: i > 0 && g.items[i - 1].date?.year === w.date?.year }]}><span class="year-label">{w.date?.year ?? ''}</span></span>
             <div class="pub-body">
@@ -116,7 +120,7 @@ const groups = flat
                   {w.doi && <a href={`https://doi.org/${w.doi}`}>DOI</a>}
                   {w.arxiv && <a href={`https://arxiv.org/abs/${w.arxiv}`}>arXiv</a>}
                   {w.openAccessUrl && <a href={w.openAccessUrl}>PDF</a>}
-                  {newsByWork.get(w).map((p) => <a class="news-link" href={newsUrl(p)} title={p.title}>{t.news.kinds[p.kind]}</a>)}
+                  {newsByWork.get(w).map((p) => <a class="news-link" href={newsUrl(p)} title={p.title}>{t.news.item}</a>)}
                   {hasAbstract(w) && (
                     <button type="button" class="abstract-toggle disclosure" aria-expanded="false" aria-controls={`${abstractPrefix}-${g.id}-${i}`}>{t.abstract}</button>
                   )}
@@ -133,6 +137,12 @@ const groups = flat
           </li>
         ))}
       </ol>
+      {g.items.some((w) => isOlder(w.date?.year)) && (
+        <button type="button" class="older-toggle disclosure" aria-expanded="false" aria-controls={`${idPrefix}-${g.id}-list`}>
+          {t.earlierYears} <span class="count">{g.items.filter((w) => isOlder(w.date?.year)).length}</span>
+        </button>
+      )}
+      </div>
     </div>
   ))}
 </div>
@@ -140,6 +150,9 @@ const groups = flat
 <script>
   import { setupToggles } from '../scripts/disclosure.js';
   import { refreshLists } from '../scripts/lists.js';
+  import { setupOlder } from '../scripts/older.js';
+
+  setupOlder();
 
   for (const btn of document.querySelectorAll('.pub-toggle button')) {
     btn.addEventListener('click', () => {

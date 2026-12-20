@@ -1,0 +1,72 @@
+---
+// One tool's own page: /<lang>/transfer/products/<slug>/, with its full text
+// (pictures, guides…) and links. The Products page lists it as a card.
+import RelatedNews from '../../../../../components/RelatedNews.astro';
+import Base from '../../../../../layouts/Base.astro';
+import ToolLogo from '../../../../../components/ToolLogo.astro';
+import ToolLinks from '../../../../../components/ToolLinks.astro';
+import { tools, linksOf, linesFor, group, languages, defaultLang } from '../../../../../lib/data.js';
+import { strings, loc } from '../../../../../lib/i18n.js';
+import { localize } from '../../../../../lib/content.js';
+import { renderMarkdown } from '../../../../../lib/bundle.js';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) => tools.map((tool) => ({ params: { lang, slug: tool.id }, props: { tool } })));
+}
+
+const { lang } = Astro.params;
+const { tool } = Astro.props;
+const t = strings(lang);
+const products = t.transfer.products;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const home = `${base}${lang}/`;
+const text = localize(tool.entry, lang);
+const links = linksOf(text.links);
+const html = await renderMarkdown(text.body, 'tools', tool.id, lang);
+const textLang = text.translated ? undefined : text.lang;
+// The research lines it is tagged with, linking to their pages.
+const lines = linesFor(tool).map((l) => ({ href: `${home}research/lines/${l.id}/`, ...localize(l.entry, lang) }));
+---
+<Base
+  lang={lang}
+  nav="transfer"
+  subnav="products"
+  path={`transfer/products/${tool.id}/`}
+  title={`${text.title} — ${loc(group.name, lang, defaultLang)}`}
+  description={text.summary}
+  lastModified={null}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: text.title,
+    description: text.summary || undefined,
+    url: links[0]?.url,
+    creator: { '@type': 'ResearchOrganization', name: loc(group.name, lang, defaultLang) },
+  }}
+>
+  <div slot="hero" class="page-head tool-page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={home}>{t.nav.home}</a></li>
+          <li><span>{t.nav.transfer}</span></li>
+          <li><a href={`${home}transfer/products/`}>{products.title}</a></li>
+        </ol>
+      </nav>
+      {lines.length > 0 && (
+        <p class="news-meta">
+          {lines.map((l) => <a class="kind kind-blog" href={l.href} lang={l.translated ? undefined : l.lang} title={t.research.lines}>{l.title}</a>)}
+        </p>
+      )}
+      <div class="tool-head">
+        <ToolLogo tool={tool} />
+        <h1 lang={textLang}>{text.title}</h1>
+      </div>
+      {text.summary && <p class="lead" lang={textLang}>{text.summary}</p>}
+      <ToolLinks links={links} />
+    </div>
+  </div>
+
+  {html && <article class="post prose" lang={textLang} set:html={html} />}
+  <RelatedNews kind="tools" id={tool.id} lang={lang} />
+</Base>

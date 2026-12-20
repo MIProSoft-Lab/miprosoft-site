@@ -1,6 +1,6 @@
 ---
-// A tool as a card: logo, name linking to its own page (src/pages/[lang]/tools/[slug]/),
-// summary, and the same links as that page (ToolLinks). Used on the Tools pages
+// A tool as a card: logo, name linking to its own page (src/pages/[lang]/transfer/products/[slug]/),
+// summary, and the same links as that page (ToolLinks). Used on the Products page
 // and in the "Related" section of news posts. Renders an <li>, for a .card-list.
 //   tool: an entry of `tools` (lib/data.js)
 //   label: optional small label above the name (e.g. "Tool", in a post's Related)
@@ -13,12 +13,12 @@ import ToolLogo from './ToolLogo.astro';
 import ToolLinks from './ToolLinks.astro';
 import { linksOf } from '../lib/data.js';
 import { localize } from '../lib/content.js';
+import { toolUrl } from '../lib/paths.js';
 
 const { tool, lang, label, level = 2, anchor = true, compact = false } = Astro.props;
 const Heading = `h${[2, 3, 4].includes(level) ? level : 2}`;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const text = localize(tool.entry, lang);
-const href = `${base}${lang}/tools/${tool.id}/`;
+const href = toolUrl(tool, lang);
 // Links per language (their texts are translated), or the default language's.
 const links = linksOf(text.links);
 ---

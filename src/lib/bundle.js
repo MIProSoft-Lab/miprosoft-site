@@ -1,9 +1,9 @@
-// Images kept next to an entry, in content/<dir>/<slug>/ (news posts, tools),
+// Images kept next to an entry, in content/<dir>/<slug>/ (news posts, tools, pages),
 // so they can be resized and converted at build time.
 import { getImage } from 'astro:assets';
 import { markdown } from './markdown.js';
 
-const images = import.meta.glob('/content/{news,tools}/*/*.{png,jpg,jpeg,webp,gif,avif,svg,PNG,JPG,JPEG,WEBP}', {
+const images = import.meta.glob('/content/{news,tools,pages}/*/*.{png,jpg,jpeg,webp,gif,avif,svg,PNG,JPG,JPEG,WEBP}', {
   eager: true,
   import: 'default',
 });

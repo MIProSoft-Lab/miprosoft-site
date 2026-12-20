@@ -1,7 +1,13 @@
 en:
   title: A process reference model for Machine Learning, now in Future Generation Computer Systems and explorable online
   date: 2026-11-23
-  kind: news
+  categories:
+    - research
+    - transfer
+  tags:
+    - Machine learning
+    - MLProcessMap
+    - ISO/IEC standards
   authors:
     - antonio-crespi
   image: process-map.png
@@ -25,7 +31,7 @@ en:
 
     ## Explore it with MLProcessMap
 
-    The model can be explored online with [MLProcessMap](../../tools/mlprocessmap/), a free web tool in English, Catalan and Spanish. It shows the process map and each process, follows the work products from one process to another, and helps build a lifecycle model tailored to a project.
+    The model can be explored online with [MLProcessMap](../../transfer/products/mlprocessmap/), a free web tool in English, Catalan and Spanish. It shows the process map and each process, follows the work products from one process to another, and helps build a lifecycle model tailored to a project.
 
     ## How to cite
 
@@ -50,7 +56,7 @@ ca:
 
     ## Exploreu-lo amb MLProcessMap
 
-    El model es pot explorar en línia amb [MLProcessMap](../../tools/mlprocessmap/), una eina web gratuïta en anglès, català i castellà. Mostra el mapa de processos i cada procés, segueix els productes de treball d'un procés a l'altre i ajuda a construir un model de cicle de vida adaptat a un projecte.
+    El model es pot explorar en línia amb [MLProcessMap](../../transfer/products/mlprocessmap/), una eina web gratuïta en anglès, català i castellà. Mostra el mapa de processos i cada procés, segueix els productes de treball d'un procés a l'altre i ajuda a construir un model de cicle de vida adaptat a un projecte.
 
     ## Com citar-lo
 
@@ -75,7 +81,7 @@ es:
 
     ## Explóralo con MLProcessMap
 
-    El modelo se puede explorar en línea con [MLProcessMap](../../tools/mlprocessmap/), una herramienta web gratuita en inglés, catalán y castellano. Muestra el mapa de procesos y cada proceso, sigue los productos de trabajo de un proceso a otro y ayuda a construir un modelo de ciclo de vida adaptado a un proyecto.
+    El modelo se puede explorar en línea con [MLProcessMap](../../transfer/products/mlprocessmap/), una herramienta web gratuita en inglés, catalán y castellano. Muestra el mapa de procesos y cada proceso, sigue los productos de trabajo de un proceso a otro y ayuda a construir un modelo de ciclo de vida adaptado a un proyecto.
 
     ## Cómo citarlo
 

@@ -1,6 +1,8 @@
 ---
-// The group's publications: every member's works, each paper once, with a
-// filter by research line (?line=<slug> picks one).
+// The group's publications: every member's works, each paper once, with
+// filters by year (a from–to range: ?from=<year>&to=<year>), by open access
+// (?oa=1) and by research line (?line=<slug>). They add up: a work shows if it
+// matches all of them; works without a year only show with every year.
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
 import Publications from '../../../../components/Publications.astro';
@@ -17,10 +19,33 @@ const t = strings(lang);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const features = config.features ?? {};
 const name = loc(group.name, lang, defaultLang);
+// The years with works, newest first, and how many works are open access.
+const years = [...new Set(group.works.map((w) => w.date?.year).filter(Boolean))].sort((a, b) => b - a);
+const openCount = group.works.filter((w) => w.openAccess).length;
+const r = t.research;
 ---
 <Base lang={lang} nav="research" subnav="publications" path="research/publications/" description={t.descriptions.publications} title={`${t.research.publications} — ${name}`} lastModified={group.lastModified}>
   <PageHead slot="hero" title={t.research.publications} crumbs={[{ label: t.nav.home, href: `${base}${lang}/` }, { label: t.nav.research }]} />
+  {years.length > 1 && (
+    <div class="pill-filter year-filter" role="group" aria-labelledby="year-filter-label">
+      <span class="pill-filter-label" id="year-filter-label">{r.filterByYear}</span>
+      <label class="year-select">{r.yearFrom}
+        <select name="from">{[...years].reverse().map((y, i) => <option value={y} selected={i === 0}>{y}</option>)}</select>
+      </label>
+      <label class="year-select">{r.yearTo}
+        <select name="to">{years.map((y, i) => <option value={y} selected={i === 0}>{y}</option>)}</select>
+      </label>
+    </div>
+  )}
+  {openCount > 0 && (
+    <div class="pill-filter oa-filter" role="group" aria-labelledby="oa-filter-label">
+      <span class="pill-filter-label" id="oa-filter-label">{r.filterByOpenAccess}</span>
+      <button type="button" data-oa="all" aria-pressed="true">{r.allPublications} <span class="pill-filter-count">{group.works.length}</span></button>
+      <button type="button" data-oa="open" aria-pressed="false">{t.openAccess} <span class="pill-filter-count">{openCount}</span></button>
+    </div>
+  )}
   <LineFilter items={group.works} lang={lang} />
+  <p class="empty filters-empty" hidden>{r.noMatches}</p>
   <Publications
     works={group.works}
     lang={lang}
@@ -30,3 +55,59 @@ const name = loc(group.name, lang, defaultLang);
     showImpactFactor={features.impactFactor !== false}
   />
 </Base>
+
+<script>
+  import { refreshLists } from '../../../../scripts/lists.js';
+
+  // Year range and open access: each marks the works it leaves out
+  // (data-out-year, data-out-oa), and keeps its choice in the address.
+  const works = () => document.querySelectorAll('.publications .pub');
+  const params = new URLSearchParams(location.search);
+  const setParam = (name, value) => {
+    const url = new URL(location.href);
+    if (value == null) url.searchParams.delete(name);
+    else url.searchParams.set(name, value);
+    history.replaceState(history.state, '', url);
+  };
+
+  const yearFilter = document.querySelector('.year-filter');
+  if (yearFilter) {
+    const from = yearFilter.querySelector('[name="from"]');
+    const to = yearFilter.querySelector('[name="to"]');
+    const first = from.options[0].value;
+    const last = to.options[0].value;
+    const apply = () => {
+      // A range given backwards is read the right way round.
+      const [lo, hi] = [Number(from.value), Number(to.value)].sort((a, b) => a - b);
+      const all = String(lo) === first && String(hi) === last;
+      for (const li of works()) {
+        const year = Number(li.dataset.year);
+        li.toggleAttribute('data-out-year', !all && !(year >= lo && year <= hi));
+      }
+      setParam('from', all ? null : lo);
+      setParam('to', all ? null : hi);
+      refreshLists();
+    };
+    from.addEventListener('change', apply);
+    to.addEventListener('change', apply);
+    const pick = (select, value) => {
+      if (value && [...select.options].some((o) => o.value === value)) select.value = value;
+    };
+    pick(from, params.get('from'));
+    pick(to, params.get('to'));
+    if (params.has('from') || params.has('to')) apply();
+  }
+
+  const oaFilter = document.querySelector('.oa-filter');
+  if (oaFilter) {
+    const buttons = [...oaFilter.querySelectorAll('button')];
+    const apply = (value) => {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.oa === value));
+      for (const li of works()) li.toggleAttribute('data-out-oa', value === 'open' && !li.hasAttribute('data-open-access'));
+      setParam('oa', value === 'open' ? '1' : null);
+      refreshLists();
+    };
+    for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.oa));
+    if (params.get('oa') === '1') apply('open');
+  }
+</script>
