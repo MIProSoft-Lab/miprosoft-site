@@ -58,7 +58,7 @@
     "tldr": "The main results of this initiative have been the definition of a standardized set of processes and procedures and the development of a Process Asset Library to support project management good practices within the participant organizations.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 48,
+    "citations": 49,
     "citationsByYear": {
       "2014": 2,
       "2015": 1,
@@ -68,7 +68,7 @@
       "2019": 8,
       "2020": 4,
       "2021": 6,
-      "2022": 1,
+      "2022": 2,
       "2023": 2,
       "2024": 3,
       "2025": 5,
@@ -129,16 +129,16 @@
     "tldr": "This paper presents an ISO 31000‐based Integrated Risk Management Process Assessment Model (PAM) for IT organizations enabling to integrate on an easy way several ISO process‐oriented standards which are often targeted by IT organizations.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 54,
+    "citations": 58,
     "citationsByYear": {
       "2019": 1,
       "2020": 4,
       "2021": 8,
-      "2022": 6,
+      "2022": 7,
       "2023": 13,
       "2024": 4,
-      "2025": 12,
-      "2026": 6
+      "2025": 13,
+      "2026": 8
     }
   },
   "doi:10.1002/smr.1986": {
@@ -204,10 +204,10 @@
       "status": "hybrid",
       "license": "cc-by-nc-nd"
     },
-    "citations": 14,
+    "citations": 15,
     "citationsByYear": {
       "2025": 2,
-      "2026": 12
+      "2026": 13
     }
   },
   "doi:10.1002/smr.501": {
@@ -236,9 +236,8 @@
     "citations": 15,
     "citationsByYear": {
       "2014": 8,
-      "2015": 1,
+      "2015": 2,
       "2016": 1,
-      "2017": 1,
       "2022": 1,
       "2023": 1
     },
@@ -321,9 +320,9 @@
       "status": "green",
       "license": null
     },
-    "citations": 14,
+    "citations": 15,
     "citationsByYear": {
-      "2023": 1,
+      "2023": 2,
       "2024": 4,
       "2025": 6,
       "2026": 3
@@ -436,7 +435,7 @@
     "tldr": "Different games for improving agile software development processes are presented and they can be applied during the retrospective meetings and they are grouped in five sections: data gathering, ongoing activities, timeline, and team cohesion and risk management.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 19,
+    "citations": 20,
     "citationsByYear": {
       "2016": 2,
       "2017": 3,
@@ -446,7 +445,7 @@
       "2021": 4,
       "2022": 1,
       "2023": 1,
-      "2024": 1
+      "2024": 2
     }
   },
   "doi:10.1007/978-3-319-38980-6_19": {
@@ -470,9 +469,10 @@
     "tldr": "This paper is investigating how risk management could be integrated from several ISO standards that are relevant for IT settings: quality management, project management, IT service management and information security management.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 4,
+    "citations": 5,
     "citationsByYear": {
       "2017": 3,
+      "2022": 1,
       "2024": 1
     }
   },
@@ -515,7 +515,7 @@
       "status": "green",
       "license": "cc-by-nc-sa"
     },
-    "citations": 44,
+    "citations": 45,
     "citationsByYear": {
       "2016": 1,
       "2017": 4,
@@ -525,7 +525,7 @@
       "2021": 4,
       "2022": 12,
       "2023": 2,
-      "2024": 5,
+      "2024": 6,
       "2025": 3
     }
   },
@@ -635,7 +635,7 @@
     "tldr": "InnoBox, a game toolbox for process improvement and innovation in agile teams is presented and authors selected 12 collaborative games to be used in team meetings.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 14,
+    "citations": 16,
     "citationsByYear": {
       "2017": 1,
       "2018": 5,
@@ -643,7 +643,7 @@
       "2021": 1,
       "2022": 1,
       "2023": 2,
-      "2024": 1,
+      "2024": 3,
       "2025": 1
     }
   },
@@ -724,9 +724,10 @@
     "tldr": "The Integrated Risk Management Process Model for IT settings in an ISO multi-standards context is developed with a Design Science research method to be the foundations for new process models.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 3,
+    "citations": 4,
     "citationsByYear": {
-      "2018": 3
+      "2018": 3,
+      "2022": 1
     }
   },
   "doi:10.1007/978-3-319-67383-7_3": {
@@ -896,11 +897,11 @@
     "metadataFetched": "2026-12-07",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 17,
+    "citations": 19,
     "citationsByYear": {
       "2015": 1,
-      "2017": 2,
-      "2018": 4,
+      "2017": 3,
+      "2018": 5,
       "2019": 1,
       "2022": 3,
       "2023": 1,
@@ -1016,14 +1017,14 @@
     "tldr": "This study evaluates the IT service quality measurement framework that supports the provider-driven IT service improvement in the simple, complicated and complex contexts and contextualizes the IT Service Quality Measurement Framework that supports this framework.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 36,
+    "citations": 37,
     "citationsByYear": {
       "2014": 5,
       "2015": 9,
       "2016": 2,
       "2017": 2,
       "2018": 6,
-      "2019": 2,
+      "2019": 3,
       "2020": 1,
       "2021": 1,
       "2022": 3,
@@ -1053,12 +1054,12 @@
     "tldr": "The ISO/IEC 15504 Security Extension details the changes that software companies should make in the software lifecycle processes for the successful implementation of the related security controls.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 49,
+    "citations": 51,
     "citationsByYear": {
       "2015": 1,
-      "2016": 4,
+      "2016": 5,
       "2017": 3,
-      "2018": 4,
+      "2018": 5,
       "2019": 4,
       "2020": 10,
       "2021": 3,
@@ -1089,7 +1090,7 @@
     "tldr": "A new Integrated Management System (IMS) is proposed which widens the scope of the ISO 9001 QMS with the specific IT service management requirements of ISO/IEC 20000-1, and presents a guide to support organizations in implementing this IMS.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 59,
+    "citations": 61,
     "citationsByYear": {
       "2014": 1,
       "2015": 4,
@@ -1099,10 +1100,11 @@
       "2019": 4,
       "2020": 10,
       "2021": 6,
+      "2022": 1,
       "2023": 6,
       "2024": 2,
       "2025": 2,
-      "2026": 3
+      "2026": 4
     }
   },
   "doi:10.1016/j.csi.2016.11.010": {
@@ -1126,20 +1128,20 @@
     "tldr": "This paper analyses risk management activities throughout various selected ISO standards in order to provide the basis to improve, coordinate and interoperaterisk management activities in IT settings for various purposes related to quality management, project management, IT service management and information security management.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 154,
+    "citations": 162,
     "citationsByYear": {
       "2013": 1,
       "2015": 1,
       "2017": 20,
-      "2018": 13,
+      "2018": 14,
       "2019": 20,
-      "2020": 22,
-      "2021": 18,
-      "2022": 13,
-      "2023": 17,
+      "2020": 23,
+      "2021": 20,
+      "2022": 15,
+      "2023": 18,
       "2024": 12,
       "2025": 8,
-      "2026": 9
+      "2026": 10
     }
   },
   "doi:10.1016/j.csi.2018.04.010": {
@@ -1254,7 +1256,7 @@
     ],
     "abstract": "Process standards have long provided a foundation for software engineering, but equivalent guidance for machine learning projects remains limited. Existing frameworks, such as ISO/IEC 5338, outline artificial intelligence lifecycle processes at a high level but lack the detail needed to guide engineering teams in practice. This paper proposes a Process Reference Model for machine learning and artificial intelligence systems that extends existing standards by providing detailed descriptions of the technical processes that define their lifecycle. The process model was developed through a structured methodology aligned with ISO/IEC 33004 and ISO/IEC 24774 and designed following the principles of Design Science Research. It focuses exclusively on technical processes, specifying their purposes, outcomes, inputs, outputs, and base practices in a consistent format. The resulting process reference model provides a standard-aligned foundation for defining, comparing, and assessing machine learning development processes, and supports future efforts in lifecycle standardization and process capability assessment.",
     "abstractSource": "OpenAlex",
-    "openAccessUrl": "https://doi.org/10.1016/j.future.2026.108873",
+    "openAccessUrl": "https://www.sciencedirect.com/science/article/pii/S0167739X26005078/pdf",
     "openAccess": {
       "status": "hybrid",
       "license": "cc-by-nc-nd"
@@ -1289,7 +1291,7 @@
     "tldr": "It is still necessary to define a method with the necessary guidelines to implement both software development processes and ITSM processes reducing the amount of effort, especially because some processes of both categories are overlapped.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 141,
+    "citations": 142,
     "citationsByYear": {
       "2012": 7,
       "2013": 8,
@@ -1300,7 +1302,7 @@
       "2018": 13,
       "2019": 10,
       "2020": 5,
-      "2021": 9,
+      "2021": 10,
       "2022": 7,
       "2023": 10,
       "2024": 6,
@@ -1461,7 +1463,7 @@
       "status": "gold",
       "license": "cc-by"
     },
-    "citations": 59,
+    "citations": 60,
     "citationsByYear": {
       "2020": 7,
       "2021": 6,
@@ -1469,7 +1471,7 @@
       "2023": 10,
       "2024": 10,
       "2025": 12,
-      "2026": 6
+      "2026": 7
     }
   },
   "doi:10.1109/cisti.2014.6876972": {
@@ -1722,10 +1724,10 @@
       "status": "hybrid",
       "license": "cc-by-nc-nd"
     },
-    "citations": 10,
+    "citations": 12,
     "citationsByYear": {
       "2025": 2,
-      "2026": 8
+      "2026": 10
     },
     "date": {
       "year": 2025,
@@ -1886,9 +1888,9 @@
       "status": "gold",
       "license": "cc-by-nc-nd"
     },
-    "citations": 29,
+    "citations": 30,
     "citationsByYear": {
-      "2016": 1,
+      "2016": 2,
       "2017": 1,
       "2018": 3,
       "2019": 3,
