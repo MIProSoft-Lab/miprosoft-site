@@ -39,7 +39,8 @@ const ogLocale = (l) => ({ en: 'en_GB', ca: 'ca_ES', es: 'es_ES' })[l] ?? l;
 const logo = { src: `${base}logo.png`, width: 512, height: 512, alt: groupName };
 const ogImage = { ...(share.image ?? logo), src: new URL((share.image ?? logo).src, Astro.site).href };
 
-// The group's logo with its full name, in the header and footer (public/logos/):
+// The group's logo with its full name, in the header (public/logos/; the footer
+// has the one with the UIB's logo, in white):
 // "natural" on light backgrounds, "negatiu" (white, transparent) on dark ones.
 const wordmark = (version) => `${base}logos/miprosoft-${version}.svg`;
 const wordmarkAlt = fullName ? `${groupName}: ${fullName}` : groupName;
@@ -179,7 +180,7 @@ const links = [
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <p class="footer-name"><img src={wordmark('negatiu')} width="964" height="291" alt={wordmarkAlt} loading="lazy" /></p>
+          <p class="footer-name"><img src={`${base}logos/uib-miprosoft-regular-negatiu.svg`} width="1564" height="291" alt={[institution?.name && L(institution.name), wordmarkAlt].filter(Boolean).join(' · ')} loading="lazy" /></p>
           <p>{t.researchGroup}{institution?.name && <> · <a href={institution.url}>{L(institution.name)}</a></>}</p>
           <SocialLinks lang={lang} class="footer-social" />
         </div>

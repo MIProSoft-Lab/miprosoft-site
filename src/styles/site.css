@@ -838,8 +838,9 @@ h2 .count, h3 .count {
 .site-footer a { color: #fff; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; padding-top: 2.25rem; padding-bottom: 2.25rem; }
 .footer-inner p { margin: 0; }
-/* The logo, in white; negative margins offset the clear margin in its file. */
-.footer-name img { display: block; width: auto; height: 4.5rem; margin: -0.6rem 0 0 calc(4.5rem / -7.3); }
+/* The UIB's logo with the group's, in white. Its file has a clear margin all
+   round (1/39.2 of its width), offset by the negative ones. */
+.footer-name img { --logo-w: min(29rem, 100vw - 2rem); display: block; width: var(--logo-w); max-width: none; height: auto; margin: -0.6rem 0 0 calc(var(--logo-w) / -39.2); }
 .footer-social { display: flex; gap: 0.5rem; list-style: none; margin: 0.9rem 0 0; padding: 0; }
 .footer-social a {
   display: grid; place-items: center; width: 2.1rem; height: 2.1rem;
@@ -880,6 +881,12 @@ h2 .count, h3 .count {
   .main-nav .menu a { padding: 0.7rem 0.75rem; white-space: normal; }
 }
 
+/* The footer's credits no longer fit next to the logo: below it, at the left. */
+@media (max-width: 1000px) {
+  .footer-inner { flex-direction: column; }
+  .footer-meta { text-align: left; }
+}
+
 @media (max-width: 760px) {
   .hero-inner { padding-top: 2.75rem; padding-bottom: 2.5rem; }
   .page { padding-top: 1.75rem; padding-bottom: 3rem; }
@@ -888,7 +895,6 @@ h2 .count, h3 .count {
   .profile { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .profile .avatar { --size: 84px !important; width: var(--size); height: var(--size); }
   .eyebrow { font-size: 0.72rem; letter-spacing: 0.08em; line-height: 1.5; }
-  .footer-meta { text-align: left; }
 }
 @media (max-width: 600px) {
   .container { padding-left: 1rem; padding-right: 1rem; }
