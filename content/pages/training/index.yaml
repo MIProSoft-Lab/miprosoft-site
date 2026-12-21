@@ -1,9 +1,11 @@
 # The Specialised training page (/<lang>/training/): its introduction, shown in
 # a box at the top with the logo, and the title of its list of topics. Edit it
-# in the CMS (Pages › Specialised training). The logo goes next to this file.
+# in the CMS (Pages › Specialised training). The logos (logoDark: the one for the
+# dark theme, optional) go next to this file.
 en:
   title: Specialised training
-  logo: project-management-uib.png
+  logo: project-management-uib-natural.svg
+  logoDark: project-management-uib-negatiu.svg
   logoAlt: Universitat de les Illes Balears · Project Management UIB
   intro: |
     At Project Management UIB we offer a set of specialisation courses in different areas related to Project Management.

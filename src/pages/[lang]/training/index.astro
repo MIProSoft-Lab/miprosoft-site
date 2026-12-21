@@ -31,6 +31,8 @@ const page = localize(trainingPage.entry, lang);
 const title = t.nav.training;
 const intro = markdown(page.intro, lang);
 const logo = imageOf('pages', 'training', trainingPage.logo);
+// Shown instead of it on the dark theme; without one, the logo goes on a white box.
+const logoDark = imageOf('pages', 'training', trainingPage.logoDark);
 
 // Each course's texts in this language (or the default one where missing), the
 // facts shown next to it, and where "More information" leads (its own page, if
@@ -61,7 +63,8 @@ const topics = list.filter((course) => course.type === 'in-house').sort((a, b) =
 
   {(intro || logo) && (
     <section class="training-intro">
-      {logo && <Image class="training-logo" src={logo} alt={page.logoAlt ?? ''} width={704} />}
+      {logo && <Image class:list={['training-logo', logoDark ? 'logo-light' : 'training-logo-boxed']} src={logo} alt={page.logoAlt ?? ''} width={704} />}
+      {logo && logoDark && <Image class="training-logo logo-dark" src={logoDark} alt={page.logoAlt ?? ''} width={704} />}
       {intro && <div class="prose" lang={page.translated ? undefined : page.lang} set:html={intro} />}
     </section>
   )}

@@ -427,7 +427,8 @@ const pages = {
       public_folder: '',
       fields: [
         { name: 'title', label: 'Title', widget: 'string', i18n: true, hint: 'Only for the editor: the page’s title is the menu entry’s.' },
-        { name: 'logo', label: 'Logo', widget: 'image', required: false, hint: 'The logo of Project Management UIB, shown at the top of the page.' },
+        { name: 'logo', label: 'Logo', widget: 'image', required: false, hint: 'The logo of Project Management UIB, shown at the top of the page. Best as an SVG with a transparent background.' },
+        { name: 'logoDark', label: 'Logo for the dark theme', widget: 'image', required: false, hint: 'The same logo in white, with a transparent background. Without it, the logo is shown on a white box.' },
         { name: 'logoAlt', label: 'Logo description', widget: 'string', i18n: true, required: false, hint: 'For people who cannot see it, e.g. “Project Management UIB”.' },
         { name: 'intro', label: 'Introduction', widget: 'markdown', i18n: true, required: false, hint: 'Shown in a box at the top of the page, next to the logo.' },
       ],

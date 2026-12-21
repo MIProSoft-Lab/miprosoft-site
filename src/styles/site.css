@@ -156,12 +156,13 @@ a:hover { text-decoration: underline; }
 /* The logo's file has a clear margin all round (1/7.3 of its height): the
    negative margin lines its circle up with the page's left edge. */
 .brand-logo { display: block; width: auto; height: var(--logo-h); margin-left: calc(var(--logo-h) / -7.3); }
-/* Blue and black on the light theme, white on the dark one. */
-:root .brand-logo-dark, :root[data-theme='dark'] .brand-logo-light { display: none; }
-:root[data-theme='dark'] .brand-logo-dark { display: block; }
+/* Logos with a version per theme (header, Specialised training): in colour on
+   the light theme, white on the dark one. */
+:root .logo-dark, :root[data-theme='dark'] .logo-light { display: none; }
+:root[data-theme='dark'] .logo-dark { display: block; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .brand-logo-light { display: none; }
-  :root:not([data-theme='light']) .brand-logo-dark { display: block; }
+  :root:not([data-theme='light']) .logo-light { display: none; }
+  :root:not([data-theme='light']) .logo-dark { display: block; }
 }
 .main-nav ul { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
 .main-nav a {
@@ -769,8 +770,11 @@ h2 .count, h3 .count {
 }
 .training-intro .prose > :first-child { margin-top: 0; }
 .training-intro .prose > :last-child { margin-bottom: 0; }
-/* The logo is wide, with black lettering on a transparent background: on white, so it reads in dark mode too. */
-.training-logo { width: 100%; max-width: 22rem; height: auto; padding: 0.6rem 0.9rem; border-radius: 8px; background: #fff; }
+/* The logo's file has a clear margin all round: the negative ones line it up
+   with the text. */
+.training-logo { width: 100%; max-width: 22rem; height: auto; margin: -0.6rem 0 -0.6rem -0.93rem; }
+/* Without a version for the dark theme: on white, so it reads there too. */
+.training-logo-boxed { margin: 0; padding: 0.6rem 0.9rem; border-radius: 8px; background: #fff; }
 @media (max-width: 760px) { .training-intro { gap: 1rem; padding: 1.2rem; } }
 .training-topics-lead { margin: 0 0 1rem; color: var(--muted); }
 .topic-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }

@@ -557,6 +557,7 @@ const trainingPageData = readYaml('content/pages/training/index.yaml');
 export const trainingPage = {
   entry: { slug: 'training', path: 'content/pages/training/index.yaml', data: trainingPageData, base: trainingPageData[defaultLang] ?? {} },
   logo: trainingPageData[defaultLang]?.logo || '',
+  logoDark: trainingPageData[defaultLang]?.logoDark || '', // for the dark theme, optional
 };
 
 // Specialised consulting services the group offers (content/consulting/<slug>.yaml),
