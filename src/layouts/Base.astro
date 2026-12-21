@@ -1,5 +1,5 @@
 ---
-// Page shell shared by every page: top bar (institution, languages, theme),
+// Page shell shared by every page: top bar (languages, theme),
 // masthead with the group name and navigation, and footer.
 //   path:         the page's path after the language, e.g. "team/jane-doe/" ("" for the home page)
 //   nav:          the navigation entry to mark as current: news | team | research | teaching | transfer | training
@@ -126,13 +126,10 @@ const links = [
     <header class="site-header">
       <div class="topbar">
         <div class="container topbar-inner">
-          {institution?.name
-            ? <a class="institution" href={institution.url}>{L(institution.name)}</a>
-            : <span></span>}
           <div class="topbar-tools">
             <ul class="langs" aria-label="Language">
               {languages.map((l) => (
-                <li><a href={href(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={ui[l]?.langName}><span class="lang-full">{ui[l]?.langName ?? l}</span><span class="lang-code" aria-hidden="true">{l.toUpperCase()}</span></a></li>
+                <li><a href={href(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{ui[l]?.langName ?? l}</a></li>
               ))}
             </ul>
             <button type="button" class="theme-toggle" data-label-dark={t.themeDark} data-label-light={t.themeLight} aria-label={t.themeDark} title={t.themeDark}>

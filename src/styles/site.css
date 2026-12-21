@@ -122,19 +122,17 @@ a:hover { text-decoration: underline; }
 
 /* ---------- Header ---------- */
 
-/* Thin top bar: institution on the left; languages and theme on the right. */
+/* Thin top bar: languages and theme, on the right. */
 /* The whole header is sticky, pulled up by the topbar's height: the topbar
    scrolls away and the masthead (brand + navigation) stays pinned. The masthead
    alone can't be sticky, since sticky never leaves its parent (.site-header). */
 .site-header { --topbar-h: 2.25rem; position: sticky; top: calc(-1 * var(--topbar-h)); z-index: 5; }
 .topbar { background: var(--tint); font: 0.8rem/1 var(--sans); }
-.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; height: var(--topbar-h); }
-.institution { color: var(--fg); font-weight: 700; letter-spacing: 0.01em; }
+.topbar-inner { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; height: var(--topbar-h); }
 .topbar-tools { display: flex; align-items: center; gap: 1.1rem; }
 .langs { display: flex; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
 .langs a { color: var(--muted); }
 .langs a[aria-current] { color: var(--accent); font-weight: 700; }
-.lang-code { display: none; }
 .theme-toggle {
   display: inline-flex; align-items: center; padding: 0.2rem; border: 0; border-radius: 4px;
   background: none; color: var(--muted); cursor: pointer;
@@ -917,9 +915,6 @@ h2 .count, h3 .count {
 }
 @media (max-width: 600px) {
   .container { padding-left: 1rem; padding-right: 1rem; }
-  .institution { font-size: 0.75rem; }
-  .lang-full { display: none; }
-  .lang-code { display: inline; }
   .entry, .pairs { grid-template-columns: 1fr; gap: 0; }
   .pairs dd { margin-bottom: 0.4rem; }
   .block-head { flex-direction: column; gap: 0.25rem; }
