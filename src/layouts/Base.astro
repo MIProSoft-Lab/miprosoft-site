@@ -34,7 +34,8 @@ const institution = group.institution;
 // Open Graph (LinkedIn, WhatsApp, Teams…) and Twitter cards.
 const canonical = new URL(href(lang), Astro.site).href;
 const ogLocale = (l) => ({ en: 'en_GB', ca: 'ca_ES', es: 'es_ES' })[l] ?? l;
-// Without an image of its own, the group's logo (public/logo.png, also the favicon).
+// Without an image of its own, the group's symbol (public/logo.png, on white; also the
+// home screen icon, and the tab icon of browsers without SVG icons).
 const logo = { src: `${base}logo.png`, width: 512, height: 512, alt: groupName };
 const ogImage = { ...(share.image ?? logo), src: new URL((share.image ?? logo).src, Astro.site).href };
 
@@ -95,7 +96,8 @@ const links = [
     {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    <link rel="icon" type="image/png" href={`${base}logo.png`} />
+    <link rel="icon" type="image/png" sizes="512x512" href={`${base}logo.png`} />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={`${base}logos/miprosoft-simbol.svg`} />
     <link rel="apple-touch-icon" href={`${base}logo.png`} />
     {!noindex && <link rel="canonical" href={canonical} />}
     <meta property="og:site_name" content={groupName} />
