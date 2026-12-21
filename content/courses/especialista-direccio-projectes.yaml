@@ -8,6 +8,7 @@ en:
   instructors:
     - antonia-mas
     - antoni-mesquida
+  edition: 15
   start: 2026-10
   end: 2027-04
   schedule: Wednesdays and Fridays, 18:00–21:00, and one Saturday a month, 9:30–13:30
@@ -15,6 +16,13 @@ en:
   ects: 30
   hours: 147
   institution: Universitat de les Illes Balears
+  editions:
+    - start: 2025-10
+      end: 2026-04
+      organisation: Sample edition
+      number: 14
+      format: in-person
+      ects: 30
   body: |
     ## Overview
 

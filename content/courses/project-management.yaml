@@ -17,6 +17,12 @@ en:
   ects: 5
   hours: 40
   institution: Universitat de les Illes Balears
+  editions:
+    - start: 2024-11
+      end: 2024-12
+      organisation: Sample edition
+      format: in-person
+      ects: 5
   url: https://fueib.org/ca/microcredencials/811/formacion/curso/1668/microcredencial-universitaria-en-direccio-de-projectes-5-ects
 ca:
   title: Microcredencial Universitària en Direcció de Projectes

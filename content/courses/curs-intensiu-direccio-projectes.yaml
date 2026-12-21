@@ -12,6 +12,12 @@ en:
     - José María Gilabert Flor
   hours: 36
   institution: Universitat de les Illes Balears
+  editions:
+    - start: 2025-02
+      end: 2025-03
+      organisation: Sample Organisation
+      format: in-person
+      hours: 36
   onDemand: true
   body: |
     ## Overview

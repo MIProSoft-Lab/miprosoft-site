@@ -9,6 +9,12 @@ en:
     - antonia-mas
   hours: 4
   institution: Universitat de les Illes Balears
+  editions:
+    - start: 2025-06
+      end: 2025-06
+      organisation: Sample Organisation
+      format: in-person
+      hours: 4
   onDemand: true
   body: |
     ## Overview

@@ -742,6 +742,16 @@ h2 .count, h3 .count {
   .course-page { grid-template-columns: 1fr; gap: 1.5rem; }
   .course-aside { position: static; order: -1; }
 }
+/* A course's previous editions: on its page, or in its card's side panel. */
+.course-editions { margin: 0.75rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.course-editions li { padding: 0.75rem 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; }
+.course-editions p { margin: 0; color: var(--muted); }
+.course-editions .edition-title { color: var(--fg); font-weight: 700; }
+.previous-editions { margin-top: 2.5rem; }
+.previous-editions .course-editions { margin-top: 0; border-top: 0; }
+.card-editions h4 { margin: 0; color: var(--muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.card-editions .course-editions { margin-top: 0.1rem; border: 0; }
+.card-editions li { padding: 0; border: 0; }
 .course-facts { display: grid; gap: 0.75rem; margin: 0; }
 .course-facts dt { color: var(--muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
 .course-facts dd { margin: 0.1rem 0 0; font-size: 0.95rem; }

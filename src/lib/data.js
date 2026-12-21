@@ -434,12 +434,29 @@ function topicOf(b, entry) {
   return id || null;
 }
 const monthsOf = (d) => (d ? d.year * 12 + (d.month ?? 1) : -Infinity);
+// A course's previous editions (its `editions`), newest first. The course's own
+// fields are those of its latest edition, whose number is `edition`.
+const editionsOf = (b) => [].concat(b.editions ?? []).filter(Boolean).map((e) => ({
+  number: e.number,
+  start: parseLooseDate(e.start),
+  end: parseLooseDate(e.end),
+  format: e.format,
+  ects: e.ects,
+  hours: e.hours,
+  organisation: e.organisation,
+  url: e.url,
+  instructors: peopleOf(e.instructors, e.guestInstructors),
+}))
+  .filter((e) => e.number || e.start || e.end)
+  .sort((a, b) => monthsOf(b.start ?? b.end) - monthsOf(a.start ?? a.end) || (b.number ?? 0) - (a.number ?? 0));
 export const courses = loadCollection('courses', ({ entry, id, order, base: b }) => ({
   entry,
   id,
   order,
   type: courseTypes.includes(b.type) ? b.type : 'other',
   topic: topicOf(b, entry),
+  edition: b.edition,
+  editions: editionsOf(b),
   start: parseLooseDate(b.start),
   end: parseLooseDate(b.end),
   format: b.format,

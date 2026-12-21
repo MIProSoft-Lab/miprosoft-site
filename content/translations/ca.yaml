@@ -96,6 +96,9 @@ courses:
   institution: Institució
   moreInfo: Més informació
   officialSite: Web oficial
+  edition: Edició
+  editions: Edicions
+  previousEditions: Edicions anteriors
 transfer:
   consulting:
     title: Assessoria especialitzada

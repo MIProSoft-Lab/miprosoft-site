@@ -9,6 +9,12 @@ en:
     - antoni-mesquida
   hours: 8
   institution: Universitat de les Illes Balears
+  editions:
+    - start: 2025-03
+      end: 2025-03
+      organisation: Sample Organisation
+      format: in-person
+      hours: 8
   onDemand: true
   body: |
     ## Overview

@@ -9,6 +9,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
+import CourseEditions from '../../../components/CourseEditions.astro';
 import FilterPanel from '../../../components/FilterPanel.astro';
 import PeopleList from '../../../components/PeopleList.astro';
 import { courses, trainingPage, trainingTopics, group, languages, defaultLang } from '../../../lib/data.js';
@@ -126,6 +127,13 @@ const topics = trainingTopics.map((topic) => ({
               <dl class="course-facts">
                 {course.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
               </dl>
+            )}
+            {/* The previous editions; a course with a page of its own has them there. */}
+            {!course.hasPage && course.editions.length > 0 && (
+              <div class="card-editions">
+                <h4>{c.previousEditions}</h4>
+                <CourseEditions course={course} lang={lang} compact />
+              </div>
             )}
             {course.moreInfo && <a class="button" href={course.moreInfo}>{c.moreInfo}<span class="visually-hidden">: {course.text.title}</span> <span aria-hidden="true">→</span></a>}
           </div>

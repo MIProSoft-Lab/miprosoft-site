@@ -955,6 +955,12 @@ collections:
           name: name
           label: Name
           widget: string
+      - name: edition
+        label: Edition number
+        widget: number
+        value_type: int
+        required: false
+        hint: "Optional: which edition this is, e.g. 15. It is also shown as the number of editions; without it, those listed are counted. The rest of the fields describe the latest edition; earlier ones go in “Previous editions”."
       - name: start
         label: Start
         widget: string
@@ -1024,6 +1030,80 @@ collections:
         widget: string
         required: false
         hint: The official information or enrolment page. Shown as a button on the course’s own page if it has one; otherwise “More information” leads here.
+      - name: editions
+        label: Previous editions
+        label_singular: Edition
+        widget: list
+        required: false
+        collapsed: true
+        hint: "When a new edition comes, add the last one here and update the fields above. Fill in what you know: only the start is needed. They are listed newest first, on the course’s own page or in the side panel of its card."
+        summary: "{{start}} – {{end}}"
+        fields:
+          - name: start
+            label: Start
+            widget: string
+            pattern:
+              - ^\d{4}(-\d{2})?$
+              - A year or year-month, e.g. 2025 or 2025-10
+          - name: end
+            label: End
+            widget: string
+            required: false
+            pattern:
+              - ^\d{4}(-\d{2})?$
+              - A year or year-month, e.g. 2026 or 2026-04
+          - name: number
+            label: Edition number
+            widget: number
+            value_type: int
+            required: false
+          - name: organisation
+            label: Organisation
+            widget: string
+            required: false
+            hint: "For in-company training: who it was for, if it can be public."
+          - name: format
+            label: Format
+            widget: select
+            required: false
+            options:
+              - label: In person
+                value: in-person
+              - label: Online
+                value: online
+              - label: Hybrid
+                value: hybrid
+          - name: ects
+            label: ECTS credits
+            widget: number
+            value_type: float
+            required: false
+          - name: hours
+            label: Hours
+            widget: number
+            value_type: int
+            required: false
+            hint: Shown when there are no ECTS credits.
+          - name: instructors
+            label: Instructors
+            widget: select
+            multiple: true
+            required: false
+            options: *a1
+            hint: Group members; they link to their profiles.
+          - name: guestInstructors
+            label: Other instructors
+            widget: list
+            required: false
+            hint: People who are not members of the group.
+            field:
+              name: name
+              label: Name
+              widget: string
+          - name: url
+            label: Link
+            widget: string
+            required: false
       - name: body
         label: Page text
         widget: markdown
@@ -2156,6 +2236,21 @@ collections:
                 widget: string
               - name: officialSite
                 label: Official site
+                i18n: true
+                required: false
+                widget: string
+              - name: edition
+                label: Edition
+                i18n: true
+                required: false
+                widget: string
+              - name: editions
+                label: Editions
+                i18n: true
+                required: false
+                widget: string
+              - name: previousEditions
+                label: Previous editions
                 i18n: true
                 required: false
                 widget: string

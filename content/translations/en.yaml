@@ -96,6 +96,9 @@ courses:
   institution: Institution
   moreInfo: More information
   officialSite: Official website
+  edition: Edition
+  editions: Editions
+  previousEditions: Previous editions
 transfer:
   consulting:
     title: Specialised consulting

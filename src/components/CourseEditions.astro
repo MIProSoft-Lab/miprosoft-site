@@ -1,0 +1,38 @@
+---
+// The previous editions of a course (its `editions`), newest first: when each
+// one was, then what is known of it. The course itself is its latest edition.
+//   compact: only when each one was, linking to its web page if it has one
+import { strings } from '../lib/i18n.js';
+import { courseDates, courseFormat, courseWorkload } from '../lib/courses.js';
+
+const { course, lang, compact = false } = Astro.props;
+const c = strings(lang).courses;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const pageOf = (p) => (p.member ? `${base}${lang}/team/${p.id}/` : p.collaborator ? `${base}${lang}/team/collaborators/${p.collaborator.id}/` : null);
+const editions = course.editions.map((e) => {
+  const number = e.number ? `${c.edition} ${e.number}` : '';
+  const dates = courseDates({ ...e, end: e.end ?? e.start }, lang); // without an end, not "– present"
+  return {
+    ...e,
+    title: dates || number,
+    meta: [dates && number, e.organisation, courseFormat(e, lang), courseWorkload(e, lang)].filter(Boolean).join(' · '),
+  };
+});
+---
+<ol class="course-editions">
+  {editions.map((e) => compact ? (
+    <li>{e.url ? <a href={e.url} rel="noopener">{e.title}</a> : e.title}</li>
+  ) : (
+    <li>
+      <p class="edition-title">{e.title}</p>
+      {e.meta && <p>{e.meta}</p>}
+      {e.instructors.length > 0 && (
+        <p>
+          {c.instructors}:{' '}
+          {e.instructors.map((p, i) => <>{pageOf(p) ? <a href={pageOf(p)}>{p.name}</a> : p.name}{i < e.instructors.length - 1 ? ', ' : ''}</>)}
+        </p>
+      )}
+      {e.url && <p><a href={e.url} rel="noopener">{c.officialSite}<span class="visually-hidden">: {e.title}</span></a></p>}
+    </li>
+  ))}
+</ol>

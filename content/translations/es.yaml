@@ -96,6 +96,9 @@ courses:
   institution: Institución
   moreInfo: Más información
   officialSite: Web oficial
+  edition: Edición
+  editions: Ediciones
+  previousEditions: Ediciones anteriores
 transfer:
   consulting:
     title: Asesoría especializada

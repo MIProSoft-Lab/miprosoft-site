@@ -5,6 +5,7 @@
 // the instructors' profiles link here instead of to that page.
 import RelatedNews from '../../../../components/RelatedNews.astro';
 import Base from '../../../../layouts/Base.astro';
+import CourseEditions from '../../../../components/CourseEditions.astro';
 import PeopleList from '../../../../components/PeopleList.astro';
 import { courses, linesFor, group, languages, defaultLang } from '../../../../lib/data.js';
 import { strings, loc } from '../../../../lib/i18n.js';
@@ -68,7 +69,15 @@ const lines = linesFor(course).map((l) => ({ href: `${home}research/lines/${l.id
   </div>
 
   <div class="course-page">
-    <article class="post prose" lang={textLang} set:html={html} />
+    <div>
+      <article class="post prose" lang={textLang} set:html={html} />
+      {course.editions.length > 0 && (
+        <section class="previous-editions" aria-labelledby="editions-heading">
+          <h2 id="editions-heading">{c.previousEditions}</h2>
+          <CourseEditions course={course} lang={lang} />
+        </section>
+      )}
+    </div>
     <aside class="course-aside">
       {facts.length > 0 && (
         <dl class="course-facts">

@@ -19,6 +19,12 @@ en:
   ects: 1
   hours: 10
   institution: Universitat de les Illes Balears
+  editions:
+    - start: 2024-11
+      end: 2024-11
+      organisation: Sample edition
+      format: in-person
+      ects: 1
   url: https://fueib.org/ca/microcredencials/811/formacion/curso/1712/microcredencial-universitaria-deines-dintelligencia-artificial-per-a-la-direccio-de-projectes-1-ects
 ca:
   title: Microcredencial Universitària d'Eines d'Intel·ligència Artificial per a la Direcció de Projectes

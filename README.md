@@ -159,7 +159,10 @@ Courses (`content/courses/<slug>.yaml`) work the same way: `title`, `summary`,
 `schedule` and `institution` are translated; `order`, `type` (`master`,
 `postgraduate`, `in-house`, `workshop`, `online`), `instructors`,
 `guestInstructors`, `start`/`end` (`2027` or `2027-02`), `format` (`in-person`,
-`online`, `hybrid`), `languages`, `ects`/`hours` and `url` are shared. `active`
+`online`, `hybrid`), `languages`, `ects`/`hours` and `url` are shared. These describe the latest edition (its
+number, optional, is `edition`); the earlier ones are in `editions`, a list with
+`start` and, optionally, `end`, `number`, `organisation`, `format`,
+`ects`/`hours`, `instructors`, `guestInstructors` and `url`. `active`
 (true or false) decides whether it is shown on the Specialised training page
 at first; with no courses at all, the menu entry disappears.
 

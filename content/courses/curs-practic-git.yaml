@@ -11,6 +11,12 @@ en:
   schedule: 6 sessions of 3 hours
   hours: 18
   institution: Universitat de les Illes Balears
+  editions:
+    - start: 2025-05
+      end: 2025-05
+      organisation: Sample Organisation
+      format: online
+      hours: 18
   onDemand: true
   body: |
     ## Overview
