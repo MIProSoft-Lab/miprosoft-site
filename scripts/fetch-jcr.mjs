@@ -12,6 +12,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { articleKey, orcidFile } from '../src/lib/articles.js';
+import { readMembers } from '../src/lib/members.js';
 
 const API = 'https://api.clarivate.com/apis/wos-journals/v1';
 const apiKey = process.env.CLARIVATE_API_KEY ?? '';
@@ -22,10 +23,9 @@ if (!apiKey) {
 
 const root = new URL('..', import.meta.url);
 const readJson = (path) => readFile(new URL(path, root), 'utf8').then(JSON.parse).catch(() => null);
-const config = parse(await readFile(new URL('site.config.yaml', root), 'utf8'));
 const articles = (await readJson('data/works.json')) ?? {};
 const works = [];
-for (const m of config.members ?? []) {
+for (const m of readMembers()) {
   for (const ref of (await readJson(orcidFile(m.orcid)))?.works ?? []) {
     const article = articles[articleKey(ref)] ?? {};
     works.push({ ...ref, venue: ref.venue ?? article.venue, issn: article.issn, date: ref.date ?? article.date });

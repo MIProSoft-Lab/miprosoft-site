@@ -1032,10 +1032,540 @@ collections:
         display_fields:
           - title
         hint: The research lines the course belongs to. It is listed on their pages (Research › Research lines).
+  - name: members
+    label: Team members
+    label_singular: Member
+    description: The members of the group, each with a profile page. Most of a profile comes from the member’s public ORCID record, updated every week; here you set who the members are and what ORCID lacks.
+    folder: data/people
+    extension: yaml
+    format: yaml
+    create: true
+    slug: "{{name}}"
+    identifier_field: name
+    summary: "{{name}}"
+    sortable_fields:
+      - order
+      - name
+    fields:
+      - name: name
+        label: Name
+        widget: string
+        hint: As shown on the website. The address of the profile is made from the name when the member is created, and doesn’t change afterwards.
+      - name: orcid
+        label: ORCID iD
+        widget: string
+        pattern:
+          - ^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$
+          - An ORCID iD, like 0000-0002-1825-0097
+        hint: E.g. 0000-0002-1825-0097. Their publications and career are taken from this ORCID record.
+      - name: pi
+        label: Principal investigator
+        widget: boolean
+        required: false
+        hint: Shown with a badge, and listed first.
+      - name: order
+        label: Order
+        widget: number
+        value_type: int
+        required: false
+        hint: Members are listed by this number, lowest first, after the principal investigators.
+      - name: github
+        label: GitHub user
+        widget: string
+        required: false
+        hint: "Optional: they are assigned an issue when an article they co-author is missing from their ORCID. They need access to the repository."
+      - name: nameVariants
+        label: Name variants
+        widget: list
+        required: false
+        hint: The ways their name is written in author lists (e.g. “Crespi, Antonio”), to recognise them there. If empty, their ORCID names are used.
+      - name: profile
+        label: Profile
+        widget: object
+        required: false
+        fields:
+          - name: title
+            label: Position
+            widget: object
+            required: false
+            hint: E.g. “Associate professor”. If empty, their current job in ORCID is shown.
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+          - name: email
+            label: E-mail
+            widget: string
+            required: false
+            hint: Shown on the page. If empty, the public one in ORCID, if any.
+          - name: location
+            label: Location
+            widget: string
+            required: false
+          - name: photo
+            label: Photo
+            widget: image
+            required: false
+            hint: Square works best. Without a photo, their initials are shown.
+          - name: links
+            label: Links
+            widget: list
+            required: false
+            label_singular: Link
+            hint: Added to the links in their ORCID record.
+            summary: "{{label}} · {{url}}"
+            fields:
+              - name: label
+                label: Text
+                widget: string
+                required: false
+                hint: E.g. "Google Scholar". If empty, the site name is shown.
+              - name: url
+                label: URL
+                widget: string
+                pattern:
+                  - ^(https?://|mailto:)
+                  - A full address starting with https:// (or mailto:)
+          - name: hideLinks
+            label: Hidden links
+            widget: list
+            required: false
+            default:
+              - Lens
+              - Scopus
+            hint: Links of their ORCID record not to show, by their text.
+      - name: about
+        label: About
+        widget: object
+        required: false
+        hint: Replaces the ORCID biography, which is only in one language. Leave an empty line between paragraphs.
+        fields:
+          - name: en
+            label: English
+            widget: text
+            required: false
+          - name: ca
+            label: Catalan
+            widget: text
+            required: false
+          - name: es
+            label: Spanish
+            widget: text
+            required: false
+      - name: talks
+        label: Talks
+        label_singular: Talk
+        widget: list
+        required: false
+        collapsed: true
+        hint: Those not registered in ORCID.
+        summary: "{{title}}"
+        fields:
+          - name: title
+            label: Title
+            widget: string
+          - name: event
+            label: Event
+            widget: string
+            required: false
+          - name: location
+            label: Location
+            widget: string
+            required: false
+          - name: date
+            label: Date
+            widget: string
+            required: false
+            hint: A year (2026) or a month (2026-05).
+            pattern:
+              - ^\d{4}(-\d{2})?$
+              - A year (2026) or a month (2026-05)
+          - name: invited
+            label: Invited talk
+            widget: boolean
+            required: false
+          - name: url
+            label: URL
+            widget: string
+            required: false
+      - name: teaching
+        label: Teaching
+        label_singular: Course
+        widget: list
+        required: false
+        collapsed: true
+        hint: University courses they teach.
+        summary: "{{course.en}}"
+        fields:
+          - name: course
+            label: Course
+            widget: object
+            required: false
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+          - name: institution
+            label: Institution
+            widget: string
+            required: false
+          - name: role
+            label: Role
+            widget: object
+            required: false
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+          - name: years
+            label: Years
+            widget: string
+            required: false
+            hint: E.g. 2023–2025.
+          - name: details
+            label: Details
+            widget: string
+            required: false
+      - name: supervision
+        label: Other supervision
+        label_singular: Supervision
+        widget: list
+        required: false
+        collapsed: true
+        hint: Theses go in the Theses collection; this is for anything else.
+        summary: "{{student}} · {{title}}"
+        fields:
+          - name: student
+            label: Student
+            widget: string
+            required: false
+          - name: level
+            label: Level
+            widget: object
+            required: false
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+          - name: title
+            label: Title
+            widget: string
+          - name: years
+            label: Years
+            widget: string
+            required: false
+          - name: role
+            label: Role
+            widget: object
+            required: false
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+      - name: software
+        label: Software
+        label_singular: Program
+        widget: list
+        required: false
+        collapsed: true
+        hint: Their own; the group’s tools go in the Tools collection.
+        summary: "{{name}}"
+        fields:
+          - name: name
+            label: Name
+            widget: string
+          - name: description
+            label: Description
+            widget: object
+            required: false
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+          - name: url
+            label: URL
+            widget: string
+            required: false
+      - name: skills
+        label: Skills
+        label_singular: Group of skills
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{group.en}}"
+        fields:
+          - name: group
+            label: Group
+            widget: object
+            required: false
+            hint: E.g. “Programming”.
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+          - name: items
+            label: Skills
+            widget: list
+            required: false
+      - name: languages
+        label: Languages
+        label_singular: Language
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{language.en}}"
+        fields:
+          - name: language
+            label: Language
+            widget: object
+            required: false
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+          - name: level
+            label: Level
+            widget: object
+            required: false
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+      - name: works
+        label: Corrections to publications
+        label_singular: Correction
+        widget: list
+        required: false
+        collapsed: true
+        hint: Changes to the publications of their ORCID record, on their profile only.
+        summary: "{{doi}} {{title}}"
+        fields:
+          - name: doi
+            label: DOI
+            widget: string
+            required: false
+            hint: The publication to change, e.g. 10.1234/abcd. If it has none, use its put-code.
+          - name: putCode
+            label: ORCID put-code
+            widget: number
+            value_type: int
+            required: false
+            hint: The “putCode” of the item in the member’s file in data/orcid/.
+          - name: selected
+            label: Selected publication
+            widget: boolean
+            required: false
+            hint: With any selected, the profile shows only those at first.
+          - name: hide
+            label: Hide
+            widget: boolean
+            required: false
+          - name: notMine
+            label: Not theirs
+            widget: boolean
+            required: false
+            hint: "By someone with a similar name: silences the check of articles missing from their ORCID."
+          - name: title
+            label: Corrected title
+            widget: string
+            required: false
+          - name: venue
+            label: Corrected journal or conference
+            widget: string
+            required: false
+      - name: items
+        label: Corrections to career items
+        label_singular: Correction
+        widget: list
+        required: false
+        collapsed: true
+        hint: Changes to the jobs, education, awards, funding… of their ORCID record.
+        summary: "{{putCode}}"
+        fields:
+          - name: putCode
+            label: ORCID put-code
+            widget: number
+            value_type: int
+            required: true
+            hint: The “putCode” of the item in the member’s file in data/orcid/.
+          - name: hide
+            label: Hide
+            widget: boolean
+            required: false
+          - name: role
+            label: Corrected position or degree
+            widget: object
+            required: false
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+          - name: description
+            label: Description
+            widget: object
+            required: false
+            fields:
+              - name: en
+                label: English
+                widget: string
+                required: false
+              - name: ca
+                label: Catalan
+                widget: string
+                required: false
+              - name: es
+                label: Spanish
+                widget: string
+                required: false
+      - name: sections
+        label: Sections of the profile
+        label_singular: Section
+        widget: list
+        required: false
+        collapsed: true
+        hint: "Optional: only these, in this order. If empty, the usual ones."
+        field:
+          name: section
+          label: Section
+          widget: select
+          options: &a3
+            - label: About
+              value: about
+            - label: Employment
+              value: employment
+            - label: Education
+              value: education
+            - label: Publications
+              value: publications
+            - label: Supervised theses
+              value: theses
+            - label: Funding
+              value: funding
+            - label: Awards & distinctions
+              value: distinctions
+            - label: Talks
+              value: talks
+            - label: Specialised training
+              value: courses
+            - label: Teaching
+              value: teaching
+            - label: Supervision
+              value: supervision
+            - label: Software
+              value: software
+            - label: Invited positions
+              value: invitedPositions
+            - label: Memberships
+              value: memberships
+            - label: Service
+              value: service
+            - label: Peer review
+              value: peerReview
+            - label: Skills
+              value: skills
+            - label: Languages
+              value: languages
+      - name: collapsed
+        label: Sections closed at first
+        widget: select
+        multiple: true
+        required: false
+        options: *a3
+        hint: If empty, the usual ones.
   - name: collaborators
     label: Collaborators
     label_singular: Collaborator
-    description: People outside the group who work with it, shown on the team page after the members, each with a page listing the group’s publications, courses and theses they took part in. Group members are set in site.config.yaml.
+    description: People outside the group who work with it, shown on the team page after the members, each with a page listing the group’s publications, courses and theses they took part in. Group members are under Team members.
     folder: content/collaborators
     extension: yaml
     format: yaml

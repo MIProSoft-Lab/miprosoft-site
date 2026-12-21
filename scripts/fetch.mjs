@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fetches the public ORCID record of every member in site.config.yaml and
+// Fetches the public ORCID record of every member (data/people/) and
 // enriches their works once per article:
 //
 //   data/orcid/<orcid>.json  one per member: profile, affiliations, funding,
@@ -19,11 +19,12 @@
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { articleKey, orcidFile, SISTEDES_HANDLE } from '../src/lib/articles.js';
+import { readMembers } from '../src/lib/members.js';
 
 const root = new URL('..', import.meta.url);
 const config = parse(await readFile(new URL('site.config.yaml', root), 'utf8'));
-const members = (config.members ?? []).map((m) => ({ ...m, orcid: String(m.orcid).trim() }));
-if (!members.length) throw new Error('No members in site.config.yaml');
+const members = readMembers();
+if (!members.length) throw new Error('No members in data/people/');
 
 const enrich = !process.argv.includes('--no-enrich');
 const refreshAll = process.argv.includes('--refresh');

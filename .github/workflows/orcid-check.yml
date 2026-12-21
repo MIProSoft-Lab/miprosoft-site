@@ -2,7 +2,7 @@ name: Check ORCID records
 
 # Finds articles a member co-authors that are missing from their ORCID record
 # (see scripts/check-orcid.mjs). Members with a `github:` user in
-# site.config.yaml get an issue assigned to them, kept up to date and closed
+# data/people/<id>.yaml get an issue assigned to them, kept up to date and closed
 # when fixed; the rest get a warning in the run's log and summary. Runs on the
 # committed data, after each weekly ORCID update, and whenever the data or the
 # members change.
@@ -17,7 +17,7 @@ on:
       - data/orcid/**
       - data/works.json
       - data/people/**
-      - site.config.yaml
+      - src/lib/members.js
       - scripts/check-orcid.mjs
   workflow_dispatch:
 

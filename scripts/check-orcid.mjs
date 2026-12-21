@@ -19,22 +19,20 @@
 //     - doi: 10.1234/abcd
 //       notMine: true
 //
-// With --issues, members with a `github:` user in site.config.yaml get a GitHub
+// With --issues, members with a `github:` user in their file get a GitHub
 // issue assigned to them instead (see "GitHub issues" below); needs
 // GITHUB_TOKEN and GITHUB_REPOSITORY. --dry-run shows what it would do.
 //
 // Usage: node scripts/check-orcid.mjs [--strict] [--issues [--dry-run]]
 
 import { readFile, appendFile } from 'node:fs/promises';
-import { parse } from 'yaml';
-import { articleKey, orcidFile, personFile } from '../src/lib/articles.js';
+import { articleKey, orcidFile } from '../src/lib/articles.js';
+import { readMembers } from '../src/lib/members.js';
 
 const root = new URL('..', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8').catch(() => null);
-const readYaml = async (path) => parse((await read(path)) ?? '') ?? {};
 const readJson = async (path) => JSON.parse((await read(path)) ?? 'null');
 
-const config = await readYaml('site.config.yaml');
 const articles = (await readJson('data/works.json')) ?? {};
 
 // "Antoni‐Lluís Mesquida" -> "antoni lluis mesquida"; "Crespí, Antonio" -> "antonio crespi".
@@ -47,14 +45,12 @@ const norm = (s) =>
     .trim();
 const tokens = (s) => norm(s).split(' ').filter(Boolean);
 
-async function loadMember({ id, orcid, github }) {
-  orcid = String(orcid).trim();
+async function loadMember({ id, orcid, github, ...manual }) {
   const record = await readJson(orcidFile(orcid));
-  const manual = await readYaml(personFile(id));
   const person = record?.person ?? {};
   const variants = [
     ...(manual.nameVariants ?? []),
-    manual.profile?.name,
+    manual.name,
     person.name,
     `${person.givenNames ?? ''} ${person.familyName ?? ''}`,
     ...(person.otherNames ?? []),
@@ -68,9 +64,9 @@ async function loadMember({ id, orcid, github }) {
   return {
     id,
     orcid,
-    // GitHub user to assign the issue to (`github:` in site.config.yaml).
+    // GitHub user to assign the issue to (`github:` in their file).
     github: github ? String(github).trim().replace(/^@/, '') : null,
-    name: manual.profile?.name || person.name || id,
+    name: manual.name || person.name || id,
     hasRecord: Boolean(record),
     keys: new Set((record?.works ?? []).map(articleKey).filter(Boolean)),
     notMine,
@@ -83,7 +79,7 @@ async function loadMember({ id, orcid, github }) {
   };
 }
 
-const members = await Promise.all((config.members ?? []).map(loadMember));
+const members = await Promise.all(readMembers().map(loadMember));
 
 function matches(member, author) {
   const a = norm(author);
@@ -134,7 +130,7 @@ const byMember = new Map(members.map((m) => [m, []]));
 for (const x of missing) byMember.get(x.member).push(x);
 
 // ---------- GitHub issues ----------
-// With --issues, every member with a `github:` user in site.config.yaml gets one
+// With --issues, every member with a `github:` user in their file gets one
 // open issue (label "orcid") listing what is missing from their ORCID, assigned
 // to them. The issue is updated when the list changes (with a comment when
 // something new is missing) and closed when nothing is missing any more.

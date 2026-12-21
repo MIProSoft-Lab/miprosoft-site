@@ -2,9 +2,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parse } from 'yaml';
 import { parseLooseDate } from './format.js';
-import { articleKey, orcidFile, personFile } from './articles.js';
+import { articleKey, orcidFile } from './articles.js';
+import { readMembers } from './members.js';
 import { readEntries } from './content.js';
 import { authorMatcher } from './authors.js';
+import { warn } from './warn.js';
 
 const file = (path) => resolve(process.cwd(), path);
 const read = (path) => readFileSync(file(path), 'utf8');
@@ -157,10 +159,8 @@ const shortLabel = (s) => s.replace(/\s+(author id|profile)$/i, '');
 const globalOverrides = readYaml('data/overrides.yaml');
 const sameDoi = (o, w) => o.doi && w.doi && String(o.doi).toLowerCase() === w.doi;
 
-function loadMember({ id, orcid: orcidId, pi = false }) {
-  orcidId = String(orcidId).trim();
+function loadMember({ id, orcid: orcidId, pi = false, ...manual }) {
   const orcid = readJson(orcidFile(orcidId), { person: {}, works: [] });
-  const manual = readYaml(personFile(id));
 
   const itemOverride = new Map((manual.items ?? []).map((o) => [Number(o.putCode), o]));
   const applyItems = (list = []) =>
@@ -198,15 +198,15 @@ function loadMember({ id, orcid: orcidId, pi = false }) {
   const profile = manual.profile ?? {};
   const nameVariants = manual.nameVariants?.length
     ? manual.nameVariants
-    : [person.name, ...(person.otherNames ?? []), profile.name].filter(Boolean);
+    : [person.name, ...(person.otherNames ?? []), manual.name].filter(Boolean);
 
-  const name = profile.name || person.name || id;
+  const name = manual.name || person.name || id;
   const employment = applyItems(orcid.employment);
 
   return {
     id,
     name,
-    // Principal investigator (`pi: true` in site.config.yaml).
+    // Principal investigator (`pi: true` in their file).
     pi: Boolean(pi),
     // "Antonio Crespi Tobeña" -> "AC": shown when there is no photo.
     initials: (person.givenNames && person.familyName
@@ -234,7 +234,7 @@ function loadMember({ id, orcid: orcidId, pi = false }) {
         .filter((l) => !(profile.hideLinks ?? []).some((h) => l.label.toLowerCase() === String(h).toLowerCase())),
       keywords: person.keywords ?? [],
     },
-    about: manual.about && Object.values(manual.about).some(Boolean) ? manual.about : person.biography,
+    about: manual.about ?? person.biography,
     nameVariants,
     familyName: person.familyName ?? '',
     givenNames: person.givenNames ?? '',
@@ -256,10 +256,10 @@ function loadMember({ id, orcid: orcidId, pi = false }) {
   };
 }
 
-export const members = (config.members ?? []).map(loadMember);
+export const members = readMembers().map(loadMember);
 export const memberById = new Map(members.map((m) => [m.id, m]));
 // Members as listed on the team page: principal investigators first,
-// otherwise in the order of site.config.yaml.
+// otherwise by their `order`.
 export const team = [...members].sort((a, b) => b.pi - a.pi);
 
 // ---------- Group ----------
@@ -394,7 +394,8 @@ function linesOf(b, entry) {
 //   publications:
 //     - publication: doi:10.1016/j.future.2026.108873   # its workKey
 //       lines: [intelligent-systems-engineering]
-// Each of the group's works gets `lines` (empty if untagged).
+// Each of the group's works gets `lines` (empty if untagged). A publication the
+// group no longer has (e.g. of a member who left) is skipped, with a warning.
 const PUBLICATION_LINES = 'content/publication-lines.yaml';
 {
   const byKey = new Map(group.works.map((w) => [workKey(w).toLowerCase(), w]));
@@ -403,7 +404,10 @@ const PUBLICATION_LINES = 'content/publication-lines.yaml';
     const key = String(row?.publication ?? '').trim();
     if (!key) continue;
     const work = byKey.get(key.toLowerCase());
-    if (!work) throw new Error(`${PUBLICATION_LINES}: publication not found: ${key}`);
+    if (!work) {
+      warn(`${PUBLICATION_LINES}: publication not found, skipped: ${key}`);
+      continue;
+    }
     work.lines = [...new Set([...work.lines, ...linesOf(row, { path: `${PUBLICATION_LINES} (${key})` })])];
   }
 }
@@ -583,13 +587,21 @@ export const lineItems = (line) => ({
 });
 // A line's featured items, per type, in the order of its lists (newest first).
 // Each must be tagged with the line, and there can be at most FEATURED_MAX of
-// a type: otherwise the build stops.
+// a type: otherwise the build stops. A publication the group no longer has is
+// skipped, with a warning.
 const idOf = { publications: (w) => workKey(w).toLowerCase(), theses: (x) => x.id, tools: (x) => x.id, courses: (x) => x.id };
 export function lineFeatured(line) {
   const items = lineItems(line);
   return Object.fromEntries(featuredKinds.map((kind) => {
-    const wanted = line.featured[kind].map((x) => (kind === 'publications' ? x.toLowerCase() : x));
     const where = `${line.entry.path}: featured ${kind}`;
+    let wanted = line.featured[kind];
+    if (kind === 'publications') {
+      wanted = wanted.map((x) => x.toLowerCase()).filter((x) => {
+        const found = group.works.some((w) => idOf.publications(w) === x);
+        if (!found) warn(`${where} not found, skipped: ${x}`);
+        return found;
+      });
+    }
     if (wanted.length > FEATURED_MAX) throw new Error(`${where}: at most ${FEATURED_MAX}, not ${wanted.length}`);
     const missing = wanted.filter((x) => !items[kind].some((it) => idOf[kind](it) === x));
     if (missing.length) throw new Error(`${where} not tagged with this line: ${missing.join(', ')}`);

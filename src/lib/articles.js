@@ -17,4 +17,3 @@ export function articleKey(w) {
 
 // The ORCID record of a member is stored in data/orcid/<orcid>.json.
 export const orcidFile = (orcid) => `data/orcid/${String(orcid).trim()}.json`;
-export const personFile = (id) => `data/people/${id}.yaml`;

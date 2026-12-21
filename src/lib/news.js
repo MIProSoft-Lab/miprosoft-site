@@ -1,5 +1,6 @@
 // News posts: content/news/<slug>/index.yaml (all languages, edited in
 // the CMS at /admin/), with their images in the same folder.
+import { warn } from './warn.js';
 import { peopleOf, group, tools, theses, courses, researchLines, workKey, workAnchor as workAnchorOf, defaultLang, linksOf, hostOf } from './data.js';
 import { readEntries, localize, toDate } from './content.js';
 import { loc } from './i18n.js';
@@ -32,7 +33,8 @@ function excerpt(md, max = 220) {
 // What a post is about: the group's publications (by workKey), tools, theses,
 // courses and research lines (by slug) it lists in `publications`, `tools`,
 // `theses`, `courses` and `lines`. A reference to something that doesn't exist
-// stops the build. Research lines are not in the post's "Related": the post is
+// stops the build, except to a publication the group no longer has (e.g. of a
+// member who left), which is skipped with a warning. Research lines are not in the post's "Related": the post is
 // listed on their pages.
 const relatedKinds = {
   publications: () => group.works.map(workKey),
@@ -45,10 +47,13 @@ function relatedOf(base, path) {
   const related = {};
   for (const [kind, ids] of Object.entries(relatedKinds)) {
     const wanted = [].concat(base[kind] ?? []).map((x) => String(x).trim()).filter(Boolean);
-    const known = new Set(ids());
-    const missing = wanted.filter((x) => !known.has(kind === 'publications' ? x.toLowerCase() : x));
-    if (missing.length) throw new Error(`${path}: ${kind} not found: ${missing.join(', ')}`);
-    related[kind] = wanted.map((x) => (kind === 'publications' ? x.toLowerCase() : x));
+    // Publications are matched whatever their capitals (a DOI's don't matter).
+    const fold = (x) => (kind === 'publications' ? x.toLowerCase() : x);
+    const known = new Map(ids().map((id) => [fold(id), id]));
+    const missing = wanted.filter((x) => !known.has(fold(x)));
+    if (missing.length && kind === 'publications') warn(`${path}: publications not found, skipped: ${missing.join(', ')}`);
+    else if (missing.length) throw new Error(`${path}: ${kind} not found: ${missing.join(', ')}`);
+    related[kind] = wanted.filter((x) => known.has(fold(x))).map((x) => known.get(fold(x)));
   }
   return related;
 }

@@ -2,7 +2,7 @@
 // Writes public/admin/config.yml, the configuration of the content editor
 // (Sveltia CMS, https://sveltiacms.app) served at /admin/. It is generated so it
 // follows the site: languages and repository from site.config.yaml, members
-// (for authors and instructors) from their ORCID records, and one field per
+// (for authors and instructors) from data/people/, and one field per
 // interface text from content/translations/<default language>.yaml.
 //
 // Runs before `npm run dev` and `npm run build`; run it by hand with
@@ -10,11 +10,10 @@
 
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { parse, stringify } from 'yaml';
-import { group, workKey } from '../src/lib/data.js';
+import { group, members as groupMembers, workKey } from '../src/lib/data.js';
 
 const root = new URL('..', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const readJson = (path) => read(path).then(JSON.parse).catch(() => null);
 
 const config = parse(await read('site.config.yaml')) ?? {};
 const languages = config.languages?.length ? config.languages : ['en'];
@@ -22,13 +21,7 @@ const defaultLang = languages[0];
 if (!config.cms?.repo) throw new Error('Set cms.repo (owner/repository) in site.config.yaml');
 
 // Members as options for authors and instructors: "Name" -> id.
-const people = await Promise.all(
-  (config.members ?? []).map(async (m) => {
-    const person = (await readJson(`data/orcid/${String(m.orcid).trim()}.json`))?.person;
-    const own = parse(await read(`data/people/${m.id}.yaml`).catch(() => '')) ?? {};
-    return { label: own.profile?.name || person?.name || m.id, value: m.id };
-  }),
-);
+const people = groupMembers.map((m) => ({ label: m.name, value: m.id }));
 
 const languageNames = new Intl.DisplayNames(['en'], { type: 'language' });
 const languageOptions = [...new Set([...languages, 'en', 'ca', 'es'])].map((l) => ({ label: languageNames.of(l), value: l }));
@@ -359,11 +352,116 @@ const consulting = folderCollection({
   ],
 });
 
+// A text with a version per language, as { en: …, ca: …, es: … }.
+const perLanguage = (name, label, { widget = 'string', hint } = {}) => ({
+  name, label, widget: 'object', required: false, ...(hint ? { hint } : {}),
+  fields: languages.map((l) => ({ name: l, label: languageNames.of(l), widget, required: false })),
+});
+const optional = (name, label, hint, widget = 'string') => ({ name, label, widget, required: false, ...(hint ? { hint } : {}) });
+const optionalList = (name, label, label_singular, hint, summary, fields) => ({
+  name, label, label_singular, widget: 'list', required: false, collapsed: true, hint, summary, fields,
+});
+const putCode = { name: 'putCode', label: 'ORCID put-code', widget: 'number', value_type: 'int', required: false, hint: 'The “putCode” of the item in the member’s file in data/orcid/.' };
+// The sections of a profile (hasContent() in src/lib/data.js), as options.
+const profileSections = Object.entries(texts.sections ?? {}).filter(([value]) => value !== 'members').map(([value, label]) => ({ label, value }));
+
+// Unlike the other collections, a member's file is not split by language: only a few texts have a version per language.
+const members = {
+  name: 'members',
+  label: 'Team members',
+  label_singular: 'Member',
+  description: 'The members of the group, each with a profile page. Most of a profile comes from the member’s public ORCID record, updated every week; here you set who the members are and what ORCID lacks.',
+  folder: 'data/people',
+  extension: 'yaml',
+  format: 'yaml',
+  create: true,
+  slug: '{{name}}',
+  identifier_field: 'name',
+  summary: '{{name}}',
+  sortable_fields: ['order', 'name'],
+  fields: [
+    { name: 'name', label: 'Name', widget: 'string', hint: 'As shown on the website. The address of the profile is made from the name when the member is created, and doesn’t change afterwards.' },
+    { name: 'orcid', label: 'ORCID iD', widget: 'string', pattern: ['^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$', 'An ORCID iD, like 0000-0002-1825-0097'], hint: 'E.g. 0000-0002-1825-0097. Their publications and career are taken from this ORCID record.' },
+    { name: 'pi', label: 'Principal investigator', widget: 'boolean', required: false, hint: 'Shown with a badge, and listed first.' },
+    orderField('Members are listed by this number, lowest first, after the principal investigators.'),
+    optional('github', 'GitHub user', 'Optional: they are assigned an issue when an article they co-author is missing from their ORCID. They need access to the repository.'),
+    { name: 'nameVariants', label: 'Name variants', widget: 'list', required: false, hint: 'The ways their name is written in author lists (e.g. “Crespi, Antonio”), to recognise them there. If empty, their ORCID names are used.' },
+    {
+      name: 'profile', label: 'Profile', widget: 'object', required: false,
+      fields: [
+        perLanguage('title', 'Position', { hint: 'E.g. “Associate professor”. If empty, their current job in ORCID is shown.' }),
+        optional('email', 'E-mail', 'Shown on the page. If empty, the public one in ORCID, if any.'),
+        optional('location', 'Location'),
+        optional('photo', 'Photo', 'Square works best. Without a photo, their initials are shown.', 'image'),
+        linksField({ example: 'Google Scholar', hint: 'Added to the links in their ORCID record.' }),
+        { name: 'hideLinks', label: 'Hidden links', widget: 'list', required: false, default: ['Lens', 'Scopus'], hint: 'Links of their ORCID record not to show, by their text.' },
+      ],
+    },
+    perLanguage('about', 'About', { widget: 'text', hint: 'Replaces the ORCID biography, which is only in one language. Leave an empty line between paragraphs.' }),
+    optionalList('talks', 'Talks', 'Talk', 'Those not registered in ORCID.', '{{title}}', [
+      { name: 'title', label: 'Title', widget: 'string' },
+      optional('event', 'Event'),
+      optional('location', 'Location'),
+      { ...optional('date', 'Date', 'A year (2026) or a month (2026-05).'), pattern: ['^\\d{4}(-\\d{2})?$', 'A year (2026) or a month (2026-05)'] },
+      optional('invited', 'Invited talk', undefined, 'boolean'),
+      optional('url', 'URL'),
+    ]),
+    optionalList('teaching', 'Teaching', 'Course', 'University courses they teach.', `{{course.${defaultLang}}}`, [
+      perLanguage('course', 'Course'),
+      optional('institution', 'Institution'),
+      perLanguage('role', 'Role'),
+      optional('years', 'Years', 'E.g. 2023–2025.'),
+      optional('details', 'Details'),
+    ]),
+    optionalList('supervision', 'Other supervision', 'Supervision', 'Theses go in the Theses collection; this is for anything else.', '{{student}} · {{title}}', [
+      optional('student', 'Student'),
+      perLanguage('level', 'Level'),
+      { name: 'title', label: 'Title', widget: 'string' },
+      optional('years', 'Years'),
+      perLanguage('role', 'Role'),
+    ]),
+    optionalList('software', 'Software', 'Program', 'Their own; the group’s tools go in the Tools collection.', '{{name}}', [
+      { name: 'name', label: 'Name', widget: 'string' },
+      perLanguage('description', 'Description'),
+      optional('url', 'URL'),
+    ]),
+    optionalList('skills', 'Skills', 'Group of skills', undefined, `{{group.${defaultLang}}}`, [
+      perLanguage('group', 'Group', { hint: 'E.g. “Programming”.' }),
+      { name: 'items', label: 'Skills', widget: 'list', required: false },
+    ]),
+    optionalList('languages', 'Languages', 'Language', undefined, `{{language.${defaultLang}}}`, [
+      perLanguage('language', 'Language'),
+      perLanguage('level', 'Level'),
+    ]),
+    optionalList('works', 'Corrections to publications', 'Correction', 'Changes to the publications of their ORCID record, on their profile only.', '{{doi}} {{title}}', [
+      optional('doi', 'DOI', 'The publication to change, e.g. 10.1234/abcd. If it has none, use its put-code.'),
+      putCode,
+      optional('selected', 'Selected publication', 'With any selected, the profile shows only those at first.', 'boolean'),
+      optional('hide', 'Hide', undefined, 'boolean'),
+      optional('notMine', 'Not theirs', 'By someone with a similar name: silences the check of articles missing from their ORCID.', 'boolean'),
+      optional('title', 'Corrected title'),
+      optional('venue', 'Corrected journal or conference'),
+    ]),
+    optionalList('items', 'Corrections to career items', 'Correction', 'Changes to the jobs, education, awards, funding… of their ORCID record.', '{{putCode}}', [
+      { ...putCode, required: true },
+      optional('hide', 'Hide', undefined, 'boolean'),
+      perLanguage('role', 'Corrected position or degree'),
+      perLanguage('description', 'Description'),
+    ]),
+    {
+      name: 'sections', label: 'Sections of the profile', label_singular: 'Section', widget: 'list', required: false, collapsed: true,
+      hint: 'Optional: only these, in this order. If empty, the usual ones.',
+      field: { name: 'section', label: 'Section', widget: 'select', options: profileSections },
+    },
+    { name: 'collapsed', label: 'Sections closed at first', widget: 'select', multiple: true, required: false, options: profileSections, hint: 'If empty, the usual ones.' },
+  ],
+};
+
 const collaborators = folderCollection({
   name: 'collaborators',
   label: 'Collaborators',
   label_singular: 'Collaborator',
-  description: 'People outside the group who work with it, shown on the team page after the members, each with a page listing the group’s publications, courses and theses they took part in. Group members are set in site.config.yaml.',
+  description: 'People outside the group who work with it, shown on the team page after the members, each with a page listing the group’s publications, courses and theses they took part in. Group members are under Team members.',
   slug: '{{name}}',
   identifier_field: 'name',
   summary: '{{name}}',
@@ -476,7 +574,7 @@ const cms = {
   media_folder: '/public/media',
   public_folder: '/media',
   i18n: { structure: 'single_file', locales: languages, default_locale: defaultLang, initial_locales: 'all' },
-  collections: [news, researchLines, publications, projects, theses, consulting, tools, courses, collaborators, pages, translations],
+  collections: [news, researchLines, publications, projects, theses, consulting, tools, courses, members, collaborators, pages, translations],
 };
 
 await mkdir(new URL('public/admin/fonts/', root), { recursive: true });

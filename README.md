@@ -22,8 +22,8 @@ Every Monday (and on every push) a GitHub Action:
 
 | Path | What |
 | --- | --- |
-| `site.config.yaml` | Group name, description and institution, **members** (`id` + ORCID iD), languages, profile sections, features |
-| `data/people/<id>.yaml` | Per-member content ORCID lacks: name variants, title, teaching, talks…, plus per-member overrides (selected works, hidden items) |
+| `site.config.yaml` | Group name, description and institution, languages, profile sections, features |
+| `data/people/<id>.yaml` | **Members**: their name and ORCID iD, and what ORCID lacks: name variants, title, teaching, talks…, plus per-member overrides (selected works, hidden items) (*CMS*) |
 | `data/overrides.yaml` | Corrections to works (by DOI) applied for every member |
 | `content/news/<slug>/index.yaml` | News posts, every language in one file, with their images beside it (*CMS*) |
 | `content/courses/<slug>.yaml` | Courses taught by members of the group, current and past (*CMS*) |
@@ -93,7 +93,7 @@ Members' names in author lists link to their profiles.
 
 ## Editing content
 
-News, research lines, theses, courses, tools, collaborators and the interface texts can be edited without touching code, in
+News, research lines, theses, courses, tools, team members, collaborators and the interface texts can be edited without touching code, in
 the content editor ([Sveltia CMS](https://sveltiacms.app)) at **`/admin/`** of
 the site, e.g. `https://<site>/admin/`. It shows every language side by side
 and commits each change to the repository, which rebuilds and publishes the
@@ -183,7 +183,9 @@ ORCID and have no entry of their own, so their tags are in
 `content/publication-lines.yaml` (**Publications** in the CMS): one row per
 publication, by its key (`doi:10.…`, `hdl:11705/…`), with its `lines`. Tool and
 course pages show their lines at the top, linking to them. A tag naming a line
-or a publication that doesn't exist stops the build.
+that doesn't exist stops the build. One naming a publication the group no longer
+has (e.g. of a member who left) is skipped with a warning in the build's log, as
+are those featured on a line's page or linked from a news post.
 
 A research line can also **feature** up to five items of each type that best
 represent it (`featured:` with `publications`, `theses`, `tools` and `courses`,
@@ -202,14 +204,36 @@ two theses with placeholder text: replace or delete them.
 
 ## Adding a member
 
-1. Add `{ id: jane-doe, orcid: 0000-0000-0000-0000 }` under `members` in `site.config.yaml`
-   (add `pi: true` to mark a principal investigator: they get an "IP" badge and
-   are listed first)
-2. Optionally create `data/people/jane-doe.yaml` (copy an existing one as a template)
-3. Run `npm run fetch`: only the articles that are not already in `data/works.json` are fetched
+In the CMS, under **Team members**, create an entry with their name and ORCID iD
+(and *Principal investigator*, if they are one: they get a badge and are listed
+first). Publishing the change fetches their ORCID record and builds their page.
+
+By hand, it is a file, `data/people/<id>.yaml`; the `id` is in the address of
+their page, and is how news, courses and theses refer to them:
+
+```yaml
+name: Jane Doe
+orcid: 0000-0000-0000-0000
+pi: true                     # optional
+order: 7                     # place in the list, lowest first
+github: jane-doe             # optional, see "Checking ORCID records"
+nameVariants: ["Doe, Jane"]  # how their name is written in author lists
+profile:
+  title: { en: Lecturer, ca: Professora, es: Profesora }  # else, their job in ORCID
+  hideLinks: [Lens, Scopus]  # links of their ORCID record not to show
+works:                       # corrections, on their profile only
+  - doi: 10.1234/abcd
+    hide: true               # or selected, notMine, title, venue
+```
+
+Then run `npm run fetch`: only the articles that are not already in
+`data/works.json` are fetched. The rest of the fields (about, talks, teaching,
+skills…) are described in the CMS, in `scripts/cms-config.mjs`. Empty fields
+count as not set.
 
 When a member is removed, the next fetch deletes their ORCID record and any
-articles no remaining member lists.
+articles no remaining member lists. Take them out of the news, courses and theses
+that name them too, or their `id` is shown there instead of their name.
 
 ## Checking ORCID records
 
@@ -219,7 +243,7 @@ every weekly update, and whenever the data or the members change, and finds
 every member who appears in an article's author list but does not list the
 article in ORCID.
 
-- Members with a GitHub user (`github: <user>` in `site.config.yaml`) get **one
+- Members with a GitHub user (`github: <user>` in `data/people/<id>.yaml`) get **one
   issue** (label `orcid`) assigned to them, listing what is missing and how to
   add it. It is updated by every run (with a comment that mentions them when
   something new is missing) and closed automatically once everything is in
