@@ -10,17 +10,11 @@ en:
     - ISO/IEC standards
   authors:
     - antonio-crespi
+  guestAuthors: []
   image: process-map.png
   imageAlt: The process map of the process reference model for Machine Learning, with each process coloured by its origin
   summary: Our paper proposing a process reference model for Machine Learning systems, based on international standards, has been published in Future Generation Computer Systems. The model can be explored with MLProcessMap, our free web tool.
-  publications:
-    - doi:10.1016/j.future.2026.108873
-  tools:
-    - mlprocessmap
-  links:
-    - label: "UIB news: Researchers at the UIB propose a process reference model for Machine Learning"
-      url: https://www.uib.eu/
-  body: |
+  body: |-
     Our paper *Process standardization for machine learning systems: A reference model based on international standards* has been published in **Future Generation Computer Systems**.
 
     Process standards have long guided software engineering, but there is little equivalent guidance for Machine Learning projects. Standards such as ISO/IEC 5338 describe the lifecycle of AI systems at a high level, without the detail engineering teams need in practice.
@@ -38,14 +32,25 @@ en:
     ```cite
     doi:10.1016/j.future.2026.108873
     ```
-ca:
+  publications:
+    - doi:10.1016/j.future.2026.108873
+  tools:
+    - mlprocessmap
+  theses: []
+  courses: []
+  lines:
+    - intelligent-systems-engineering
+    - software-process-improvement
   links:
-    - label: "Notícia UIB: Investigadors de la UIB proposen un model de referència de processos per a l'Aprenentatge Automàtic"
-      url: https://www.uib.cat/
+    - label: 'UIB news: Researchers at the UIB propose a process reference model for Machine Learning'
+      url: https://www.uib.eu/
+  linkedin: ''
+  instagram: ''
+ca:
   title: Un model de referència de processos per a l'Aprenentatge Automàtic, ara a Future Generation Computer Systems i explorable en línia
   imageAlt: El mapa de processos del model de referència de processos per a l'Aprenentatge Automàtic, amb cada procés del color del seu origen
   summary: L'article en què proposam un model de referència de processos per a sistemes d'Aprenentatge Automàtic, basat en normes internacionals, s'ha publicat a Future Generation Computer Systems. El model es pot explorar amb MLProcessMap, la nostra eina web gratuïta.
-  body: |
+  body: |-
     El nostre article *Process standardization for machine learning systems: A reference model based on international standards* s'ha publicat a **Future Generation Computer Systems**.
 
     Fa temps que les normes de processos guien l'enginyeria del software, però per als projectes d'Aprenentatge Automàtic hi ha poques guies equivalents. Normes com la ISO/IEC 5338 descriuen el cicle de vida dels sistemes d'IA a un nivell alt, sense el detall que els equips d'enginyeria necessiten a la pràctica.
@@ -63,14 +68,14 @@ ca:
     ```cite
     doi:10.1016/j.future.2026.108873
     ```
-es:
   links:
-    - label: "Noticia UIB: Investigadores de la UIB proponen un modelo de referencia de procesos para el Aprendizaje Automático"
-      url: https://www.uib.es/
+    - label: "Notícia UIB: Investigadors de la UIB proposen un model de referència de processos per a l'Aprenentatge Automàtic"
+      url: https://www.uib.cat/
+es:
   title: Un modelo de referencia de procesos para el Aprendizaje Automático, ahora en Future Generation Computer Systems y explorable en línea
   imageAlt: El mapa de procesos del modelo de referencia de procesos para el Aprendizaje Automático, con cada proceso del color de su origen
   summary: El artículo en el que proponemos un modelo de referencia de procesos para sistemas de Aprendizaje Automático, basado en normas internacionales, se ha publicado en Future Generation Computer Systems. El modelo se puede explorar con MLProcessMap, nuestra herramienta web gratuita.
-  body: |
+  body: |-
     Nuestro artículo *Process standardization for machine learning systems: A reference model based on international standards* se ha publicado en **Future Generation Computer Systems**.
 
     Las normas de procesos guían desde hace tiempo la ingeniería del software, pero para los proyectos de Aprendizaje Automático hay pocas guías equivalentes. Normas como la ISO/IEC 5338 describen el ciclo de vida de los sistemas de IA a un nivel alto, sin el detalle que los equipos de ingeniería necesitan en la práctica.
@@ -88,3 +93,6 @@ es:
     ```cite
     doi:10.1016/j.future.2026.108873
     ```
+  links:
+    - label: 'Noticia UIB: Investigadores de la UIB proponen un modelo de referencia de procesos para el Aprendizaje Automático'
+      url: https://www.uib.es/
