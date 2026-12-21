@@ -1,11 +1,31 @@
 name: Maria Monserrat Barceló
 orcid: 0000-0002-7485-4709
+pi: false
 order: 2
 github: maria-monserrat-uib
 nameVariants:
   - Maria Monserrat
   - Maria Monserrat Barceló
 profile:
+  title:
+    en: Assistant lecturer with a PhD
+    ca: Professora Ajudant Doctora
+    es: Profesora Ayudante Doctora
+  email: ''
+  location: ''
+  photo: ''
+  links: []
   hideLinks:
     - Lens
     - Scopus
+about: null
+talks: []
+teaching: []
+supervision: []
+software: []
+skills: []
+languages: []
+works: []
+items: []
+sections: []
+collapsed: []
