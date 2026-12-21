@@ -1,8 +1,8 @@
 ---
 // The Specialised training page: /<lang>/training/. At its top, a box with the
 // logo of Project Management UIB and an introduction (content/pages/training/);
-// then the topics we can offer in-company training on (the titles of the
-// in-company courses), and the courses (content/courses/*.yaml). Only the
+// then the themes we can offer in-company training on, each with its courses
+// (content/training-topics/*.yaml), and the courses (content/courses/*.yaml). Only the
 // active ones (`active: true`) show at first; the status filter adds the rest,
 // each with an "Inactive" label (?inactive=1 in the address).
 // Only built when there are courses (the menu entry is hidden otherwise).
@@ -11,7 +11,7 @@ import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import FilterPanel from '../../../components/FilterPanel.astro';
 import PeopleList from '../../../components/PeopleList.astro';
-import { courses, trainingPage, group, languages, defaultLang } from '../../../lib/data.js';
+import { courses, trainingPage, trainingTopics, group, languages, defaultLang } from '../../../lib/data.js';
 import { strings, loc } from '../../../lib/i18n.js';
 import { localize } from '../../../lib/content.js';
 import { markdown } from '../../../lib/markdown.js';
@@ -53,8 +53,12 @@ const filters = list.every((course) => course.active) ? [] : [{
   none: { label: tr.onlyActive, match: '0' },
   options: [{ value: '1', label: tr.withInactive, match: null }],
 }];
-// The in-company courses' titles, as the topics we can offer training on.
-const topics = list.filter((course) => course.type === 'in-house').sort((a, b) => a.text.title.localeCompare(b.text.title, lang));
+// The themes we can offer training on, each with the courses in it.
+const topics = trainingTopics.map((topic) => ({
+  ...topic,
+  text: localize(topic.entry, lang),
+  courses: list.filter((course) => course.topic === topic.id),
+}));
 ---
 <Base lang={lang} nav="training" path="training/" title={`${title} — ${loc(group.name, lang, defaultLang)}`} description={page.intro ? page.intro.split('\n')[0] : undefined} lastModified={null}
   jsonLd={{
@@ -83,7 +87,16 @@ const topics = list.filter((course) => course.type === 'in-house').sort((a, b) =
       <div class="block-head"><h2 id="topics-heading">{tr.topics}</h2></div>
       <p class="training-topics-lead">{tr.topicsLead}</p>
       <ul class="topic-list">
-        {topics.map((course) => <li><a href={courseUrl(course, lang)} lang={course.text.translated ? undefined : course.text.lang}>{course.text.title}</a></li>)}
+        {topics.map((topic) => (
+          <li>
+            <h3 lang={topic.text.translated ? undefined : topic.text.lang}>{topic.text.title}</h3>
+            {topic.courses.length > 0 && (
+              <ul>
+                {topic.courses.map((course) => <li><a href={courseUrl(course, lang)} lang={course.text.translated ? undefined : course.text.lang}>{course.text.title}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
       </ul>
     </section>
   )}

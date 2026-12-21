@@ -424,12 +424,22 @@ export const trainingPages = [
   { id: 'in-company', types: ['in-house'] },
   { id: 'other', types: ['workshop', 'online', 'other'] },
 ];
+// The broad themes the group offers in-company training on
+// (content/training-topics/<slug>.yaml), by `order`: listed on the Specialised
+// training page, each with the courses that name it as their `topic`.
+export const trainingTopics = loadCollection('training-topics', ({ entry, id, order }) => ({ entry, id, order }));
+function topicOf(b, entry) {
+  const id = String(b.topic ?? '').trim();
+  if (id && !trainingTopics.some((x) => x.id === id)) throw new Error(`${entry.path}: training topic not found: ${id}`);
+  return id || null;
+}
 const monthsOf = (d) => (d ? d.year * 12 + (d.month ?? 1) : -Infinity);
 export const courses = loadCollection('courses', ({ entry, id, order, base: b }) => ({
   entry,
   id,
   order,
   type: courseTypes.includes(b.type) ? b.type : 'other',
+  topic: topicOf(b, entry),
   start: parseLooseDate(b.start),
   end: parseLooseDate(b.end),
   format: b.format,

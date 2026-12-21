@@ -181,7 +181,7 @@ const courses = folderCollection({
   name: 'courses',
   label: 'Courses',
   label_singular: 'Course',
-  description: 'Courses taught by members of the group, current and past. They are listed on the Specialised training page: the active ones first, the rest only when the status filter is set to all courses. The titles of the in-company courses are also its list of topics.',
+  description: 'Courses taught by members of the group, current and past. They are listed on the Specialised training page: the active ones first, the rest only when the status filter is set to all courses.',
   summary: '{{title}}',
   sortable_fields: ['start', 'order', 'title'],
   fields: [
@@ -189,8 +189,12 @@ const courses = folderCollection({
     orderField('Courses are listed newest first, by date; this number (lowest first) only orders courses that start in the same month.'),
     {
       name: 'type', label: 'Type', widget: 'select', required: false,
-      hint: 'In-company courses also give their title to the list of topics of the Specialised training page.',
       options: optionsFrom(texts.courses?.types),
+    },
+    {
+      name: 'topic', label: 'Training topic', widget: 'relation', collection: 'training-topics', required: false,
+      search_fields: ['title'], value_field: '{{slug}}', display_fields: ['title'],
+      hint: 'For in-company courses: the broad theme it is listed under, at the top of the Specialised training page. Themes are under Training topics.',
     },
     { name: 'active', label: 'Active', widget: 'boolean', required: false, hint: 'Currently offered: shown on the Specialised training page. Inactive courses are only shown there when the status filter is set to all courses, labelled as inactive.' },
     { name: 'summary', label: 'Description', widget: 'text', i18n: true, required: false },
@@ -211,6 +215,19 @@ const courses = folderCollection({
     { name: 'url', label: 'Link', widget: 'string', required: false, hint: 'The official information or enrolment page. Shown as a button on the course’s own page if it has one; otherwise “More information” leads here.' },
     { name: 'body', label: 'Page text', widget: 'markdown', i18n: true, required: false, hint: 'Optional. With text here the course gets a page of its own on this site (programme, teaching staff, prices…), and “More information” leads to it instead of the link above.' },
     linesField('the course'),
+  ],
+});
+
+const trainingTopics = folderCollection({
+  name: 'training-topics',
+  label: 'Training topics',
+  label_singular: 'Training topic',
+  description: 'The broad themes the group offers in-company training on, listed on the Specialised training page. Each one shows the courses that name it as their “Training topic”; one without courses is shown too.',
+  summary: '{{title}}',
+  sortable_fields: ['order', 'title'],
+  fields: [
+    { name: 'title', label: 'Title', widget: 'string', i18n: true, hint: 'General enough for several related courses, e.g. “Project Management”.' },
+    orderField('Topics are listed by this number, lowest first.'),
   ],
 });
 
@@ -574,7 +591,7 @@ const cms = {
   media_folder: '/public/media',
   public_folder: '/media',
   i18n: { structure: 'single_file', locales: languages, default_locale: defaultLang, initial_locales: 'all' },
-  collections: [news, researchLines, publications, projects, theses, consulting, tools, courses, members, collaborators, pages, translations],
+  collections: [news, researchLines, publications, projects, theses, consulting, tools, courses, trainingTopics, members, collaborators, pages, translations],
 };
 
 await mkdir(new URL('public/admin/fonts/', root), { recursive: true });

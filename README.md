@@ -27,6 +27,7 @@ Every Monday (and on every push) a GitHub Action:
 | `data/overrides.yaml` | Corrections to works (by DOI) applied for every member |
 | `content/news/<slug>/index.yaml` | News posts, every language in one file, with their images beside it (*CMS*) |
 | `content/courses/<slug>.yaml` | Courses taught by members of the group, current and past (*CMS*) |
+| `content/training-topics/<slug>.yaml` | The broad themes of in-company training, which group the courses (*CMS*) |
 | `content/tools/<slug>/index.yaml` | Tools the group has developed (the *Products* of the Transfer menu), with their images beside it: each is listed as a card and has a page of its own (*CMS*) |
 | `content/projects/<slug>.yaml` | Research projects (*CMS*) |
 | `content/consulting/<slug>.yaml` | Specialised consulting services (*CMS*) |
@@ -74,8 +75,9 @@ with none:
     `/<lang>/transfer/products/<slug>/`: a tool's own page (text, pictures, guides, links)
 - `/<lang>/training/`: Specialised training, one page: a box with the logo of
   Project Management UIB and an introduction (`content/pages/training/index.yaml`,
-  under **Pages** in the CMS, with the logo next to it), the topics we offer
-  in-company training on (the titles of the `in-house` courses), and the
+  under **Pages** in the CMS, with the logo next to it), the themes we offer
+  in-company training on (`content/training-topics/<slug>.yaml`), each with the
+  courses that name it as their `topic`, and the
   courses: only the active ones (`active: true`) at first, the others when
   its status filter is set to all courses (`?inactive=1`), labelled as inactive
   - `/<lang>/training/<slug>/`: a course's own page, if it has page text

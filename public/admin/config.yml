@@ -877,7 +877,7 @@ collections:
   - name: courses
     label: Courses
     label_singular: Course
-    description: "Courses taught by members of the group, current and past. They are listed on the Specialised training page: the active ones first, the rest only when the status filter is set to all courses. The titles of the in-company courses are also its list of topics."
+    description: "Courses taught by members of the group, current and past. They are listed on the Specialised training page: the active ones first, the rest only when the status filter is set to all courses."
     folder: content/courses
     extension: yaml
     format: yaml
@@ -903,7 +903,6 @@ collections:
         label: Type
         widget: select
         required: false
-        hint: In-company courses also give their title to the list of topics of the Specialised training page.
         options:
           - label: Microcredential
             value: microcredential
@@ -919,6 +918,17 @@ collections:
             value: online
           - label: Course
             value: other
+      - name: topic
+        label: Training topic
+        widget: relation
+        collection: training-topics
+        required: false
+        search_fields:
+          - title
+        value_field: "{{slug}}"
+        display_fields:
+          - title
+        hint: "For in-company courses: the broad theme it is listed under, at the top of the Specialised training page. Themes are under Training topics."
       - name: active
         label: Active
         widget: boolean
@@ -1032,6 +1042,31 @@ collections:
         display_fields:
           - title
         hint: The research lines the course belongs to. It is listed on their pages (Research › Research lines).
+  - name: training-topics
+    label: Training topics
+    label_singular: Training topic
+    description: The broad themes the group offers in-company training on, listed on the Specialised training page. Each one shows the courses that name it as their “Training topic”; one without courses is shown too.
+    folder: content/training-topics
+    extension: yaml
+    format: yaml
+    create: true
+    i18n: true
+    summary: "{{title}}"
+    sortable_fields:
+      - order
+      - title
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        i18n: true
+        hint: General enough for several related courses, e.g. “Project Management”.
+      - name: order
+        label: Order
+        widget: number
+        value_type: int
+        required: false
+        hint: Topics are listed by this number, lowest first.
   - name: members
     label: Team members
     label_singular: Member

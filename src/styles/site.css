@@ -796,12 +796,10 @@ h2 .count, h3 .count {
 .training-logo-boxed { margin: 0; padding: 0.6rem 0.9rem; border-radius: 8px; background: #fff; }
 @media (max-width: 760px) { .training-intro { gap: 1rem; padding: 1.2rem; } }
 .training-topics-lead { margin: 0 0 1rem; color: var(--muted); }
-.topic-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
-.topic-list a {
-  display: block; height: 100%; padding: 0.75rem 1rem; border: 1px solid var(--rule); border-radius: 8px;
-  background: var(--surface); color: var(--fg); font-weight: 600;
-}
-.topic-list a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.topic-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.topic-list > li { padding: 1rem 1.15rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+.topic-list h3 { margin: 0; color: var(--fg); font-size: 1.1rem; line-height: 1.3; }
+.topic-list ul { display: grid; gap: 0.45rem; margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: 0.95rem; line-height: 1.4; }
 .kind-inactive { background: var(--rule); color: var(--muted); }
 .course-inactive .card-main { opacity: 0.85; }
 .apply-button { margin: 0.5rem 0 0.3rem; font-size: 0.9rem; }
