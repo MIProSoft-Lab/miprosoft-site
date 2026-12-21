@@ -58,7 +58,8 @@ with none:
     description, researchers and, for every page with items linked to it, its
     featured items and a "More" button to that page filtered by the line (see below)
   - `/<lang>/research/publications/`: the group's publications, each paper once,
-    with filters by year range (`?from=2020&to=2026`) and open access (`?oa=1`)
+    with filters by year range (`?from=2020&to=2026`), open access (`?oa=1`) and
+    research line
   - `/<lang>/research/projects/`: research projects
 - Teaching: supervised theses, one page per type (also listed on each
   supervisor's profile, under "Supervised theses"):
@@ -75,12 +76,17 @@ with none:
   Project Management UIB and an introduction (`content/pages/training/index.yaml`,
   under **Pages** in the CMS, with the logo next to it), the topics we offer
   in-company training on (the titles of the `in-house` courses), and the
-  courses: only the active ones (`active: true`) at first, the others with
-  "Show inactive courses" (`?inactive=1`), labelled as inactive
+  courses: only the active ones (`active: true`) at first, the others when
+  its status filter is set to all courses (`?inactive=1`), labelled as inactive
   - `/<lang>/training/<slug>/`: a course's own page, if it has page text
 
-The other list pages have a filter by research line; `?line=<slug>` in the address
-picks one. The old addresses (`/research/theses/`, `/research/tools/`,
+The other list pages have a filter by research line (`?line=<slug>`). Every page
+shows its filters in the same panel, `src/components/FilterPanel.astro`: one
+drop-down per filter, with a single choice or several (`?line=a&line=b`: either
+of them). To add a filter, add it to the page's list of filters (they are
+described in `src/lib/filters.js`) and the attribute it reads to the entries.
+
+The old addresses (`/research/theses/`, `/research/tools/`,
 `/teaching/courses/`, `/tools/<slug>/`…) redirect to the new ones.
 
 Members' names in author lists link to their profiles.

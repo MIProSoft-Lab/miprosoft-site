@@ -1,12 +1,13 @@
 ---
 // Research projects (content/projects/*.yaml), newest first, as cards: the
 // project, its funder and reference, dates and team, with a filter by research
-// line (?line=<slug> picks one). Only built when there are projects (the menu
+// line (?line=<slug>). Only built when there are projects (the menu
 // entry is hidden otherwise).
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
 import PeopleList from '../../../../components/PeopleList.astro';
-import LineFilter from '../../../../components/LineFilter.astro';
+import FilterPanel from '../../../../components/FilterPanel.astro';
+import { lineFilter } from '../../../../lib/filters.js';
 import { projects, group, languages, defaultLang } from '../../../../lib/data.js';
 import { strings, loc } from '../../../../lib/i18n.js';
 import { localize } from '../../../../lib/content.js';
@@ -34,7 +35,7 @@ const list = projects.map((project) => {
 <Base lang={lang} nav="research" subnav="projects" path="research/projects/" title={`${p.title} — ${name}`} description={p.lead} lastModified={null}>
   <PageHead slot="hero" title={p.title} lead={p.lead} crumbs={[{ label: t.nav.home, href: `${base}${lang}/` }, { label: t.nav.research }]} />
 
-  <LineFilter items={list} lang={lang} />
+  <FilterPanel filters={[lineFilter(lang)]} items={list} lang={lang} />
   <ul class="card-list">
     {list.map((project) => (
       <li class="card" id={project.id} data-lines={project.lines.join(' ')}>

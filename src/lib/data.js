@@ -436,7 +436,7 @@ export const courses = loadCollection('courses', ({ entry, id, order, base: b })
   // Taught when someone asks for it (e.g. in-house for a company), with no dates of its own.
   onDemand: Boolean(b.onDemand),
   // Currently offered: listed on the Specialised training page; the others
-  // only show there with "Show inactive courses".
+  // only show there when its status filter is set to all courses.
   active: Boolean(b.active),
   // Courses with page text get a page of their own (/<lang>/training/<slug>/).
   hasPage: languages.some((l) => String(entry.data[l]?.body ?? '').trim()),

@@ -36,7 +36,6 @@ research:
   openProposals: Propuestas abiertas a candidaturas
   openProposalsLead: Temas que proponemos, abiertos a los estudiantes que quieran hacerlos. Para solicitarlos, contactad con la dirección o, si está el botón, usad la web de la universidad.
   applyOfficial: Solicítala en la web de la universidad
-  noMatchesTheses: No hay nada con este filtro.
   supervisors: Dirección
   support: Con el apoyo de
   tool: Producto
@@ -45,14 +44,21 @@ research:
   lineMore: Más información
   lineEmpty: Todavía no hay nada en la web vinculado a esta línea de investigación.
   more: Más
-  filterByLine: Filtrar por línea de investigación
-  allLines: Todas
-  filterByYear: Filtrar por año
-  yearFrom: Desde
-  yearTo: Hasta
-  filterByOpenAccess: Filtrar por acceso abierto
-  allPublications: Todas
-  noMatches: Ninguna publicación coincide con estos filtros.
+filters:
+  title: Filtros
+  all: Todo
+  clear: Borrar filtros
+  results: Se muestran {n} de {total}
+  line: Línea de investigación
+  yearFrom: Desde el año
+  yearTo: Hasta el año
+  anyYear: Cualquiera
+  access: Acceso
+  category: Categoría
+  tag: Etiqueta
+  status: Estado
+  empty: No hay nada con estos filtros.
+  emptyPublications: Ninguna publicación coincide con estos filtros.
 courses:
   types:
     microcredential: Microcredencial
@@ -110,7 +116,8 @@ trainingPage:
   topics: Temas de formación in-company
   topicsLead: Podemos ofrecer formación especializada a su organización sobre estos temas, entre otros.
   courses: Cursos
-  showInactive: Mostrar también los cursos no activos
+  onlyActive: Cursos activos
+  withInactive: Todos los cursos, también los no activos
   inactive: No activo
 projects:
   title: Proyectos
@@ -133,9 +140,6 @@ news:
   all: Todas las noticias
   item: Noticia
   tags: Etiquetas
-  filterByCategory: Categoría
-  filterByTag: Etiqueta
-  allFilter: Todas
   by: Por
   empty: Todavía no hay ninguna entrada.
   notTranslated: Esta entrada no está disponible en español; se muestra en {language}.

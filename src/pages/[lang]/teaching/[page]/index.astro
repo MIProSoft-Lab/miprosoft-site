@@ -1,14 +1,15 @@
 ---
 // The pages of the Teaching menu: /<lang>/teaching/<page>/, one per type of
 // thesis supervised by members (bachelor's, master's, PhD; see thesisPages),
-// newest first, with a filter by research line (?line=<slug> picks one). The
+// newest first, with a filter by research line (?line=<slug>). The
 // proposals of that type open to candidates come first, in a box of their own.
 // A page is only built when it has theses or proposals (the menu entry is
 // hidden otherwise).
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
 import ThesisList from '../../../../components/ThesisList.astro';
-import LineFilter from '../../../../components/LineFilter.astro';
+import FilterPanel from '../../../../components/FilterPanel.astro';
+import { lineFilter } from '../../../../lib/filters.js';
 import { theses, thesisProposals, thesisPages, group, languages, defaultLang } from '../../../../lib/data.js';
 import { strings, loc } from '../../../../lib/i18n.js';
 
@@ -30,7 +31,7 @@ const name = loc(group.name, lang, defaultLang);
 <Base lang={lang} nav="teaching" subnav={page} path={`teaching/${page}/`} description={t.descriptions.theses[type]} title={`${title} — ${name}`} lastModified={null}>
   <PageHead slot="hero" title={title} crumbs={[{ label: t.nav.home, href: `${base}${lang}/` }, { label: t.nav.teaching }]} />
 
-  <LineFilter items={[...proposals, ...list]} lang={lang} />
+  <FilterPanel filters={[lineFilter(lang)]} items={[...proposals, ...list]} lang={lang} />
   {proposals.length > 0 && (
     <section class="proposals" data-hide-empty aria-labelledby="proposals-heading">
       <h2 id="proposals-heading">{r.openProposals}</h2>
@@ -39,5 +40,4 @@ const name = loc(group.name, lang, defaultLang);
     </section>
   )}
   <ThesisList theses={list} lang={lang} flat />
-  <p class="empty filters-empty" hidden>{r.noMatchesTheses}</p>
 </Base>

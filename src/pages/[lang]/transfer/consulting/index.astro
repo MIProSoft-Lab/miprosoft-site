@@ -1,11 +1,12 @@
 ---
 // Specialised consulting services the group offers to companies and
 // institutions (content/consulting/*.yaml), as cards with their description,
-// and a filter by research line (?line=<slug> picks one). Only built when there
+// and a filter by research line (?line=<slug>). Only built when there
 // are services (the menu entry is hidden otherwise).
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
-import LineFilter from '../../../../components/LineFilter.astro';
+import FilterPanel from '../../../../components/FilterPanel.astro';
+import { lineFilter } from '../../../../lib/filters.js';
 import { consulting, group, languages, defaultLang } from '../../../../lib/data.js';
 import { strings, loc } from '../../../../lib/i18n.js';
 import { localize } from '../../../../lib/content.js';
@@ -28,7 +29,7 @@ const list = consulting.map((service) => {
 <Base lang={lang} nav="transfer" subnav="consulting" path="transfer/consulting/" title={`${page.title} — ${name}`} description={page.lead} lastModified={null}>
   <PageHead slot="hero" title={page.title} lead={page.lead} crumbs={[{ label: t.nav.home, href: `${base}${lang}/` }, { label: t.nav.transfer }]} />
 
-  <LineFilter items={list} lang={lang} />
+  <FilterPanel filters={[lineFilter(lang)]} items={list} lang={lang} />
   <ul class="card-list">
     {list.map((service) => (
       <li class="card" id={service.id} data-lines={service.lines.join(' ')}>

@@ -3,12 +3,13 @@
 // logo of Project Management UIB and an introduction (content/pages/training/);
 // then the topics we can offer in-company training on (the titles of the
 // in-company courses), and the courses (content/courses/*.yaml). Only the
-// active ones (`active: true`) show at first; "Show inactive courses" adds the
-// rest, each with an "Inactive" label (?inactive=1 in the address).
+// active ones (`active: true`) show at first; the status filter adds the rest,
+// each with an "Inactive" label (?inactive=1 in the address).
 // Only built when there are courses (the menu entry is hidden otherwise).
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
+import FilterPanel from '../../../components/FilterPanel.astro';
 import PeopleList from '../../../components/PeopleList.astro';
 import { courses, trainingPage, group, languages, defaultLang } from '../../../lib/data.js';
 import { strings, loc } from '../../../lib/i18n.js';
@@ -43,7 +44,15 @@ const list = courses
     return { ...course, text, facts: courseFacts(course, text, lang), moreInfo: courseMoreInfo(course, lang) };
   })
   .sort((a, b) => b.active - a.active);
-const inactive = list.filter((course) => !course.active).length;
+// Only the active courses, or all of them; no filter if every course is active.
+const filters = list.every((course) => course.active) ? [] : [{
+  name: 'inactive',
+  attr: 'inactive',
+  valuesOf: (course) => [course.active ? '0' : '1'],
+  label: t.filters.status,
+  none: { label: tr.onlyActive, match: '0' },
+  options: [{ value: '1', label: tr.withInactive, match: null }],
+}];
 // The in-company courses' titles, as the topics we can offer training on.
 const topics = list.filter((course) => course.type === 'in-house').sort((a, b) => a.text.title.localeCompare(b.text.title, lang));
 ---
@@ -81,14 +90,10 @@ const topics = list.filter((course) => course.type === 'in-house').sort((a, b) =
 
   <section class="block" aria-labelledby="courses-heading">
     <div class="block-head"><h2 id="courses-heading">{tr.courses}</h2></div>
-    {inactive > 0 && (
-      <div class="pill-filter inactive-filter" role="group" aria-label={tr.courses}>
-        <button type="button" aria-pressed="false">{tr.showInactive} <span class="pill-filter-count">{inactive}</span></button>
-      </div>
-    )}
+    <FilterPanel filters={filters} items={list} lang={lang} />
     <ul class="card-list course-list">
       {list.map((course) => (
-        <li class:list={['card course', { 'course-inactive': !course.active }]} id={course.id} data-inactive={course.active ? undefined : ''}>
+        <li class:list={['card course', { 'course-inactive': !course.active }]} id={course.id} data-inactive={course.active ? '0' : '1'} data-out={course.active ? undefined : ''}>
           <div class="card-main">
             <p class="news-meta">
               {course.type && <span class="kind kind-news">{c.types[course.type] ?? course.type}</span>}
@@ -116,26 +121,3 @@ const topics = list.filter((course) => course.type === 'in-house').sort((a, b) =
     </ul>
   </section>
 </Base>
-
-<script>
-  // "Show inactive courses": a switch, kept in the address (?inactive=1). A
-  // link to an inactive course's card (#slug) shows them too.
-  const button = document.querySelector('.inactive-filter button');
-  const list = document.querySelector('.course-list');
-  if (button && list) {
-    const apply = (show) => {
-      button.setAttribute('aria-pressed', String(show));
-      list.classList.toggle('show-inactive', show);
-      const url = new URL(location.href);
-      if (show) url.searchParams.set('inactive', '1');
-      else url.searchParams.delete('inactive');
-      history.replaceState(history.state, '', url);
-    };
-    button.addEventListener('click', () => apply(button.getAttribute('aria-pressed') !== 'true'));
-    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (new URLSearchParams(location.search).get('inactive') === '1' || target?.hasAttribute('data-inactive')) {
-      apply(true);
-      target?.scrollIntoView();
-    }
-  }
-</script>

@@ -877,7 +877,7 @@ collections:
   - name: courses
     label: Courses
     label_singular: Course
-    description: "Courses taught by members of the group, current and past. They are listed on the Specialised training page: the active ones first, the rest only with “Show inactive courses”. The titles of the in-company courses are also its list of topics."
+    description: "Courses taught by members of the group, current and past. They are listed on the Specialised training page: the active ones first, the rest only when the status filter is set to all courses. The titles of the in-company courses are also its list of topics."
     folder: content/courses
     extension: yaml
     format: yaml
@@ -923,7 +923,7 @@ collections:
         label: Active
         widget: boolean
         required: false
-        hint: "Currently offered: shown on the Specialised training page. Inactive courses are only shown there with “Show inactive courses”, labelled as inactive."
+        hint: "Currently offered: shown on the Specialised training page. Inactive courses are only shown there when the status filter is set to all courses, labelled as inactive."
       - name: summary
         label: Description
         widget: text
@@ -1333,11 +1333,6 @@ collections:
                 i18n: true
                 required: false
                 widget: string
-              - name: noMatchesTheses
-                label: No matches theses
-                i18n: true
-                required: false
-                widget: string
               - name: supervisors
                 label: Supervisors
                 i18n: true
@@ -1378,18 +1373,35 @@ collections:
                 i18n: true
                 required: false
                 widget: string
-              - name: filterByLine
-                label: Filter by line
+          - name: filters
+            label: Filters
+            i18n: true
+            required: false
+            widget: object
+            collapsed: true
+            fields:
+              - name: title
+                label: Title
                 i18n: true
                 required: false
                 widget: string
-              - name: allLines
-                label: All lines
+              - name: all
+                label: All
                 i18n: true
                 required: false
                 widget: string
-              - name: filterByYear
-                label: Filter by year
+              - name: clear
+                label: Clear
+                i18n: true
+                required: false
+                widget: string
+              - name: results
+                label: Results
+                i18n: true
+                required: false
+                widget: string
+              - name: line
+                label: Line
                 i18n: true
                 required: false
                 widget: string
@@ -1403,18 +1415,38 @@ collections:
                 i18n: true
                 required: false
                 widget: string
-              - name: filterByOpenAccess
-                label: Filter by open access
+              - name: anyYear
+                label: Any year
                 i18n: true
                 required: false
                 widget: string
-              - name: allPublications
-                label: All publications
+              - name: access
+                label: Access
                 i18n: true
                 required: false
                 widget: string
-              - name: noMatches
-                label: No matches
+              - name: category
+                label: Category
+                i18n: true
+                required: false
+                widget: string
+              - name: tag
+                label: Tag
+                i18n: true
+                required: false
+                widget: string
+              - name: status
+                label: Status
+                i18n: true
+                required: false
+                widget: string
+              - name: empty
+                label: Empty
+                i18n: true
+                required: false
+                widget: string
+              - name: emptyPublications
+                label: Empty publications
                 i18n: true
                 required: false
                 widget: string
@@ -1641,8 +1673,13 @@ collections:
                 i18n: true
                 required: false
                 widget: string
-              - name: showInactive
-                label: Show inactive
+              - name: onlyActive
+                label: Only active
+                i18n: true
+                required: false
+                widget: string
+              - name: withInactive
+                label: With inactive
                 i18n: true
                 required: false
                 widget: string
@@ -1759,21 +1796,6 @@ collections:
                 widget: string
               - name: tags
                 label: Tags
-                i18n: true
-                required: false
-                widget: string
-              - name: filterByCategory
-                label: Filter by category
-                i18n: true
-                required: false
-                widget: string
-              - name: filterByTag
-                label: Filter by tag
-                i18n: true
-                required: false
-                widget: string
-              - name: allFilter
-                label: All filter
                 i18n: true
                 required: false
                 widget: string

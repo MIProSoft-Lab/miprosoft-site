@@ -71,7 +71,7 @@ const groups = flat
       <div id={`${idPrefix}-${g.id}`}>
       <ol class="pubs" id={`${idPrefix}-${g.id}-list`}>
         {g.items.map((w, i) => (
-          <li class:list={['pub', { selected: w.selected }]} id={anchors ? workAnchor(w) : undefined} data-lines={(w.lines ?? []).join(' ')} data-year={w.date?.year ?? ''} data-older={isOlder(w.date?.year) ? '' : undefined} data-open-access={w.openAccess ? '' : undefined}>
+          <li class:list={['pub', { selected: w.selected }]} id={anchors ? workAnchor(w) : undefined} data-lines={(w.lines ?? []).join(' ')} data-year={w.date?.year ?? ''} data-older={isOlder(w.date?.year) ? '' : undefined} data-open-access={w.openAccess ? '1' : ''}>
             {/* Timeline: the year is shown once per run of works from the same year. */}
             <span class:list={['pub-year', { repeat: i > 0 && g.items[i - 1].date?.year === w.date?.year }]}><span class="year-label">{w.date?.year ?? ''}</span></span>
             <div class="pub-body">

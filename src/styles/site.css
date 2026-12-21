@@ -507,8 +507,6 @@ h2 .count, h3 .count {
 :root[data-theme='dark'] .kind-news { background: #0a4f91; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .kind-news { background: #0a4f91; } }
 
-.news-filter { margin-bottom: 1.5rem; }
-.filter-count { opacity: 0.7; margin-left: 0.2em; }
 .empty { color: var(--muted); }
 
 /* Post page */
@@ -615,45 +613,62 @@ h2 .count, h3 .count {
 
 /* ---------- Cards: courses, research lines, tools ---------- */
 
-/* Filters as pills like the profile chips (courses by type; publications,
-   theses, tools, courses and news by research line); the chosen one in UIB
-   blue, like the course's type tag. */
-.pill-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 1.75rem; }
-.pill-filter-label {
-  margin-right: 0.4rem; color: var(--muted);
-  font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+/* The panel of filters above a list (FilterPanel.astro): a drop-down per
+   filter, then how many entries are left and the button to clear them. */
+.filter-panel {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 1.5rem;
+  margin: 0 0 1.75rem; padding: 1rem 1.15rem;
+  border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow);
 }
-.pill-filter button {
-  --pill-bg: var(--accent);
-  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem 0.4rem 1rem;
-  border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow);
-  color: var(--fg); font: 0.9rem var(--sans); cursor: pointer;
-  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+.filter-fields { flex: 1 1 24rem; min-width: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.filter { position: relative; flex: 0 1 15rem; min-width: 0; }
+.filter-short { flex-basis: 8rem; }
+.filter-toggle {
+  position: relative; display: block; width: 100%; padding: 0.45rem 2.1rem 0.45rem 0.8rem;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--bg);
+  color: var(--fg); font: 0.95rem/1.35 var(--sans); text-align: left; cursor: pointer;
+  transition: border-color 0.15s;
 }
-.pill-filter button:hover { border-color: var(--accent); color: var(--accent); }
-.pill-filter button[aria-pressed='true'] { border-color: var(--pill-bg); background: var(--pill-bg); color: var(--on-accent); }
-.pill-filter-count {
-  min-width: 1.5rem; padding: 0.05rem 0.4rem; border-radius: 999px; text-align: center;
-  background: var(--tint); color: var(--accent); font-size: 0.75rem; font-weight: 700;
+.filter-toggle::after {
+  content: ''; position: absolute; right: 0.95rem; top: 50%; width: 0.45em; height: 0.45em; margin-top: -0.35em;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg);
 }
-.pill-filter button[aria-pressed='true'] .pill-filter-count { background: rgb(255 255 255 / 0.2); color: var(--on-accent); }
-:root[data-theme='dark'] .pill-filter button { --pill-bg: #0a4f91; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .pill-filter button { --pill-bg: #0a4f91; } }
-@media (prefers-reduced-motion: reduce) { .pill-filter button { transition: none; } }
-@media (max-width: 760px) { .pill-filter-label { flex-basis: 100%; } }
-/* The year range: two menus, "From" and "To". */
-.year-select { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--muted); font-size: 0.9rem; }
-.year-select select {
-  padding: 0.4rem 2rem 0.4rem 0.9rem; border: 1px solid var(--rule); border-radius: 999px;
-  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.7rem center / 0.75rem;
-  box-shadow: var(--shadow); color: var(--fg); font: 0.9rem var(--sans); cursor: pointer; appearance: none;
+.filter-toggle[aria-expanded='true']::after { margin-top: -0.1em; transform: rotate(-135deg); }
+.filter-toggle:hover, .filter-toggle[aria-expanded='true'] { border-color: var(--accent); }
+.filter-label { display: block; color: var(--muted); font-size: 0.75rem; }
+.filter-value { display: flex; gap: 0.35rem; white-space: nowrap; }
+.filter-value-text { overflow: hidden; text-overflow: ellipsis; }
+.filter.is-active .filter-toggle { border-color: var(--accent); background: var(--tint); }
+.filter.is-active .filter-value { color: var(--accent); font-weight: 700; }
+.filter-menu {
+  position: absolute; top: calc(100% + 0.3rem); left: 0; z-index: 4;
+  min-width: 100%; width: max-content; max-width: min(24rem, calc(100vw - 2rem)); max-height: min(22rem, 60vh); overflow-y: auto;
+  margin: 0; padding: 0.35rem; border: 1px solid var(--rule); border-radius: 8px;
+  background: var(--surface); box-shadow: 0 8px 24px rgb(16 24 40 / 0.18);
 }
-.year-select select:hover, .year-select select:focus-visible { border-color: var(--accent); }
-/* Two filters on a page (type, research line) sit closer together. */
-.pill-filter + .pill-filter { margin-top: -0.9rem; }
-.pub-toggle + .pill-filter { margin-top: 0.4rem; }
-/* Entries a filter leaves out. */
-[data-out-line], [data-out-type], [data-out-category], [data-out-tag], [data-out-year], [data-out-oa], [data-out-group] { display: none !important; }
+.filter-menu.to-left { left: auto; right: 0; }
+.filter-option {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem; border-radius: 6px;
+  font-size: 0.95rem; line-height: 1.35; cursor: pointer;
+}
+.filter-option:hover, .filter-option:focus-within { background: var(--tint); }
+.filter-option input { flex: none; width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); cursor: inherit; }
+.filter-option-label { flex: 1; }
+.filter-option-count { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.filter-option.is-empty { color: var(--muted); }
+.filter-status { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; min-height: 2.2rem; color: var(--muted); font-size: 0.9rem; }
+.filter-status p { margin: 0; }
+.filter-clear { padding: 0.35rem 0; border: 0; background: none; color: var(--accent); font: 700 0.9rem var(--sans); cursor: pointer; }
+.filter-clear:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .filter-toggle { transition: none; } }
+@media (max-width: 760px) {
+  .filter-fields { flex-basis: 100%; }
+  .filter { flex: 1 1 100%; }
+  .filter-short { flex: 1 1 7rem; }
+  .filter-menu { max-width: none; width: 100%; }
+}
+/* Entries the filters leave out. */
+[data-out], [data-out-group] { display: none !important; }
 
 /* A wide card: the main text, and an optional tinted side panel. */
 .card-list { display: flex; flex-direction: column; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
@@ -763,7 +778,7 @@ h2 .count, h3 .count {
 .pub-title .status-badge { margin-left: 0.5rem; vertical-align: 0.12em; }
 /* The Specialised training page: its introduction box (logo and text), the
    topics we offer in-company training on, and inactive courses (hidden until
-   "Show inactive courses"). */
+   the status filter is set to all courses). */
 .training-intro {
   display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; margin: 0 0 2.5rem; padding: 1.6rem 1.8rem;
   border-radius: 10px; background: var(--tint); border-left: 4px solid var(--accent);
@@ -783,10 +798,8 @@ h2 .count, h3 .count {
   background: var(--surface); color: var(--fg); font-weight: 600;
 }
 .topic-list a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-.course-list:not(.show-inactive) > [data-inactive] { display: none; }
 .kind-inactive { background: var(--rule); color: var(--muted); }
 .course-inactive .card-main { opacity: 0.85; }
-.inactive-filter { margin-bottom: 1.25rem; }
 .apply-button { margin: 0.5rem 0 0.3rem; font-size: 0.9rem; }
 .thesis-description { margin: 0.35rem 0 0.2rem; max-width: 46rem; color: var(--fg); font-size: 0.95rem; }
 /* Open proposals, in a tinted box above the theses of a Teaching page. */

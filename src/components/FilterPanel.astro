@@ -1,0 +1,74 @@
+---
+// The filters of a page's list, in a panel above it: one drop-down per filter,
+// to choose one option or several, how many entries are left and a button to
+// clear them. They add up: an entry shows if it matches every filter. The
+// choices are kept in the address, so other pages can link to a filtered list.
+// The entries carry the attributes the filters read (see src/lib/filters.js,
+// which also describes a filter); src/scripts/filters.js does the filtering.
+//   filters: the page's filters; those with no option in use are left out
+//   items:   the entries listed, for how many each option has
+//   empty:   the message when no entry is left (optional)
+import { strings } from '../lib/i18n.js';
+
+const { filters, items, lang, empty } = Astro.props;
+const f = strings(lang).filters;
+const count = (filter, match) => items.filter((x) => match == null || filter.valuesOf(x).includes(match)).length;
+const shown = filters
+  .map((filter) => ({
+    ...filter,
+    options: filter.options
+      .map((o) => ({ ...o, match: o.match === undefined ? o.value : o.match }))
+      .map((o) => ({ ...o, n: count(filter, o.match) }))
+      .filter((o) => o.n > 0),
+    none: { value: '', label: filter.none?.label ?? f.all, match: filter.none?.match ?? null },
+  }))
+  .filter((filter) => filter.options.length > 0);
+// How many entries show before anything is chosen.
+const initial = items.filter((x) => shown.every((s) => s.none.match == null || s.valuesOf(x).includes(s.none.match))).length;
+---
+{shown.length > 0 && (
+  <>
+  <section class="filter-panel" aria-label={f.title} data-filter-panel>
+    <div class="filter-fields">
+      {shown.map((s) => (
+        <div class:list={['filter', { 'filter-short': s.range }]} data-filter={s.name} data-attr={s.attr} data-range={s.range}>
+          <button type="button" class="filter-toggle" aria-expanded="false" aria-controls={`filter-${s.name}`}>
+            <span class="filter-label">{s.label}<span class="visually-hidden">:</span></span>
+            <span class="filter-value"><span class="filter-value-text">{s.none.label}</span> <span class="filter-more"></span></span>
+          </button>
+          <fieldset class="filter-menu" id={`filter-${s.name}`} hidden>
+            <legend class="visually-hidden">{s.label}</legend>
+            {[s.none, ...s.options].map((o) => (
+              <label class="filter-option">
+                <input
+                  type={s.multiple && o.value ? 'checkbox' : 'radio'}
+                  name={`filter-${s.name}`}
+                  value={o.value}
+                  checked={!o.value}
+                  data-match={o.match}
+                  autocomplete="off"
+                />
+                <span class="filter-option-label">{o.label}</span>
+                {!s.range && <span class="filter-option-count">{o.n ?? count(s, o.match)}</span>}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      ))}
+    </div>
+    <div class="filter-status">
+      <p role="status" data-text={f.results}>{f.results.replace('{n}', initial).replace('{total}', items.length)}</p>
+      <button type="button" class="filter-clear" hidden>{f.clear}</button>
+    </div>
+  </section>
+  <p class="empty filters-empty" hidden>{empty ?? f.empty}</p>
+  {/* The filters need JavaScript. */}
+  <noscript><style>.filter-panel { display: none; }</style></noscript>
+  </>
+)}
+
+<script>
+  import { setupFilters } from '../scripts/filters.js';
+
+  setupFilters();
+</script>

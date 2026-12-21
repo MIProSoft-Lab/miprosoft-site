@@ -188,7 +188,7 @@ const courses = folderCollection({
   name: 'courses',
   label: 'Courses',
   label_singular: 'Course',
-  description: 'Courses taught by members of the group, current and past. They are listed on the Specialised training page: the active ones first, the rest only with “Show inactive courses”. The titles of the in-company courses are also its list of topics.',
+  description: 'Courses taught by members of the group, current and past. They are listed on the Specialised training page: the active ones first, the rest only when the status filter is set to all courses. The titles of the in-company courses are also its list of topics.',
   summary: '{{title}}',
   sortable_fields: ['start', 'order', 'title'],
   fields: [
@@ -199,7 +199,7 @@ const courses = folderCollection({
       hint: 'In-company courses also give their title to the list of topics of the Specialised training page.',
       options: optionsFrom(texts.courses?.types),
     },
-    { name: 'active', label: 'Active', widget: 'boolean', required: false, hint: 'Currently offered: shown on the Specialised training page. Inactive courses are only shown there with “Show inactive courses”, labelled as inactive.' },
+    { name: 'active', label: 'Active', widget: 'boolean', required: false, hint: 'Currently offered: shown on the Specialised training page. Inactive courses are only shown there when the status filter is set to all courses, labelled as inactive.' },
     { name: 'summary', label: 'Description', widget: 'text', i18n: true, required: false },
     memberSelect('instructors', 'Instructors', 'Group members; they link to their profiles.'),
     guestList('guestInstructors', 'Other instructors'),

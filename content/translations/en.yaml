@@ -36,7 +36,6 @@ research:
   openProposals: Open proposals
   openProposalsLead: Topics we propose, open to students who want to do them. To apply, contact the supervisors or, where there is a button, use the university’s website.
   applyOfficial: Apply on the university’s website
-  noMatchesTheses: Nothing matches this filter.
   supervisors: Supervisors
   support: With the support of
   tool: Product
@@ -45,14 +44,21 @@ research:
   lineMore: More information
   lineEmpty: Nothing on the website is linked to this research line yet.
   more: More
-  filterByLine: Filter by research line
-  allLines: All
-  filterByYear: Filter by year
-  yearFrom: From
-  yearTo: To
-  filterByOpenAccess: Filter by open access
-  allPublications: All
-  noMatches: No publication matches these filters.
+filters:
+  title: Filters
+  all: All
+  clear: Clear filters
+  results: Showing {n} of {total}
+  line: Research line
+  yearFrom: From year
+  yearTo: To year
+  anyYear: Any
+  access: Access
+  category: Category
+  tag: Tag
+  status: Status
+  empty: Nothing matches these filters.
+  emptyPublications: No publication matches these filters.
 courses:
   types:
     microcredential: Microcredential
@@ -110,7 +116,8 @@ trainingPage:
   topics: Topics for in-company training
   topicsLead: We can offer specialised training for your organisation on these topics, among others.
   courses: Courses
-  showInactive: Show inactive courses
+  onlyActive: Active courses
+  withInactive: All courses, including inactive
   inactive: Inactive
 projects:
   title: Projects
@@ -133,9 +140,6 @@ news:
   all: All news
   item: News
   tags: Tags
-  filterByCategory: Category
-  filterByTag: Tag
-  allFilter: All
   by: By
   empty: Nothing posted yet.
   notTranslated: This post is not available in English; it is shown in {language}.

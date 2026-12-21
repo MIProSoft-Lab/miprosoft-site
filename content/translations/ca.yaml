@@ -36,7 +36,6 @@ research:
   openProposals: Propostes obertes a candidatures
   openProposalsLead: Temes que proposam, oberts als estudiants que els vulguin fer. Per sol·licitar-los, contactau amb la direcció o, si hi ha el botó, emprau el web de la universitat.
   applyOfficial: Sol·licita-la al web de la universitat
-  noMatchesTheses: No hi ha res amb aquest filtre.
   supervisors: Direcció
   support: Amb el suport de
   tool: Producte
@@ -45,14 +44,21 @@ research:
   lineMore: Més informació
   lineEmpty: Encara no hi ha res al web vinculat a aquesta línia de recerca.
   more: Més
-  filterByLine: Filtra per línia de recerca
-  allLines: Totes
-  filterByYear: Filtra per any
-  yearFrom: Des de
-  yearTo: Fins a
-  filterByOpenAccess: Filtra per accés obert
-  allPublications: Totes
-  noMatches: Cap publicació no coincideix amb aquests filtres.
+filters:
+  title: Filtres
+  all: Tot
+  clear: Esborra els filtres
+  results: Es mostren {n} de {total}
+  line: Línia de recerca
+  yearFrom: Des de l'any
+  yearTo: Fins a l'any
+  anyYear: Qualsevol
+  access: Accés
+  category: Categoria
+  tag: Etiqueta
+  status: Estat
+  empty: No hi ha res amb aquests filtres.
+  emptyPublications: Cap publicació no coincideix amb aquests filtres.
 courses:
   types:
     microcredential: Microcredencial
@@ -110,7 +116,8 @@ trainingPage:
   topics: Temes de formació in-company
   topicsLead: Podem oferir formació especialitzada a la vostra organització sobre aquests temes, entre d'altres.
   courses: Cursos
-  showInactive: Mostra també els cursos no actius
+  onlyActive: Cursos actius
+  withInactive: Tots els cursos, també els no actius
   inactive: No actiu
 projects:
   title: Projectes
@@ -133,9 +140,6 @@ news:
   all: Totes les notícies
   item: Notícia
   tags: Etiquetes
-  filterByCategory: Categoria
-  filterByTag: Etiqueta
-  allFilter: Totes
   by: Per
   empty: Encara no hi ha cap publicació.
   notTranslated: Aquesta entrada no està disponible en català; es mostra en {language}.
