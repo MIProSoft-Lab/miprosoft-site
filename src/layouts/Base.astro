@@ -38,6 +38,11 @@ const ogLocale = (l) => ({ en: 'en_GB', ca: 'ca_ES', es: 'es_ES' })[l] ?? l;
 const logo = { src: `${base}logo.png`, width: 512, height: 512, alt: groupName };
 const ogImage = { ...(share.image ?? logo), src: new URL((share.image ?? logo).src, Astro.site).href };
 
+// The group's logo with its full name, in the header and footer (public/logos/):
+// "natural" on light backgrounds, "negatiu" (white, transparent) on dark ones.
+const wordmark = (version) => `${base}logos/miprosoft-${version}.svg`;
+const wordmarkAlt = fullName ? `${groupName}: ${fullName}` : groupName;
+
 // The main menu. Its menus open on hover (and on click or tap, for touch
 // screens and keyboards); each page is only listed when it has content, and a
 // menu only when one of its pages is.
@@ -137,8 +142,8 @@ const links = [
       <div class="masthead">
         <div class="container masthead-inner">
           <a class="brand" href={home}>
-            <span class="brand-name">{groupName}</span>
-            {fullName ? <span class="brand-fullname">{fullName}</span> : <span class="brand-tagline">{t.researchGroup}</span>}
+            <img class="brand-logo brand-logo-light" src={wordmark('natural')} width="964" height="291" alt={wordmarkAlt} />
+            <img class="brand-logo brand-logo-dark" src={wordmark('negatiu')} width="964" height="291" alt={wordmarkAlt} />
           </a>
           <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label={t.nav.menu}>
             <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -172,7 +177,7 @@ const links = [
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <p class="footer-name">{groupName}</p>
+          <p class="footer-name"><img src={wordmark('negatiu')} width="964" height="291" alt={wordmarkAlt} loading="lazy" /></p>
           <p>{t.researchGroup}{institution?.name && <> · <a href={institution.url}>{L(institution.name)}</a></>}</p>
           <SocialLinks lang={lang} class="footer-social" />
         </div>

@@ -152,12 +152,17 @@ a:hover { text-decoration: underline; }
 /* Masthead: group name on the left, navigation on the right. */
 .masthead { background: var(--bg); border-bottom: 1px solid var(--rule); }
 .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 4.25rem; }
-.brand { display: flex; flex-direction: column; padding-left: 0.85rem; border-left: 4px solid var(--accent); color: var(--fg); line-height: 1.15; }
-.brand:hover { text-decoration: none; }
-.brand-name { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.01em; }
-.brand-tagline { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; }
-/* The group's full name: longer, so in normal case. */
-.brand-fullname { margin-top: 0.1rem; color: var(--muted); font-size: 0.85rem; }
+.brand { --logo-h: 4.25rem; flex: none; display: block; }
+/* The logo's file has a clear margin all round (1/7.3 of its height): the
+   negative margin lines its circle up with the page's left edge. */
+.brand-logo { display: block; width: auto; height: var(--logo-h); margin-left: calc(var(--logo-h) / -7.3); }
+/* Blue and black on the light theme, white on the dark one. */
+:root .brand-logo-dark, :root[data-theme='dark'] .brand-logo-light { display: none; }
+:root[data-theme='dark'] .brand-logo-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .brand-logo-light { display: none; }
+  :root:not([data-theme='light']) .brand-logo-dark { display: block; }
+}
 .main-nav ul { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
 .main-nav a {
   display: block; padding: 0.5rem 0.85rem; border-radius: 6px;
@@ -829,7 +834,8 @@ h2 .count, h3 .count {
 .site-footer a { color: #fff; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; padding-top: 2.25rem; padding-bottom: 2.25rem; }
 .footer-inner p { margin: 0; }
-.footer-name { color: #fff; font-size: 1.1rem; font-weight: 700; border-left: 3px solid var(--accent); padding-left: 0.6rem; margin-bottom: 0.3rem !important; }
+/* The logo, in white; negative margins offset the clear margin in its file. */
+.footer-name img { display: block; width: auto; height: 4.5rem; margin: -0.6rem 0 0 calc(4.5rem / -7.3); }
 .footer-social { display: flex; gap: 0.5rem; list-style: none; margin: 0.9rem 0 0; padding: 0; }
 .footer-social a {
   display: grid; place-items: center; width: 2.1rem; height: 2.1rem;
@@ -849,9 +855,7 @@ h2 .count, h3 .count {
   /* Header: a compact bar (brand and menu button) that stays pinned; the
      navigation opens as a panel under it, with every menu's pages listed. */
   .masthead-inner { flex-wrap: wrap; gap: 0 1rem; min-height: 3.75rem; padding-top: 0.55rem; padding-bottom: 0.55rem; }
-  .brand { padding-left: 0.7rem; border-left-width: 3px; }
-  .brand-name { font-size: 1.25rem; }
-  .brand-fullname { font-size: 0.75rem; }
+  .brand { --logo-h: 3.6rem; margin: -0.45rem 0; }
   .nav-toggle { display: grid; }
   .main-nav { display: none; width: 100%; margin: 0.55rem 0 0.25rem; padding-top: 0.4rem; border-top: 1px solid var(--rule); }
   .nav-open .main-nav { display: block; max-height: calc(100dvh - 4.5rem); padding-bottom: 0.5rem; overflow-y: auto; overscroll-behavior: contain; }
