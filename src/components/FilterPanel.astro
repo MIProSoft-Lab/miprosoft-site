@@ -1,7 +1,8 @@
 ---
-// The filters of a page's list, in a panel above it: one drop-down per filter,
-// to choose one option or several, how many entries are left and a button to
-// clear them. They add up: an entry shows if it matches every filter. The
+// The filters of a page's list, in a panel above it, closed at first: one
+// drop-down per filter, to choose one option or several. Its header, always in
+// view, has how many filters are in use, how many entries are left and a button
+// to clear them. They add up: an entry shows if it matches every filter. The
 // choices are kept in the address, so other pages can link to a filtered list.
 // The entries carry the attributes the filters read (see src/lib/filters.js,
 // which also describes a filter); src/scripts/filters.js does the filtering.
@@ -29,7 +30,16 @@ const initial = items.filter((x) => shown.every((s) => s.none.match == null || s
 {shown.length > 0 && (
   <>
   <section class="filter-panel" aria-label={f.title} data-filter-panel>
-    <div class="filter-fields">
+    <div class="filter-head">
+      <button type="button" class="filter-panel-toggle disclosure" aria-expanded="false" aria-controls="filter-fields">
+        {f.title} <span class="count filter-active" hidden></span>
+      </button>
+      <div class="filter-status">
+        <p role="status" data-text={f.results}>{f.results.replace('{n}', initial).replace('{total}', items.length)}</p>
+        <button type="button" class="filter-clear" hidden>{f.clear}</button>
+      </div>
+    </div>
+    <div class="filter-fields" id="filter-fields" hidden>
       {shown.map((s) => (
         <div class:list={['filter', { 'filter-short': s.range }]} data-filter={s.name} data-attr={s.attr} data-range={s.range}>
           <button type="button" class="filter-toggle" aria-expanded="false" aria-controls={`filter-${s.name}`}>
@@ -56,10 +66,6 @@ const initial = items.filter((x) => shown.every((s) => s.none.match == null || s
         </div>
       ))}
     </div>
-    <div class="filter-status">
-      <p role="status" data-text={f.results}>{f.results.replace('{n}', initial).replace('{total}', items.length)}</p>
-      <button type="button" class="filter-clear" hidden>{f.clear}</button>
-    </div>
   </section>
   <p class="empty filters-empty" hidden>{empty ?? f.empty}</p>
   {/* The filters need JavaScript. */}
@@ -68,7 +74,9 @@ const initial = items.filter((x) => shown.every((s) => s.none.match == null || s
 )}
 
 <script>
+  import { setupToggles } from '../scripts/disclosure.js';
   import { setupFilters } from '../scripts/filters.js';
 
+  setupToggles('.filter-panel-toggle');
   setupFilters();
 </script>

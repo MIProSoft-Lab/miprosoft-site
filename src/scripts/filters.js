@@ -21,6 +21,7 @@ export function setupFilters() {
   const entries = [...document.querySelectorAll([...new Set(filters.map((f) => `[${f.attr}]`))].join(','))];
   const status = panel.querySelector('[role="status"]');
   const clear = panel.querySelector('.filter-clear');
+  const active = panel.querySelector('.filter-active');
   const empty = document.querySelector('.filters-empty');
 
   // ---------- What matches ----------
@@ -75,7 +76,9 @@ export function setupFilters() {
       }
     }
     status.textContent = status.dataset.text.replace('{n}', shown).replace('{total}', entries.length);
-    clear.hidden = filters.every((f) => chosen(f).length === 0);
+    const inUse = filters.filter((f) => chosen(f).length > 0).length;
+    active.textContent = String(inUse);
+    active.hidden = clear.hidden = inUse === 0;
     if (empty) empty.hidden = shown > 0;
     refreshLists();
   };
@@ -156,7 +159,7 @@ export function setupFilters() {
     for (const f of filters) choose(f, []);
     update();
     save();
-    filters[0].toggle.focus({ preventScroll: true }); // the button is gone
+    panel.querySelector('.filter-panel-toggle').focus({ preventScroll: true }); // the button is gone
   });
 
   // ---------- Links to a filtered list, or to an entry ----------
