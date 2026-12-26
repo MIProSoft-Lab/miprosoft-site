@@ -27,10 +27,10 @@
       "2018": 2,
       "2019": 2,
       "2020": 2,
-      "2021": 1,
+      "2021": 2,
       "2022": 3,
       "2023": 1,
-      "2024": 4,
+      "2024": 3,
       "2025": 1,
       "2026": 1
     }
@@ -129,7 +129,7 @@
     "tldr": "This paper presents an ISO 31000‐based Integrated Risk Management Process Assessment Model (PAM) for IT organizations enabling to integrate on an easy way several ISO process‐oriented standards which are often targeted by IT organizations.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 58,
+    "citations": 59,
     "citationsByYear": {
       "2019": 1,
       "2020": 4,
@@ -138,7 +138,7 @@
       "2023": 13,
       "2024": 4,
       "2025": 13,
-      "2026": 8
+      "2026": 9
     }
   },
   "doi:10.1002/smr.1986": {
@@ -510,7 +510,7 @@
     "abstract": "The practice of software development has evolved considerably in recent decades, with new programming technologies, the affordability of hardware, pervasive internet access and mobile computing all contributing to the emergence of new software development processes. The newer process initiatives, which include those which are sometimes referred to as agile or lean methods, have brought with them new terms, which sometimes reflect the introduction of novel concepts. Other times, new terms correspond to long established concepts that have been repackaged. The net position is that we have a proliferation of language and term usage in the software development process domain, a problem which has implications for assessors and assessment frameworks, and for the broader community. In this paper, we explore this problem, finding that it is worthy of further research. Plus, we identify a technique suited to addressing this concern: the establishment of a canonical software process ontological model.",
     "abstractSource": "Semantic Scholar",
     "tldr": "This paper explores the problem of a proliferation of language and term usage in the software development process domain, and identifies a technique suited to addressing this concern: the establishment of a canonical software process ontological model.",
-    "openAccessUrl": "https://hdl.handle.net/10344/5444",
+    "openAccessUrl": "https://doras.dcu.ie/21320/1/SPICE2016-SoftwareProcessLanguageProblem-DraftV1.0Submitted.pdf",
     "openAccess": {
       "status": "green",
       "license": "cc-by-nc-sa"
@@ -592,10 +592,10 @@
       "year": 2016
     },
     "metadataFetched": "2026-12-07",
-    "openAccessUrl": "https://avesis.gazi.edu.tr/publication/details/5be79293-8468-4b18-bee1-12e724024511/oai/document.pdf",
+    "openAccessUrl": "https://doras.dcu.ie/21404/1/Published.pdf",
     "openAccess": {
       "status": "green",
-      "license": "cc-by-nc-nd"
+      "license": null
     },
     "citations": 19,
     "citationsByYear": {
@@ -1303,8 +1303,8 @@
       "2019": 10,
       "2020": 5,
       "2021": 10,
-      "2022": 7,
-      "2023": 10,
+      "2022": 8,
+      "2023": 9,
       "2024": 6,
       "2025": 3,
       "2026": 6
@@ -1397,8 +1397,11 @@
     "abstractSource": "Crossref",
     "metadataFetched": "2026-12-07",
     "tldr": "A ready-to-use collaborative game toolbox that is oriented for practical use in project team meetings and designed for agile teams, regardless of the maturity level, to innovate and improve communication and cohesion, and to bring business value out of agile ceremonies is proposed.",
-    "openAccessUrl": null,
-    "openAccess": null,
+    "openAccessUrl": "https://doi.org/10.1049/iet-sen.2018.5096",
+    "openAccess": {
+      "status": "green",
+      "license": "cc-by"
+    },
     "citations": 10,
     "citationsByYear": {
       "2019": 2,
@@ -1408,34 +1411,6 @@
       "2023": 2,
       "2025": 1
     }
-  },
-  "doi:10.1101/351155": {
-    "authors": [
-      "Carme Mont",
-      "Polinka Hernandez Pilego",
-      "Toni Cañete",
-      "Ignasi Oliveras",
-      "Cristóbal Río-Álamos",
-      "Gloria Blázquez",
-      "Regina López-Aumatell",
-      "Esther Martínez-Membrives",
-      "Adolf Tobeña",
-      "Jonathan Flint",
-      "Alberto Fernández-Teruel",
-      "Richard Mott"
-    ],
-    "venue": "openRxiv",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "issn": null,
-    "date": {
-      "year": 2018,
-      "month": 6
-    },
-    "abstract": "We develop theory, based on earlier work, to partition heritability into a component due to a combination of parent of origin, maternal, paternal and shared environment, and another component that estimates classical additive genetic variance. We then investigate the effects on heritability of the parental origin of alleles in outbred heterogeneous stock rats across 199 complex traits. Parent-of-origin-like heritability was on average 2.7-fold larger than classical additive heritability. Among the phenotypes with the most enhanced parent-of-origin heritability were 10 coping style behaviors, with average 3.2-fold heritability enrichment. To confirm these findings on coping behaviour, and to eliminate the possibility that the parent of origin effects are due to confounding with shared environment, we performed a reciprocal F1 cross between the behaviourally divergent RHA and RLA rat strains. We observed parent-of-origin effects on F1 rat anxiety/coping-related behavior in the Elevated Zero Maze test. Our results are the first to assess genetic parent-of-origin effects in rats, and confirm earlier findings in mice that such effects influence mammalian coping and impulsive behavior.",
-    "abstractSource": "Crossref",
-    "metadataFetched": "2026-12-11"
   },
   "doi:10.1109/access.2020.2967839": {
     "authors": [
@@ -1463,12 +1438,12 @@
       "status": "gold",
       "license": "cc-by"
     },
-    "citations": 60,
+    "citations": 61,
     "citationsByYear": {
       "2020": 7,
       "2021": 6,
       "2022": 8,
-      "2023": 10,
+      "2023": 11,
       "2024": 10,
       "2025": 12,
       "2026": 7
@@ -1618,7 +1593,7 @@
     "abstract": "In an industrial context all process models require a certain amount of tailoring to fit to the business environment of any specific organization in which the model is to be deployed. Process models should therefore be accompanied by tailoring guidelines and approaches to assist with strategic and operational goal alignment that support their use in industry. This paper explores shortcomings of process improvement and the existing process models, suggesting that a more holistic approach should be taken to process improvement in the modern organization. The paper provides an overview of systems thinking and the Cynefin framework that organizations can use to detect the characteristics of the domain in which they are operate. Knowing their domain helps the organization realize the amount of tailoring and goal alignment necessary to benefit from implementing process model guidance.",
     "abstractSource": "Semantic Scholar",
     "tldr": "The paper provides an overview of systems thinking and the Cynefin framework that organizations can use to detect the characteristics of the domain in which they are operate to benefit from implementing process model guidance.",
-    "openAccessUrl": "https://hdl.handle.net/10344/4155",
+    "openAccessUrl": "https://doras.dcu.ie/20274/1/Cynefin_WIP_Final.pdf",
     "openAccess": {
       "status": "green",
       "license": "cc-by-nc-sa"

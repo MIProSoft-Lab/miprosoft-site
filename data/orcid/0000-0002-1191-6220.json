@@ -1,6 +1,6 @@
 {
   "orcid": "0000-0002-1191-6220",
-  "lastModified": "2026-11-02",
+  "lastModified": "2026-12-22",
   "person": {
     "name": "Antoni Lluís Mesquida Calafat",
     "givenNames": "Antoni Lluís",
@@ -129,6 +129,20 @@
       "url": "https://doi.org/10.1016/j.future.2026.108873"
     },
     {
+      "putCode": 222304822,
+      "type": "journal-article",
+      "title": "A critical success factor measurement framework for enhancing decision making in software projects",
+      "subtitle": null,
+      "venue": "Journal of Engineering Research",
+      "date": {
+        "year": 2026,
+        "month": 12
+      },
+      "doi": "10.1016/j.jer.2026.07.021",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.jer.2026.07.021"
+    },
+    {
       "putCode": 211658423,
       "type": "journal-article",
       "title": "Decoding success: an empirical study of critical success factors in software projects",
@@ -141,20 +155,6 @@
       "doi": "10.1007/s10664-026-10824-4",
       "arxiv": null,
       "url": "https://doi.org/10.1007/s10664-026-10824-4"
-    },
-    {
-      "putCode": 222304822,
-      "type": "journal-article",
-      "title": "A critical success factor measurement framework for enhancing decision making in software projects",
-      "subtitle": null,
-      "venue": "Journal of Engineering Research",
-      "date": {
-        "year": 2026,
-        "month": 7
-      },
-      "doi": "10.1016/j.jer.2026.07.021",
-      "arxiv": null,
-      "url": "https://doi.org/10.1016/j.jer.2026.07.021"
     },
     {
       "putCode": 216160700,
