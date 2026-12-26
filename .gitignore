@@ -1,11 +1,9 @@
 node_modules/
 dist/
 .astro/
-.env
 
 # Copied by scripts/cms-config.mjs from src/assets/fonts
 public/admin/fonts/
 
 # Credentials
 .env
-.env.*
