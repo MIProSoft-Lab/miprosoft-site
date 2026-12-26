@@ -207,6 +207,22 @@ description). It prints Markdown: `npm run lines -- --details > lines.md`.
 The home page shows the three latest posts. The files under `content/` include a sample post, course, tool, collaborator,
 two theses with placeholder text: replace or delete them.
 
+## Publishing on the UIB's web hosting
+
+Besides GitHub Pages, the site can be published on the UIB's [web hosting](https://blocs.uib.cat/blog/2012/05/28/servei-de-webhosting/):
+
+1. Set `deploy.uib.host` and `deploy.uib.user` in `site.config.yaml`, as given in
+   the UIBdigital request of the hosting (the password is asked for when
+   publishing; with an SSH key, it isn't).
+2. On the UIB network, or connected to its [VPN](https://tic.uib.cat/Servei/Cataleg_serveis/Xarxa-privada-virtual-VPN/)
+   (the hosting only takes connections from there), run `npm run deploy:uib`.
+
+`scripts/deploy-uib.sh` builds the site for that domain, shows how many files
+change and which are deleted, asks, and copies only what changed into the
+account's `www` folder with rsync over SSH. It never deletes `php-wrapper`, which
+the hosting needs. `-- --dry-run` only shows what would change. It publishes the
+working copy as it is, so pull and commit first.
+
 ## Adding a member
 
 In the CMS, under **Team members**, create an entry with their name and ORCID iD

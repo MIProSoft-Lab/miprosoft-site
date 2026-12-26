@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "cms:config": "node scripts/cms-config.mjs",
-    "lines": "node scripts/research-lines.mjs"
+    "lines": "node scripts/research-lines.mjs",
+    "deploy:uib": "scripts/deploy-uib.sh"
   },
   "dependencies": {
     "astro": "^7.4.4",

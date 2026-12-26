@@ -36,6 +36,15 @@ cms:
   # Without it, editors sign in with a GitHub access token.
   # authUrl: https://sveltia-cms-auth.<account>.workers.dev
 
+# Publishing on the UIB's web hosting with `npm run deploy:uib`
+# (scripts/deploy-uib.sh): the server and the user of the hosting account, as
+# given in its UIBdigital request (the password is asked for when publishing).
+# `url` is the site's address, if not https://<host>; `dir`, the folder, if not www.
+deploy:
+  uib:
+    host: "miprosoft.uib.es"
+    user: "miprosoft"
+
 # Languages the site is generated in.
 languages: [en, ca, es]
 
