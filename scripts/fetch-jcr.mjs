@@ -36,12 +36,26 @@ const previous = (await readJson('data/jcr.json'))?.journals ?? [];
 
 const normTitle = (s) => (s ?? '').normalize('NFD').replace(/[^a-z0-9]/gi, '').toLowerCase();
 
-async function get(path) {
-  const res = await fetch(`${API}${path}`, { headers: { 'X-ApiKey': apiKey, Accept: 'application/json' } });
+// Requests start at least this far apart, whatever runs in parallel, to keep
+// under the API's per-second limit.
+const INTERVAL = 350;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let nextSlot = 0;
+
+async function get(path, retries = 3) {
+  const slot = Math.max(Date.now(), nextSlot);
+  nextSlot = slot + INTERVAL;
+  await sleep(slot - Date.now());
+  const res = await fetch(`${API}${path}`, {
+    headers: { 'X-ApiKey': apiKey, Accept: 'application/json' },
+    signal: AbortSignal.timeout(30_000),
+  });
   if (res.status === 404) return null;
+  if (res.status === 429 && retries > 0) {
+    await sleep(2000);
+    return get(path, retries - 1);
+  }
   if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
-  // Keep well under the API's per-second limit.
-  await new Promise((r) => setTimeout(r, 600));
   return res.json();
 }
 
@@ -60,41 +74,58 @@ for (const w of works) {
 // the last or the one before. Fetch from the earliest publication year onwards.
 const lastYear = new Date().getFullYear() - 1;
 
-// The rank in the category with the best quartile.
+// The rank in the category with the best quartile, and the best position in it.
+const position = (r) => {
+  const [pos, total] = String(r.rank ?? '').split('/').map(Number);
+  return pos > 0 && total > 0 ? pos / total : 1;
+};
 function bestRank(ranks = []) {
-  return [...ranks].filter((r) => r.quartile).sort((a, b) => a.quartile.localeCompare(b.quartile))[0];
+  return ranks
+    .filter((r) => /^Q[1-4]$/.test(r.quartile))
+    .sort((a, b) => a.quartile.localeCompare(b.quartile) || position(a) - position(b))[0];
 }
 
-const out = [];
-for (const j of journals) {
+// "COMPUTER SCIENCE, THEORY & METHODS" -> "Computer Science, Theory & Methods"
+const titleCase = (s) =>
+  s.toLowerCase().replace(/[a-z]+/g, (w, i) => (i && /^(and|of|the|in|for)$/.test(w) ? w : w[0].toUpperCase() + w.slice(1)));
+
+async function fetchJournal(j) {
   const old = previous.find((p) => p.issn?.some((s) => j.issn.includes(s)));
   const entry = { title: j.title, issn: j.issn, jif: { ...old?.jif } };
   try {
-    const hit = (await get(`/journals?q=${encodeURIComponent(j.issn[0])}`))?.hits?.[0];
-    if (!hit) {
+    // An ISSN can have several records, e.g. one per abbreviation the journal
+    // has had, each with the reports of some years.
+    const hits = (await get(`/journals?q=${encodeURIComponent(j.issn[0])}`))?.hits ?? [];
+    if (!hits.length) {
       console.warn(`  Not in JCR: ${j.title} (${j.issn.join(', ')})`);
-      if (old) out.push(old);
-      continue;
+      return old;
     }
-    entry.title = hit.name ?? j.title;
+    entry.title = hits[0].name ?? j.title;
     const from = Math.min(...j.years.filter(Boolean), lastYear - 1);
-    for (let year = from; year <= lastYear; year++) {
-      const report = await get(`/journals/${encodeURIComponent(hit.id)}/reports/year/${year}`);
-      const value = report?.metrics?.impactMetrics?.jif;
-      const rank = bestRank(report?.ranks?.jif);
-      // Some journals have a category rank but no JIF.
-      if (value == null && !rank) continue;
-      entry.jif[year] = {
-        ...(value != null ? { value } : {}),
-        ...(rank ? { quartile: rank.quartile, rank: rank.rank, category: rank.category } : {}),
-      };
-    }
+    await Promise.all(hits.map(async ({ id }) => {
+      const path = `/journals/${encodeURIComponent(id)}`;
+      const years = ((await get(path))?.journalCitationReports ?? []).map((r) => r.year).filter((y) => y >= from);
+      await Promise.all(years.map(async (year) => {
+        const report = await get(`${path}/reports/year/${year}`);
+        const jif = report?.metrics?.impactMetrics?.jif;
+        const value = /\d/.test(jif ?? '') ? jif : null; // not "N/A"
+        const rank = bestRank(report?.ranks?.jif);
+        // Some journals have a category rank but no JIF.
+        if (value == null && !rank) return;
+        entry.jif[year] = {
+          ...(value != null ? { value } : {}),
+          ...(rank ? { quartile: rank.quartile, rank: rank.rank, category: titleCase(rank.category) } : {}),
+        };
+      }));
+    }));
     console.log(`  ${entry.title}: ${Object.keys(entry.jif).join(', ') || 'no JIF'}`);
   } catch (err) {
     console.warn(`  JCR failed for ${j.title}: ${err.message}`);
   }
-  out.push(entry);
+  return entry;
 }
+
+const out = (await Promise.all(journals.map(fetchJournal))).filter(Boolean);
 
 await writeFile(new URL('data/jcr.json', root), JSON.stringify({ journals: out }, null, 2) + '\n');
 console.log(`Wrote data/jcr.json: ${out.length} journals.`);

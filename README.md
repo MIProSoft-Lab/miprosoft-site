@@ -36,8 +36,9 @@ Every Monday (and on every push) a GitHub Action:
 | `content/theses/<slug>.yaml` | PhD, master's and bachelor's theses supervised by members (*CMS*) |
 | `content/collaborators/<slug>.yaml` | Collaborators shown on the team page (*CMS*) |
 | `content/translations/<lang>.yaml` | Interface texts: menus, labels, buttons (*CMS*) |
-| `data/jcr.yaml` | Journal Impact Factors entered by hand |
+| `data/jcr.yaml` | Journal Impact Factors: corrections by hand, and ISSNs the works lack |
 | `data/orcid/<orcid>.json` | *Fetched.* One ORCID record per member, with references to their works |
+| `data/jcr.json` | *Fetched.* Journal Impact Factors, from the Clarivate Journals API |
 | `data/works.json` | *Fetched.* One entry per article (by DOI, or handle for SISTEDES), shared by all members |
 
 Pages (the group's name, at the top left, leads to the home page; it is not in
@@ -315,12 +316,18 @@ npm run dev
 ## Journal Impact Factors
 
 Journal articles show the JIF (Clarivate JCR) of their publication year, or the
-latest available year. Enter the values by hand in `data/jcr.yaml`.
+latest available year. They come from the Clarivate Journals API:
 
-To fetch them automatically from the Clarivate Journals API instead, add an API
-key with JCR access as the `CLARIVATE_API_KEY` repository secret (or run
-`CLARIVATE_API_KEY=… npm run fetch:jcr` locally). It writes `data/jcr.json` for
-the journals of all members; values in `data/jcr.yaml` still take precedence.
+```sh
+node --env-file=.env scripts/fetch-jcr.mjs   # with CLARIVATE_API_KEY in .env
+```
+
+It writes `data/jcr.json` for the journals of all members. The GitHub Action
+runs it too if the `CLARIVATE_API_KEY` repository secret is set; otherwise the
+committed file is used. The key needs access to the Web of Science Journals API.
+
+`data/jcr.yaml` is for corrections, which take precedence over the fetched
+values, and for the ISSN of journals whose works have none.
 
 ## Style
 
