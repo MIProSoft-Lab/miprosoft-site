@@ -20,8 +20,11 @@
     "abstractSource": "Crossref",
     "metadataFetched": "2026-12-07",
     "tldr": "MiProJOC has been used to facilitate the learning of the software life cycle processes of the ISO/IEC/IEEE 12207 International Standard within a Software Quality course and an increase in the student interest toward the topics studied.",
-    "openAccessUrl": null,
-    "openAccess": null,
+    "openAccessUrl": "https://repositori.uib.cat/bitstreams/4f99ca0d-cc34-4a0e-8017-033948e16ac0/download",
+    "openAccess": {
+      "status": "green",
+      "license": null
+    },
     "citations": 17,
     "citationsByYear": {
       "2018": 2,
@@ -56,8 +59,11 @@
     "abstractSource": "Crossref",
     "metadataFetched": "2026-12-07",
     "tldr": "The main results of this initiative have been the definition of a standardized set of processes and procedures and the development of a Process Asset Library to support project management good practices within the participant organizations.",
-    "openAccessUrl": null,
-    "openAccess": null,
+    "openAccessUrl": "https://repositori.uib.cat/bitstreams/a347a89b-22bc-4034-9533-da113c1e62d0/download",
+    "openAccess": {
+      "status": "green",
+      "license": null
+    },
     "citations": 49,
     "citationsByYear": {
       "2014": 2,
@@ -98,8 +104,11 @@
     "abstractSource": "Crossref",
     "metadataFetched": "2026-12-07",
     "tldr": "It is concluded that the successful adoption of the tool is strongly affected with existing maturity level of the project management processes established in the organization.",
-    "openAccessUrl": null,
-    "openAccess": null,
+    "openAccessUrl": "https://repositori.uib.cat/bitstreams/e185dd0e-539e-4527-8911-1c882e71c0d0/download",
+    "openAccess": {
+      "status": "green",
+      "license": null
+    },
     "citations": 1,
     "citationsByYear": {
       "2016": 1
@@ -320,10 +329,10 @@
       "status": "green",
       "license": null
     },
-    "citations": 15,
+    "citations": 16,
     "citationsByYear": {
       "2023": 2,
-      "2024": 4,
+      "2024": 5,
       "2025": 6,
       "2026": 3
     }
@@ -550,11 +559,11 @@
     "tldr": "Concrete application of one business game to the activities suggested by ISO 21500 is presented in the paper, thus showing the project management process improvement possibilities with business games.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 11,
+    "citations": 12,
     "citationsByYear": {
       "2016": 1,
       "2017": 2,
-      "2018": 3,
+      "2018": 4,
       "2019": 1,
       "2020": 2,
       "2022": 1,
@@ -844,10 +853,11 @@
     "tldr": "This paper presents the experience of application of the ISO/IEC 15504 standard in eight software companies and the implementation of the project activities and its results are summarized.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 12,
+    "citations": 13,
     "citationsByYear": {
       "2012": 1,
       "2014": 7,
+      "2018": 1,
       "2019": 1
     }
   },
@@ -1015,8 +1025,11 @@
     },
     "metadataFetched": "2026-12-07",
     "tldr": "This study evaluates the IT service quality measurement framework that supports the provider-driven IT service improvement in the simple, complicated and complex contexts and contextualizes the IT Service Quality Measurement Framework that supports this framework.",
-    "openAccessUrl": null,
-    "openAccess": null,
+    "openAccessUrl": "https://repositori.uib.cat/bitstreams/2c657ec1-23bf-433e-a48c-68882a67f39c/download",
+    "openAccess": {
+      "status": "green",
+      "license": null
+    },
     "citations": 37,
     "citationsByYear": {
       "2014": 5,
@@ -1054,7 +1067,7 @@
     "tldr": "The ISO/IEC 15504 Security Extension details the changes that software companies should make in the software lifecycle processes for the successful implementation of the related security controls.",
     "openAccessUrl": null,
     "openAccess": null,
-    "citations": 51,
+    "citations": 52,
     "citationsByYear": {
       "2015": 1,
       "2016": 5,
@@ -1066,7 +1079,7 @@
       "2022": 6,
       "2023": 4,
       "2024": 4,
-      "2025": 4,
+      "2025": 5,
       "2026": 1
     }
   },
@@ -1397,7 +1410,7 @@
     "abstractSource": "Crossref",
     "metadataFetched": "2026-12-07",
     "tldr": "A ready-to-use collaborative game toolbox that is oriented for practical use in project team meetings and designed for agile teams, regardless of the maturity level, to innovate and improve communication and cohesion, and to bring business value out of agile ceremonies is proposed.",
-    "openAccessUrl": "https://doi.org/10.1049/iet-sen.2018.5096",
+    "openAccessUrl": "https://repositori.uib.cat/bitstreams/1df88f30-04d8-44c2-9924-873ee39b7285/download",
     "openAccess": {
       "status": "green",
       "license": "cc-by"
@@ -1630,8 +1643,11 @@
     "metadataFetched": "2026-12-07",
     "abstract": "Contribution: This article presents a research for enhancing the computer science students’ perception on the software project management subject. The main objective of this article is double. The first one is to redesign the current course by including new teaching and new learning methods that encourage students to learn the project management competences and skills. The second one is to analyze the satisfaction of the students regarding the new software project management course. The design of the new course has been based on the improvement proposals from the students, which were collected throughout a grounded theory (GT) study during two academic years. Background: Students must be motivated with both the technical and other transversal competencies provided by the different subjects in the computer science curricula. It is not easy to teach a management subject because students do not clearly find the relationship with their studies. However, it is widely accepted that computer science students need to be trained in project management to be able to work at full capacity in the industry. There is not much literature on how to increase the motivation of students in management subjects. Research Question: Which are the causes and consequences of a low level of interest for software project management in computer science studies? Methodology: Two different experiments were carried out. The first one consisted of determining, during two academic years, the main reasons why computer science students do not get to comprehend the need for such this subject in the curricula. From the GT results, a set of innovative actions were introduced in order to redesign the subject. In the second experiment, during the following two academic years, the satisfaction of the students regarding the changes introduced in the course was analyzed. Findings: The first finding was obtained from the GT study conducted. Four causes influencing students to do not give enough importance to software project management, two consequences derived from these causes and three contingencies to potentially mitigate the consequences were identified. The second finding was the corroboration that the new course design contributes to student motivation and engagement. Through the evaluation of the new course, students can better understand project management techniques and their application to projects. Data collected show that students are aware of the importance of these skills and competencies for their background and professional profile.",
     "abstractSource": "Semantic Scholar",
-    "openAccessUrl": null,
-    "openAccess": null,
+    "openAccessUrl": "https://repositori.uib.cat/bitstreams/9e4ffb06-0ab2-42a1-b66d-283ae16b3013/download",
+    "openAccess": {
+      "status": "green",
+      "license": null
+    },
     "citations": 26,
     "citationsByYear": {
       "2021": 1,
